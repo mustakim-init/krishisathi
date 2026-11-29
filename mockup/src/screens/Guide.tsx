@@ -2,8 +2,9 @@ import { Button } from "material/react";
 import Card from "../components/Card";
 import { ICONS } from "../icons";
 import { PhoneHeader } from "../components/PhoneHeader";
-import { toBangla } from "../format";
+import { num } from "../format";
 import type { Screen } from "../nav";
+import { Bi, dual, useLang } from "../i18n";
 
 const TOPICS = [
   {
@@ -41,9 +42,9 @@ const TOPICS = [
   },
   {
     icon: ICONS.book,
-    title: "সঠিক নিয়ম পড়ুন, সাহায্য নিন",
+    title: "নিয়ম পড়ুন, সাহায্য নিন",
     steps: [
-      "‘সঠিক চাষের নিয়ম’ থেকে ধানের যেকোনো ধাপ বেছে নিন।",
+      "‘চাষের নিয়ম’ থেকে ধানের যেকোনো ধাপ বেছে নিন।",
       "প্রতিটি ধাপে তিনটি সহজ কাজ ও অডিও আছে।",
       "নিশ্চিত না হলে ‘সাহায্য’ ট্যাবে জরুরি নম্বর পাবেন।",
     ],
@@ -67,19 +68,25 @@ export default function Guide({
   onTour: () => void;
   onBack: () => void;
 }) {
+  const lang = useLang();
+
   return (
     <section className="view">
       <PhoneHeader title="কীভাবে চালাবেন" onBack={onBack} />
 
       <p className="lede">
-        চারটি সহজ ধাপেই পুরো অ্যাপ চলে। কোথাও বুঝতে অসুবিধা হলে এখান থেকে দেখে নিতে পারেন।
+        <Bi bn="অ্যাপে চারটা বড় কাজ। যেটা জানতে চান, সেটা বেছে নিন।" />
       </p>
 
       <Card variant="filled" className="panel">
-        <h2 className="panel__title">হোম স্ক্রিন ঘুরে দেখুন</h2>
-        <p>কোন বাটন কী কাজ করে, সেটি হোম স্ক্রিনে চিহ্নিত করে দেখানো হবে।</p>
+        <h2 className="panel__title">
+          <Bi bn="হোম স্ক্রিন ঘুরে দেখুন" />
+        </h2>
+        <p>
+          <Bi bn="হোম স্ক্রিনের কোন বাটন কী কাজ করে, দেখিয়ে দেওয়া হবে।" />
+        </p>
         <Button variant="outlined" size="m" icon={ICONS.sparkle} onClick={onTour}>
-          হোম স্ক্রিন দেখান
+          {dual(lang, "হোম স্ক্রিন দেখান")}
         </Button>
       </Card>
 
@@ -93,19 +100,25 @@ export default function Guide({
                 dangerouslySetInnerHTML={{ __html: topic.icon }}
               />
               <div>
-                <p className="guide-card__count">কাজ {toBangla(index + 1)}</p>
-                <h2 className="guide-card__title">{topic.title}</h2>
+                <p className="guide-card__count">
+                  <Bi bn={`কাজ ${num("bn", index + 1)}`} english={`Task ${index + 1}`} inline />
+                </p>
+                <h2 className="guide-card__title">
+                  <Bi bn={topic.title} />
+                </h2>
               </div>
             </div>
 
             <ol className="steps steps--compact">
               {topic.steps.map((step) => (
-                <li key={step}>{step}</li>
+                <li key={step}>
+                  <Bi bn={step} />
+                </li>
               ))}
             </ol>
 
             <Button variant="text" size="m" onClick={() => onGo(topic.screen)}>
-              {topic.action}
+              {dual(lang, topic.action)}
             </Button>
           </Card>
         ))}

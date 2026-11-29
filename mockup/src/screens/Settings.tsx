@@ -3,7 +3,8 @@ import { Button } from "material/react";
 import Card from "../components/Card";
 import { PhoneHeader } from "../components/PhoneHeader";
 import { hasFarm, landLabel, seasonLabel, type FarmProfile } from "../farm";
-import { toBangla } from "../format";
+import { num } from "../format";
+import { Bi, dual, en, tr, useLang, type Lang } from "../i18n";
 import {
   readVibrate,
   readVoiceSpeed,
@@ -15,8 +16,8 @@ import {
 
 const TEXT_OPTIONS: { value: TextSize; label: string }[] = [
   { value: "normal", label: "সাধারণ" },
-  { value: "large", label: "বড়" },
-  { value: "larger", label: "আরও বড়" },
+  { value: "large", label: "বড়" },
+  { value: "larger", label: "আরও বড়" },
 ];
 
 const SPEED_OPTIONS: { value: VoiceSpeed; label: string; sub: string }[] = [
@@ -29,14 +30,19 @@ export default function Settings({
   onBack,
   textSize,
   onChangeTextSize,
+  lang,
+  onChangeLang,
   onSetup,
 }: {
   profile: FarmProfile;
   onBack: () => void;
   textSize: TextSize;
   onChangeTextSize: (value: TextSize) => void;
+  lang: Lang;
+  onChangeLang: (value: Lang) => void;
   onSetup: () => void;
 }) {
+  const activeLang = useLang();
   const [speed, setSpeed] = useState<VoiceSpeed>(readVoiceSpeed);
   const [buzzOn, setBuzzOn] = useState(readVibrate);
 
@@ -56,56 +62,125 @@ export default function Settings({
     <section className="view">
       <PhoneHeader title="সেটিংস" onBack={onBack} />
 
-      <p className="lede">পড়তে বা শুনতে সুবিধা অনুযায়ী এখান থেকে ঠিক করে নিন।</p>
+      <p className="lede">
+        <Bi bn="পড়া আর শোনার সুবিধা মতো ঠিক করে নিন।" />
+      </p>
 
       <Card variant="filled" className="panel">
-        <h2 className="panel__title">আমার খামার</h2>
-        <p>এই তথ্যগুলো আপনার ফোনেই সেভ থাকে।</p>
+        <h2 className="panel__title">
+          <Bi bn="ভাষা" />
+        </h2>
+        <p>
+          <Bi bn="পুরো অ্যাপ এই ভাষাতেই চলবে।" />
+        </p>
+        <div className="lang-pick" role="group" aria-label={tr(lang, "ভাষা")}>
+          <button
+            type="button"
+            className={`lang-card${lang === "bn" ? " is-selected" : ""}`}
+            aria-pressed={lang === "bn"}
+            onClick={() => onChangeLang("bn")}
+          >
+            <span className="lang-card__badge" aria-hidden="true">
+              অ
+            </span>
+            <span className="lang-card__name">বাংলা</span>
+            <span className="lang-card__check" aria-hidden="true">
+              {lang === "bn" && "✓"}
+            </span>
+          </button>
+          <button
+            type="button"
+            className={`lang-card${lang === "en" ? " is-selected" : ""}`}
+            aria-pressed={lang === "en"}
+            onClick={() => onChangeLang("en")}
+          >
+            <span className="lang-card__badge" aria-hidden="true">
+              A
+            </span>
+            <span className="lang-card__name">English</span>
+            <span className="lang-card__check" aria-hidden="true">
+              {lang === "en" && "✓"}
+            </span>
+          </button>
+        </div>
+      </Card>
+
+      <Card variant="filled" className="panel">
+        <h2 className="panel__title">
+          <Bi bn="আমার খামার" />
+        </h2>
+        <p>
+          <Bi bn="এই তথ্যগুলো আপনার ফোনেই সেভ থাকে।" />
+        </p>
         <dl className="reasons">
           <div className="reasons__row">
-            <dt>নাম</dt>
-            <dd>{profile.name.trim() || "দেওয়া হয়নি"}</dd>
+            <dt>
+              <Bi bn="নাম" inline />
+            </dt>
+            <dd>{profile.name.trim() || tr(activeLang, "দেওয়া হয়নি")}</dd>
           </div>
           <div className="reasons__row">
-            <dt>জেলা</dt>
-            <dd>{profile.district || "দেওয়া হয়নি"}</dd>
+            <dt>
+              <Bi bn="জেলা" inline />
+            </dt>
+            <dd>{profile.district ? tr(activeLang, profile.district) : tr(activeLang, "দেওয়া হয়নি")}</dd>
           </div>
           <div className="reasons__row">
-            <dt>অবস্থা</dt>
+            <dt>
+              <Bi bn="অবস্থা" inline />
+            </dt>
             <dd>
               {profile.status === "preparing"
-                ? "জমি তৈরি করছি"
+                ? tr(activeLang, "জমি তৈরি করছি")
                 : profile.status === "planted"
-                  ? "রোপণ করেছি"
-                  : "দেওয়া হয়নি"}
+                  ? tr(activeLang, "চারা লাগিয়েছি")
+                  : tr(activeLang, "দেওয়া হয়নি")}
             </dd>
           </div>
           <div className="reasons__row">
-            <dt>মৌসুম</dt>
-            <dd>{seasonLabel(profile.season) ?? "দেওয়া হয়নি"}</dd>
+            <dt>
+              <Bi bn="মৌসুম" inline />
+            </dt>
+            <dd>
+              {seasonLabel(profile.season)
+                ? tr(activeLang, seasonLabel(profile.season)!)
+                : tr(activeLang, "দেওয়া হয়নি")}
+            </dd>
           </div>
           <div className="reasons__row">
-            <dt>জমির ধরন</dt>
-            <dd>{landLabel(profile.landType) ?? "দেওয়া হয়নি"}</dd>
+            <dt>
+              <Bi bn="জমির ধরন" inline />
+            </dt>
+            <dd>
+              {landLabel(profile.landType)
+                ? tr(activeLang, landLabel(profile.landType)!)
+                : tr(activeLang, "দেওয়া হয়নি")}
+            </dd>
           </div>
           <div className="reasons__row">
-            <dt>জমির পরিমাণ</dt>
+            <dt>
+              <Bi bn="জমির পরিমাণ" inline />
+            </dt>
             <dd>
               {profile.areaShotangsho !== null
-                ? `${toBangla(profile.areaShotangsho)} শতাংশ`
-                : "দেওয়া হয়নি"}
+                ? `${num(activeLang, profile.areaShotangsho)} ${tr(activeLang, "শতাংশ")}`
+                : tr(activeLang, "দেওয়া হয়নি")}
             </dd>
           </div>
         </dl>
         <Button variant="filled" size="m" onClick={onSetup}>
-          {hasFarm(profile) ? "তথ্য বদলান" : "তথ্য দিন"}
+          {dual(lang, hasFarm(profile) ? "তথ্য বদলান" : "তথ্য দিন")}
         </Button>
       </Card>
 
       <Card variant="filled" className="panel">
-        <h2 className="panel__title">লেখার সাইজ</h2>
-        <p>বড় করলে পুরো অ্যাপের লেখা বড় দেখাবে।</p>
-        <div className="options" role="group" aria-label="লেখার সাইজ">
+        <h2 className="panel__title">
+          <Bi bn="লেখার সাইজ" />
+        </h2>
+        <p>
+          <Bi bn="বড় করলে পুরো অ্যাপের লেখা বড় দেখাবে।" />
+        </p>
+        <div className="options" role="group" aria-label={tr(lang, "লেখার সাইজ")}>
           {TEXT_OPTIONS.map((option) => {
             const selected = textSize === option.value;
             return (
@@ -122,18 +197,29 @@ export default function Settings({
                 >
                   ক
                 </span>
-                <span className="option__label">{option.label}</span>
+                <span className="option__label">
+                  <Bi bn={option.label} inline />
+                </span>
               </button>
             );
           })}
         </div>
-        <p className="fineprint">এখন লেখা {currentText} সাইজে আছে।</p>
+        <p className="fineprint">
+          <Bi
+            bn={`এখন লেখা ${currentText} সাইজে আছে।`}
+            english={`Text is now ${en(currentText)} size.`}
+          />
+        </p>
       </Card>
 
       <Card variant="filled" className="panel">
-        <h2 className="panel__title">শোনার গতি</h2>
-        <p>উত্তর শোনানোর সময় কত ধীরে বলবে।</p>
-        <div className="options" role="group" aria-label="শোনার গতি">
+        <h2 className="panel__title">
+          <Bi bn="শোনার গতি" />
+        </h2>
+        <p>
+          <Bi bn="উত্তর কত ধীরে শোনাবে।" />
+        </p>
+        <div className="options" role="group" aria-label={tr(lang, "শোনার গতি")}>
           {SPEED_OPTIONS.map((option) => {
             const selected = speed === option.value;
             return (
@@ -145,8 +231,10 @@ export default function Settings({
                 onClick={() => pickSpeed(option.value)}
               >
                 <span className="option__label">
-                  {option.label}
-                  <span className="option__sub">{option.sub}</span>
+                  <Bi bn={option.label} inline />
+                  <span className="option__sub">
+                    <Bi bn={option.sub} inline />
+                  </span>
                 </span>
               </button>
             );
@@ -155,16 +243,22 @@ export default function Settings({
       </Card>
 
       <Card variant="filled" className="panel">
-        <h2 className="panel__title">মাইক ভাইব্রেশন</h2>
-        <p>কথা বলা শুরু বা শেষ হলে ফোন হালকা কাঁপবে।</p>
-        <div className="options" role="group" aria-label="ভাইব্রেশন">
+        <h2 className="panel__title">
+          <Bi bn="মাইক ভাইব্রেশন" />
+        </h2>
+        <p>
+          <Bi bn="কথা বলা শুরু বা শেষ হলে ফোন হালকা কাঁপবে।" />
+        </p>
+        <div className="options" role="group" aria-label={tr(lang, "মাইক ভাইব্রেশন")}>
           <button
             type="button"
             className={`option ${buzzOn ? "is-selected" : ""}`}
             aria-pressed={buzzOn}
             onClick={() => pickBuzz(true)}
           >
-            <span className="option__label">চালু</span>
+            <span className="option__label">
+              <Bi bn="চালু" inline />
+            </span>
           </button>
           <button
             type="button"
@@ -172,11 +266,12 @@ export default function Settings({
             aria-pressed={!buzzOn}
             onClick={() => pickBuzz(false)}
           >
-            <span className="option__label">বন্ধ</span>
+            <span className="option__label">
+              <Bi bn="বন্ধ" inline />
+            </span>
           </button>
         </div>
       </Card>
-
     </section>
   );
 }

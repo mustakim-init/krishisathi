@@ -5,6 +5,7 @@ import { buzz, playbackMs } from "../settings";
 import { LeafIllustration } from "../components/LeafIllustration";
 import Overlay from "../components/Overlay";
 import { formatDay } from "../format";
+import { Bi, dual, en, tr, useLang } from "../i18n";
 import {
   AGE_QUESTION,
   DEMO_ANSWER,
@@ -42,6 +43,7 @@ export default function Talk({
   startWithPhoto?: boolean;
   onIntentUsed?: () => void;
 }) {
+  const lang = useLang();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [phase, setPhase] = useState<Phase>("idle");
   const [step, setStep] = useState(0);
@@ -102,19 +104,24 @@ export default function Talk({
     setHistory(readConversations());
   }, [messages, step, answers, conversationId, demoConversation]);
 
-  const push = (role: ChatMessage["role"], text: string, photo?: PhotoVariant) => {
+  const push = (
+    role: ChatMessage["role"],
+    text: string,
+    photo?: PhotoVariant,
+    textEn?: string,
+  ) => {
     setMessages((current) => [
       ...current,
-      { id: nextId.current++, role, text, ...(photo ? { photo } : {}) },
+      { id: nextId.current++, role, text, ...(textEn ? { textEn } : {}), ...(photo ? { photo } : {}) },
     ]);
   };
 
-  const aiSay = async (token: number, text: string) => {
+  const aiSay = async (token: number, text: string, textEn?: string) => {
     setTyping(true);
     await wait(720);
     if (!alive.current || token !== run.current) return false;
     setTyping(false);
-    push("ai", text);
+    push("ai", text, undefined, textEn);
     return true;
   };
 
@@ -152,7 +159,7 @@ export default function Talk({
       if (!alive.current || token !== run.current) return;
       if (ok) setStep(3);
     } else {
-      const ok = await aiSay(token, "এই সমস্যার পুরো সমাধান নিচে দেখতে পাবেন।");
+      const ok = await aiSay(token, "নিচে পুরো সমাধান দেখুন।");
       if (!alive.current || token !== run.current) return;
       if (!ok) return;
     }
@@ -219,7 +226,8 @@ export default function Talk({
       setPhase("thinking");
       const ok = await aiSay(
         token,
-        `ছবি দেখছি... পাতায় বাদামি দাগ দেখা যাচ্ছে। ${AGE_QUESTION.text}`,
+        `ছবিটা দেখলাম। পাতায় বাদামি দাগ আছে। ${AGE_QUESTION.text}`,
+        `I looked at the photo. The leaf has brown spots. ${en(AGE_QUESTION.text)}`,
       );
       if (!alive.current || token !== run.current) return;
       if (ok) {
@@ -230,7 +238,7 @@ export default function Talk({
     }
 
     setPhase("thinking");
-    const ok = await aiSay(token, "ছবিটা দেখলাম। পাতায় বাদামি দাগ দেখা যাচ্ছে।");
+    const ok = await aiSay(token, "ছবিটা দেখলাম। পাতায় বাদামি দাগ আছে।");
     if (!alive.current || token !== run.current) return;
     if (ok) setPhase("idle");
   };
@@ -304,17 +312,21 @@ export default function Talk({
         <button
           type="button"
           className="talk__menu"
-          aria-label="কথার ইতিহাস"
+          aria-label={tr(lang, "কথার ইতিহাস")}
           onClick={() => setDrawer(true)}
           dangerouslySetInnerHTML={{ __html: ICONS.menu }}
         />
         <div className="talk__titles">
-          <h1 className="talk__title">কথা বলুন</h1>
-          <p className="talk__sub">মুখে বলুন, লিখুন বা ছবি দিন</p>
+          <h1 className="talk__title">
+            <Bi bn="কথা বলুন" />
+          </h1>
+          <p className="talk__sub">
+            <Bi bn="বলুন, লিখুন বা ছবি দিন" />
+          </p>
         </div>
         {messages.length > 0 ? (
           <Button variant="text" size="s" onClick={restart}>
-            নতুন
+            {dual(lang, "নতুন")}
           </Button>
         ) : (
           <span className="talk__top-spacer" aria-hidden="true" />
@@ -331,16 +343,26 @@ export default function Talk({
                   <span />
                   <span />
                 </div>
-                <h2 className="talk__empty-title">শুনছি, বলুন...</h2>
-                <p className="talk__empty-hint">আপনার সমস্যাটি মুখে বলুন।</p>
+                <h2 className="talk__empty-title">
+                  <Bi bn="শুনছি, বলুন..." />
+                </h2>
+                <p className="talk__empty-hint">
+                  <Bi bn="বলুন, শুনছি।" />
+                </p>
               </>
             ) : (
               <>
-                <h2 className="talk__welcome-title">কী সমস্যা হচ্ছে?</h2>
-                <p className="talk__empty-hint">মুখে বলুন, লিখুন বা পাতার ছবি দিন।</p>
+                <h2 className="talk__welcome-title">
+                  <Bi bn="কী সমস্যা হচ্ছে?" />
+                </h2>
+                <p className="talk__empty-hint">
+                  <Bi bn="বলুন, লিখুন বা পাতার ছবি দিন।" />
+                </p>
 
                 <div className="talk__examples">
-                  <span className="talk__examples-label">যেমন বলতে পারেন</span>
+                  <span className="talk__examples-label">
+                    <Bi bn="যেমন বলতে পারেন" />
+                  </span>
                   {EXAMPLE_PROMPTS.map((example) => (
                     <button
                       key={example}
@@ -348,7 +370,7 @@ export default function Talk({
                       className="talk__example"
                       onClick={() => void ask(example)}
                     >
-                      {example}
+                      <Bi bn={example} />
                     </button>
                   ))}
                 </div>
@@ -365,10 +387,14 @@ export default function Talk({
             {message.photo ? (
               <span className="bubble__photo">
                 <LeafIllustration variant={message.photo} />
-                <span className="bubble__photo-tag">অঙ্কিত নমুনা (ডেমো)</span>
+                <span className="bubble__photo-tag">
+                  <Bi bn="আঁকা নমুনা (ডেমো)" />
+                </span>
               </span>
             ) : (
-              <span>{message.text}</span>
+              <span>
+                <Bi bn={message.text} english={message.textEn} />
+              </span>
             )}
             {message.role === "ai" && (
               <button
@@ -377,19 +403,23 @@ export default function Talk({
                 onClick={() => togglePlay(message.id)}
               >
                 <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.volume }} />
-                <span>{playing === message.id ? "থামান" : "শুনুন"}</span>
+                <span>{dual(lang, playing === message.id ? "থামান" : "শুনুন")}</span>
               </button>
             )}
           </div>
         ))}
 
-        {typing && <div className="bubble bubble--ai">উত্তর তৈরি হচ্ছে...</div>}
+        {typing && (
+          <div className="bubble bubble--ai">
+            <Bi bn="উত্তর তৈরি হচ্ছে..." />
+          </div>
+        )}
 
         {quickReplies.length > 0 && (
           <div className="talk__chips talk__chips--inline">
             {quickReplies.map((item) => (
               <button key={item} type="button" className="chip-btn" onClick={() => void reply(item)}>
-                {item}
+                <Bi bn={item} />
               </button>
             ))}
           </div>
@@ -398,7 +428,7 @@ export default function Talk({
         {step === 3 && phase === "idle" && messages.length > 0 && (
           <div className="talk__chips talk__chips--inline">
             <Button variant="filled" size="m" onClick={() => onResult(answers)}>
-              পুরো সমাধান দেখুন
+              {dual(lang, "পুরো সমাধান দেখুন")}
             </Button>
           </div>
         )}
@@ -412,7 +442,7 @@ export default function Talk({
             <button
               type="button"
               className="composer__camera"
-              aria-label="পাতার ছবি দিন"
+              aria-label={tr(lang, "পাতার ছবি দিন")}
               onClick={() => setSheet(true)}
               dangerouslySetInnerHTML={{ __html: ICONS.camera }}
             />
@@ -420,22 +450,26 @@ export default function Talk({
               className="composer__input"
               type="text"
               value={draft}
-              placeholder="আপনার সমস্যা লিখুন..."
-              aria-label="আপনার সমস্যা লিখুন"
+              placeholder={tr(lang, "আপনার সমস্যা লিখুন...")}
+              aria-label={tr(lang, "আপনার সমস্যা লিখুন")}
               enterKeyHint="send"
               onChange={(event) => setDraft(event.target.value)}
             />
           </div>
 
           {draft.trim() ? (
-            <button type="submit" className="composer__action composer__action--send" aria-label="পাঠান">
+            <button
+              type="submit"
+              className="composer__action composer__action--send"
+              aria-label={tr(lang, "পাঠান")}
+            >
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.send }} />
             </button>
           ) : phase === "listening" ? (
             <button
               type="button"
               className="composer__action composer__action--stop"
-              aria-label="থামুন"
+              aria-label={tr(lang, "থামুন")}
               onClick={stop}
             >
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.close }} />
@@ -444,7 +478,7 @@ export default function Talk({
             <button
               type="button"
               className="composer__action composer__action--send"
-              aria-label="সমাধান দেখুন"
+              aria-label={tr(lang, "সমাধান দেখুন")}
               onClick={() => onResult(answers)}
             >
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.check }} />
@@ -453,7 +487,7 @@ export default function Talk({
             <button
               type="button"
               className="composer__action composer__action--mic"
-              aria-label="কথা বলুন"
+              aria-label={tr(lang, "কথা বলুন")}
               onClick={() => void voiceTurn()}
               disabled={phase === "thinking"}
             >
@@ -469,23 +503,30 @@ export default function Talk({
             <button
               type="button"
               className="drawer__scrim"
-              aria-label="বন্ধ করুন"
+              aria-label={tr(lang, "বন্ধ করুন")}
               onClick={() => setDrawer(false)}
             />
-            <aside className="drawer__panel" role="dialog" aria-modal="true" aria-label="কথার ইতিহাস">
+            <aside
+              className="drawer__panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label={tr(lang, "কথার ইতিহাস")}
+            >
               <div className="drawer__head">
-                <h2 className="drawer__title">কথার ইতিহাস</h2>
+                <h2 className="drawer__title">
+                  <Bi bn="কথার ইতিহাস" />
+                </h2>
                 <button
                   type="button"
                   className="drawer__close"
-                  aria-label="বন্ধ করুন"
+                  aria-label={tr(lang, "বন্ধ করুন")}
                   onClick={() => setDrawer(false)}
                   dangerouslySetInnerHTML={{ __html: ICONS.close }}
                 />
               </div>
 
               <Button variant="filled" size="m" onClick={restart}>
-                নতুন কথা শুরু করুন
+                {dual(lang, "নতুন কথা শুরু করুন")}
               </Button>
 
               <ul className="drawer__list">
@@ -496,10 +537,12 @@ export default function Talk({
                       className={`drawer__item${item.id === conversationId ? " is-current" : ""}`}
                       onClick={() => loadConversation(item)}
                     >
-                      <span className="drawer__item-title">{item.title}</span>
+                      <span className="drawer__item-title">
+                        <Bi bn={item.title} />
+                      </span>
                       <span className="drawer__item-meta">
-                        {formatDay(item.updatedAt)}
-                        {item.demo ? " · ডেমো" : ""}
+                        {formatDay(item.updatedAt, lang)}
+                        {item.demo ? ` · ${tr(lang, "ডেমো")}` : ""}
                       </span>
                     </button>
                   </li>
@@ -514,18 +557,22 @@ export default function Talk({
                   onSaved();
                 }}
               >
-                সব সংরক্ষিত তথ্য দেখুন
+                <Bi bn="সংরক্ষিত সব কথা" />
               </button>
             </aside>
           </div>
         )}
 
-        <BottomSheet open={sheet} headline="পাতার ছবি দিন" onClose={() => setSheet(false)}>
+        <BottomSheet
+          open={sheet}
+          headline={tr(lang, "পাতার ছবি দিন")}
+          onClose={() => setSheet(false)}
+        >
           <div className="sheet-body">
             <p className="fineprint">
-              ডেমোতে ক্যামেরা বা গ্যালারি খোলে না। নিচের নমুনা ছবি থেকে একটি বেছে নিন।
+              <Bi bn="ডেমোতে ক্যামেরা খোলে না। নিচের ছবিগুলোর একটা বেছে নিন।" />
             </p>
-            <div className="samples" role="group" aria-label="নমুনা ছবি বাছুন">
+            <div className="samples" role="group" aria-label={tr(lang, "নমুনা ছবি বাছুন")}>
               {PHOTO_SAMPLES.map((sample) => (
                 <button
                   key={sample.id}
@@ -534,11 +581,15 @@ export default function Talk({
                   onClick={() => void sendPhoto(sample.id)}
                 >
                   <LeafIllustration variant={sample.id} />
-                  <span>{sample.label}</span>
+                  <span>
+                    <Bi bn={sample.label} />
+                  </span>
                 </button>
               ))}
             </div>
-            <p className="fineprint">ছবি পাঠালে অ্যাপ আরও দুটি ছোট প্রশ্ন করবে।</p>
+            <p className="fineprint">
+              <Bi bn="ছবি দিলে আরও দুটো প্রশ্ন করবে।" />
+            </p>
           </div>
         </BottomSheet>
       </Overlay>

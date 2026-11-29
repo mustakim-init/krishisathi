@@ -1,5 +1,7 @@
-/* A drawn sample leaf. Not a photograph, so it is labelled "অঙ্কিত নমুনা ছবি"
+/* A drawn sample leaf. Not a photograph, so it is labelled "আঁকা নমুনা ছবি"
    everywhere it appears. Three variants differ only in how many spots they show. */
+
+import { tr, useLang } from "../i18n";
 
 type Variant = 1 | 2 | 3;
 
@@ -33,10 +35,16 @@ const SPOTS: Record<Variant, Array<[number, number, number, number, number]>> = 
 const VEINS = [0, 1, 2, 3, 4, 5];
 
 export function LeafIllustration({ variant }: { variant: Variant }) {
+  const lang = useLang();
   const gradientId = `leaf-gradient-${variant}`;
 
   return (
-    <svg className="leaf" viewBox="0 0 160 200" role="img" aria-label="অঙ্কিত নমুনা পাতা">
+    <svg
+      className="leaf"
+      viewBox="0 0 160 200"
+      role="img"
+      aria-label={tr(lang, "আঁকা নমুনা পাতা")}
+    >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#93ca6f" />

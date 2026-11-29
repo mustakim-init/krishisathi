@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Button } from "material/react";
 import Card from "../components/Card";
 import { ICONS } from "../icons";
-import { fromBangla, toBangla } from "../format";
+import { fromBangla, num } from "../format";
 import type { Auth } from "../auth";
+import { Bi, dual, tr, useLang } from "../i18n";
 
 const DEMO_OTP = "1234";
 
@@ -14,21 +15,18 @@ export default function Login({
   onDone: (auth: Auth) => void;
   onSkip: () => void;
 }) {
+  const lang = useLang();
   const [stage, setStage] = useState<"phone" | "otp">("phone");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const [resent, setResent] = useState(false);
 
-  const digits = fromBangla(phone).replace(/\D/g, "").slice(0, 11);
-  const validPhone = digits.length === 11 && digits.startsWith("01");
+  const digits = fromBangla(phone).replace(/\D/g, "");
   const code = fromBangla(otp).replace(/\D/g, "").slice(0, 4);
 
+  /* Demo only: whatever is typed (even nothing) moves on to the code step. */
   const sendCode = () => {
-    if (!validPhone) {
-      setError("১১ সংখ্যার মোবাইল নম্বর লিখুন। যেমন: ০১৭xxxxxxxxx");
-      return;
-    }
     setError("");
     setResent(false);
     setStage("otp");
@@ -52,28 +50,35 @@ export default function Login({
             aria-hidden="true"
             dangerouslySetInnerHTML={{ __html: ICONS.sprout }}
           />
-          <h1 className="login__title">কৃষিসাথী</h1>
+          <h1 className="login__title">
+            <Bi bn="কৃষিসাথী" />
+          </h1>
           <p className="login__tagline">
-            {stage === "phone" ? "আপনার হিসাব তৈরি করুন" : "শুধু একটি কোড, পাসওয়ার্ড নয়"}
+            <Bi
+              bn={
+                stage === "phone"
+                  ? "আপনার হিসাব তৈরি করুন"
+                  : "শুধু একটি কোড, পাসওয়ার্ড নয়"
+              }
+            />
           </p>
         </div>
 
         {stage === "phone" ? (
           <Card variant="filled" className="panel login__card">
-            <h2 className="panel__title">মোবাইল নম্বর দিয়ে</h2>
-            <p className="fineprint">নম্বর দিলে একটি ৪ সংখ্যার কোড পাঠানো হবে (ডেমো)।</p>
-
             <label className="setup__field">
-              <span className="setup__field-label">মোবাইল নম্বর</span>
+              <span className="setup__field-label">
+                <Bi bn="মোবাইল নম্বর" />
+              </span>
               <span className="login__phone">
-                <span className="login__prefix">+৮৮</span>
+                <span className="login__prefix">+{num(lang, "88")}</span>
                 <input
                   className="setup__input login__phone-input"
                   type="tel"
                   inputMode="numeric"
                   autoComplete="tel"
                   value={phone}
-                  placeholder="০১৭০০০০০০০০"
+                  placeholder={lang === "bn" ? "০১৭০০০০০০০০" : "01700000000"}
                   onChange={(event) => {
                     setPhone(event.target.value);
                     setError("");
@@ -82,18 +87,14 @@ export default function Login({
               </span>
             </label>
 
-            {error && (
-              <p className="login__error" role="alert">
-                {error}
-              </p>
-            )}
-
             <Button variant="filled" size="l" onClick={sendCode}>
-              কোড পাঠান
+              {dual(lang, "কোড পাঠান")}
             </Button>
 
             <div className="login__or" aria-hidden="true">
-              <span>অথবা</span>
+              <span>
+                <Bi bn="অথবা" inline />
+              </span>
             </div>
 
             <Button
@@ -102,26 +103,41 @@ export default function Login({
               icon={ICONS.mail}
               onClick={() => onDone({ method: "google", email: "demo.farmer@gmail.com" })}
             >
-              জিমেইল লগইন
+              {dual(lang, "জিমেইল লগইন")}
             </Button>
 
             <p className="login__demo">
-              ডেমো লগইন: কোনো আসল এসএমএস বা জিমেইল সংযোগ নেই। কোডটি পর্দায় দেখানো হবে।
+              <Bi bn="ডেমো: আসল এসএমএস বা জিমেইল নেই।" />
             </p>
           </Card>
         ) : (
           <Card variant="filled" className="panel login__card">
-            <h2 className="panel__title">কোড যাচাই করুন</h2>
+            <h2 className="panel__title">
+              <Bi bn="কোড যাচাই করুন" />
+            </h2>
             <p className="fineprint">
-              +৮৮ {toBangla(digits.replace(/^0/, ""))} নম্বরে কোড পাঠানো হয়েছে।
+              <Bi
+                bn={
+                  digits
+                    ? `+৮৮ ${num("bn", digits.replace(/^0/, ""))} নম্বরে কোড পাঠানো হয়েছে।`
+                    : "আপনার নম্বরে কোড পাঠানো হয়েছে (ডেমো)।"
+                }
+                english={
+                  digits
+                    ? `A code was sent to +88 ${digits.replace(/^0/, "")}.`
+                    : "A code was sent to your number (demo)."
+                }
+              />
             </p>
 
             <div className="login__demo-code">
-              ডেমো কোড: <strong>১২৩৪</strong>
+              <Bi bn="ডেমো কোড:" inline /> <strong>{num(lang, "1234")}</strong>
             </div>
 
             <label className="setup__field">
-              <span className="setup__field-label">৪ সংখ্যার কোড</span>
+              <span className="setup__field-label">
+                <Bi bn="৪ সংখ্যার কোড" />
+              </span>
               <input
                 className="setup__input login__otp"
                 type="text"
@@ -129,7 +145,7 @@ export default function Login({
                 autoComplete="one-time-code"
                 maxLength={4}
                 value={otp}
-                placeholder="১২৩৪"
+                placeholder={num(lang, "1234")}
                 onChange={(event) => {
                   setOtp(event.target.value);
                   setError("");
@@ -137,16 +153,20 @@ export default function Login({
               />
             </label>
 
-            {resent && <p className="fineprint">কোড আবার পাঠানো হয়েছে (ডেমো)।</p>}
+            {resent && (
+              <p className="fineprint">
+                <Bi bn="কোড আবার পাঠানো হয়েছে (ডেমো)।" />
+              </p>
+            )}
 
             {error && (
               <p className="login__error" role="alert">
-                {error}
+                <Bi bn={error} />
               </p>
             )}
 
             <Button variant="filled" size="l" onClick={verify}>
-              যাচাই করুন
+              {dual(lang, "যাচাই করুন")}
             </Button>
 
             <div className="login__row">
@@ -159,7 +179,7 @@ export default function Login({
                   setResent(true);
                 }}
               >
-                কোড আবার পাঠান
+                <Bi bn="কোড আবার পাঠান" />
               </button>
               <button
                 type="button"
@@ -170,14 +190,14 @@ export default function Login({
                   setError("");
                 }}
               >
-                নম্বর বদলান
+                <Bi bn="নম্বর বদলান" />
               </button>
             </div>
           </Card>
         )}
 
         <button type="button" className="login__skip" onClick={onSkip}>
-          লগইন ছাড়া চালিয়ে যান
+          {tr(lang, "লগইন ছাড়া চালিয়ে যান")}
         </button>
       </div>
     </section>

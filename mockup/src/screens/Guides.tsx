@@ -3,8 +3,9 @@ import { Button } from "material/react";
 import Card from "../components/Card";
 import { ICONS } from "../icons";
 import { PhoneHeader } from "../components/PhoneHeader";
-import { toBangla } from "../format";
+import { num } from "../format";
 import { playbackMs } from "../settings";
+import { Bi, dual, useLang } from "../i18n";
 
 type Stage = {
   id: string;
@@ -77,6 +78,7 @@ const STAGES: Stage[] = [
 ];
 
 export default function Guides({ onTalk, onBack }: { onTalk: () => void; onBack: () => void }) {
+  const lang = useLang();
   const [open, setOpen] = useState<string | null>("growth");
   const [playing, setPlaying] = useState<string | null>(null);
 
@@ -90,18 +92,22 @@ export default function Guides({ onTalk, onBack }: { onTalk: () => void; onBack:
 
   return (
     <section className="view">
-      <PhoneHeader title="সঠিক চাষের নিয়ম" onBack={onBack} />
+      <PhoneHeader title="চাষের নিয়ম" onBack={onBack} />
 
       <div className="offline">
         <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.offline }} />
         <div>
-          <p className="offline__title">অফলাইনেও দেখা যাবে</p>
-          <p className="offline__sub">ইন্টারনেট না থাকলেও এই নিয়মগুলো পড়া ও শোনা যাবে।</p>
+          <p className="offline__title">
+            <Bi bn="অফলাইনেও দেখা যাবে" />
+          </p>
+          <p className="offline__sub">
+            <Bi bn="ইন্টারনেট ছাড়াও পড়া আর শোনা যাবে।" />
+          </p>
         </div>
       </div>
 
       <p className="lede">
-        ধান চাষের ছয়টি ধাপ নিচে দেওয়া আছে। যেকোনো ধাপে চাপ দিলে তিনটি সহজ কাজ দেখতে পাবেন।
+        <Bi bn="ধানের ছয়টা ধাপ। যেটায় চাপ দেবেন, সেই ধাপের কাজ দেখাবে।" />
       </p>
 
       <div className="stages">
@@ -116,11 +122,15 @@ export default function Guides({ onTalk, onBack }: { onTalk: () => void; onBack:
                 onClick={() => setOpen(isOpen ? null : stage.id)}
               >
                 <span className="stage__num" aria-hidden="true">
-                  {toBangla(index + 1)}
+                  {num(lang, index + 1)}
                 </span>
                 <span className="stage__text">
-                  <span className="stage__title">{stage.title}</span>
-                  <span className="stage__summary">{stage.summary}</span>
+                  <span className="stage__title">
+                    <Bi bn={stage.title} />
+                  </span>
+                  <span className="stage__summary">
+                    <Bi bn={stage.summary} />
+                  </span>
                 </span>
                 <span
                   className={`stage__chevron ${isOpen ? "is-open" : ""}`}
@@ -133,11 +143,13 @@ export default function Guides({ onTalk, onBack }: { onTalk: () => void; onBack:
                 <div className="stage__body">
                   <ol className="steps steps--compact">
                     {stage.steps.map((step) => (
-                      <li key={step}>{step}</li>
+                      <li key={step}>
+                        <Bi bn={step} />
+                      </li>
                     ))}
                   </ol>
                   <Button variant="text" size="s" icon={ICONS.volume} onClick={() => listen(stage.id)}>
-                    {playing === stage.id ? "শোনানো হচ্ছে..." : "শুনুন"}
+                    {dual(lang, playing === stage.id ? "শোনানো হচ্ছে..." : "শুনুন")}
                   </Button>
                 </div>
               )}
@@ -147,10 +159,14 @@ export default function Guides({ onTalk, onBack }: { onTalk: () => void; onBack:
       </div>
 
       <Card variant="outlined" className="panel panel--cta">
-        <h2 className="panel__title">পাতায় সমস্যা দেখছেন?</h2>
-        <p>ছবি বা কথা দিয়ে জানান, অ্যাপ সম্ভাব্য কারণ বলে দেবে।</p>
+        <h2 className="panel__title">
+          <Bi bn="পাতায় সমস্যা দেখছেন?" />
+        </h2>
+        <p>
+          <Bi bn="ছবি দিন বা কথা বলুন, সম্ভাব্য কারণ জানা যাবে।" />
+        </p>
         <Button variant="filled" size="m" icon={ICONS.mic} onClick={onTalk}>
-          কথা বলুন
+          {dual(lang, "কথা বলুন")}
         </Button>
       </Card>
     </section>

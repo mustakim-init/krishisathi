@@ -1,64 +1,130 @@
+import { useState } from "react";
 import { Button } from "material/react";
 import { ICONS } from "../icons";
+import { dual, tr, useLang, type Lang } from "../i18n";
+import { num } from "../format";
+
+const TOTAL = 4;
+
+const STEPS = [
+  {
+    icon: "mic",
+    title: "মুখে বলুন, উত্তর শুনুন",
+    text: "বড় মাইক চেপে সমস্যা বলুন। অ্যাপ ছোট প্রশ্ন করে, সহজ করে উত্তর দেয়।",
+  },
+  {
+    icon: "camera",
+    title: "পাতার ছবি দেখান",
+    text: "দাগ বা পোকা দেখলে কাছ থেকে ছবি তুলুন। অ্যাপ আরও দুটি প্রশ্ন করবে।",
+  },
+  {
+    icon: "book",
+    title: "সবকিছু এক জায়গায়",
+    text: "গাইড, আজকের কাজ, খরচের খাতা আর জরুরি নম্বর। ইন্টারনেট ছাড়াও পাবেন।",
+  },
+] as const;
 
 export default function Onboarding({
   onFinish,
-  onGuide,
+  onLangChange,
 }: {
   onFinish: () => void;
-  onGuide: () => void;
+  onLangChange: (lang: Lang) => void;
 }) {
+  const lang = useLang();
+  const [step, setStep] = useState(0);
+  const last = step === TOTAL - 1;
+
+  const next = () => {
+    if (last) onFinish();
+    else setStep(step + 1);
+  };
+
   return (
-    <section className="view view--welcome">
-      <div className="welcome__body">
-        <div className="welcome__hero">
-          <div
-            className="welcome__logo"
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: ICONS.sprout }}
-          />
-          <h1 className="welcome__brand">কৃষিসাথী</h1>
-          <p className="welcome__tagline">ধানের সমস্যা? কথা বলুন, সমাধান শুনুন।</p>
-          <p className="welcome__sub">
-            মোবাইল নম্বর দিয়ে ঢুকুন — পাসওয়ার্ড লাগবে না। অ্যাপ খুলে সরাসরি কথা বলুন।
-          </p>
-        </div>
+    <section className="view view--onboard">
+      <header className="onboard__top">
+        <span className="onboard__brand">{tr(lang, "কৃষিসাথী")}</span>
+        <span className="onboard__count">
+          {tr(lang, "ধাপ")} {num(lang, step + 1)} / {num(lang, TOTAL)}
+        </span>
+      </header>
 
-        <div className="welcome__pillars">
-          <div className="pillar">
-            <span
-              className="pillar__icon"
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: ICONS.mic }}
-            />
-            <span className="pillar__label">কথা বলে সমাধান</span>
-          </div>
-          <div className="pillar">
-            <span
-              className="pillar__icon"
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: ICONS.camera }}
-            />
-            <span className="pillar__label">পাতার ছবি দেখান</span>
-          </div>
-          <div className="pillar">
-            <span
-              className="pillar__icon"
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: ICONS.offline }}
-            />
-            <span className="pillar__label">অফলাইনেও গাইড</span>
-          </div>
-        </div>
+      <div className="onboard__dots" aria-hidden="true">
+        {Array.from({ length: TOTAL }, (_, dot) => (
+          <span key={dot} className={`onboard__dot${dot <= step ? " is-active" : ""}`} />
+        ))}
+      </div>
 
-        <div className="welcome__actions">
-          <Button variant="filled" size="l" onClick={onFinish}>
-            শুরু করুন
+      <div className="onboard__body">
+        {step === 0 ? (
+          <>
+            <div
+              className="onboard__art"
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: ICONS.globe }}
+            />
+            <h1 className="onboard__title">
+              <span lang="bn">ভাষা বেছে নিন</span>
+              <span className="onboard__title-en" lang="en">
+                Choose your language
+              </span>
+            </h1>
+            <p className="onboard__text">{tr(lang, "পুরো অ্যাপ এই ভাষাতেই চলবে।")}</p>
+
+            <div className="lang-pick" role="group" aria-label={tr(lang, "ভাষা বেছে নিন")}>
+              <button
+                type="button"
+                className={`lang-card${lang === "bn" ? " is-selected" : ""}`}
+                aria-pressed={lang === "bn"}
+                onClick={() => onLangChange("bn")}
+              >
+                <span className="lang-card__badge" aria-hidden="true">
+                  অ
+                </span>
+                <span className="lang-card__name">বাংলা</span>
+                <span className="lang-card__check" aria-hidden="true">
+                  {lang === "bn" && <span dangerouslySetInnerHTML={{ __html: ICONS.check }} />}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className={`lang-card${lang === "en" ? " is-selected" : ""}`}
+                aria-pressed={lang === "en"}
+                onClick={() => onLangChange("en")}
+              >
+                <span className="lang-card__badge" aria-hidden="true">
+                  A
+                </span>
+                <span className="lang-card__name">English</span>
+                <span className="lang-card__check" aria-hidden="true">
+                  {lang === "en" && <span dangerouslySetInnerHTML={{ __html: ICONS.check }} />}
+                </span>
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div
+              className="onboard__art"
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: ICONS[STEPS[step - 1].icon] }}
+            />
+            <h1 className="onboard__title">{tr(lang, STEPS[step - 1].title)}</h1>
+            <p className="onboard__text">{tr(lang, STEPS[step - 1].text)}</p>
+          </>
+        )}
+      </div>
+
+      <div className="onboard__actions">
+        <Button variant="filled" size="l" onClick={next}>
+          {dual(lang, last ? "শুরু করুন" : "পরবর্তী")}
+        </Button>
+        {step > 0 && (
+          <Button variant="text" size="m" onClick={() => setStep(step - 1)}>
+            {dual(lang, "পেছনে")}
           </Button>
-          <Button variant="text" size="m" onClick={onGuide}>
-            কীভাবে চালাবেন দেখুন
-          </Button>
-        </div>
+        )}
       </div>
     </section>
   );

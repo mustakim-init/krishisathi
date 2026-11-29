@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "material/react";
-import { toBangla } from "../format";
+import { num } from "../format";
+import { Bi, dual, tr, useLang } from "../i18n";
 
 type Step = {
   target: string;
@@ -25,7 +26,7 @@ const STEPS: Step[] = [
   {
     target: "[data-coach='tabs']",
     title: "নিচের বার দিয়ে স্ক্রিন বদলান",
-    body: "হোম, কথা বলুন, আমার জমি আর সাহায্য — যেকোনো সময় যেতে পারবেন।",
+    body: "হোম, কথা বলুন, আমার জমি আর সাহায্য। যেকোনো সময় যেতে পারবেন।",
     side: "above",
   },
 ];
@@ -33,6 +34,7 @@ const STEPS: Step[] = [
 type Box = { top: number; left: number; width: number; height: number };
 
 export default function CoachMarks({ onDone }: { onDone: () => void }) {
+  const lang = useLang();
   const [index, setIndex] = useState(0);
   const [spot, setSpot] = useState<Box | null>(null);
   const [bubble, setBubble] = useState({ top: 0, left: 0 });
@@ -104,7 +106,13 @@ export default function CoachMarks({ onDone }: { onDone: () => void }) {
   const last = index === STEPS.length - 1;
 
   return (
-    <div className="coach" ref={rootRef} role="dialog" aria-modal="true" aria-label="অ্যাপ চালানোর পরিচিতি">
+    <div
+      className="coach"
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={tr(lang, "অ্যাপ চালানোর পরিচিতি")}
+    >
       {spot && (
         <div
           className="coach__spot"
@@ -114,16 +122,24 @@ export default function CoachMarks({ onDone }: { onDone: () => void }) {
 
       <div className="coach__bubble" ref={bubbleRef} style={{ top: bubble.top, left: bubble.left }}>
         <p className="coach__count">
-          ধাপ {toBangla(index + 1)} / {toBangla(STEPS.length)}
+          <Bi
+            bn={`ধাপ ${num("bn", index + 1)} / ${num("bn", STEPS.length)}`}
+            english={`Step ${index + 1} / ${STEPS.length}`}
+            inline
+          />
         </p>
-        <p className="coach__title">{step.title}</p>
-        <p className="coach__body">{step.body}</p>
+        <p className="coach__title">
+          <Bi bn={step.title} />
+        </p>
+        <p className="coach__body">
+          <Bi bn={step.body} />
+        </p>
         <div className="coach__actions">
           <Button variant="text" size="s" onClick={onDone}>
-            বাদ দিন
+            {dual(lang, "বাদ দিন")}
           </Button>
           <Button variant="filled" size="s" onClick={() => (last ? onDone() : setIndex(index + 1))}>
-            {last ? "বুঝেছি" : "পরবর্তী"}
+            {dual(lang, last ? "বুঝেছি" : "পরবর্তী")}
           </Button>
         </div>
       </div>

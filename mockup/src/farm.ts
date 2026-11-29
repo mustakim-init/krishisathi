@@ -33,8 +33,8 @@ export const EMPTY_PROFILE: FarmProfile = {
 const PROFILE_KEY = "krishisathi.farmProfile";
 
 export const CROP_STATUSES: ReadonlyArray<{ value: CropStatus; label: string; sub: string }> = [
-  { value: "preparing", label: "জমি তৈরি করছি", sub: "এখনো চারা রোপণ করিনি" },
-  { value: "planted", label: "চারা রোপণ করেছি", sub: "মাঠে ধান লাগানো আছে" },
+  { value: "preparing", label: "জমি তৈরি করছি", sub: "চারা এখনো লাগাইনি" },
+  { value: "planted", label: "চারা লাগিয়েছি", sub: "মাঠে ধান আছে" },
 ];
 
 export const SEASONS: ReadonlyArray<{ value: Season; label: string; sub: string }> = [
@@ -134,21 +134,28 @@ export function tasksForProfile(profile: FarmProfile): string[] {
   ];
 }
 
-export function suggestionForProfile(profile: FarmProfile): string {
-  const landNote =
+/** The advice is two sentences so each part can be translated on its own. */
+export function suggestionPartsForProfile(profile: FarmProfile): { land: string; next: string } {
+  const land =
     profile.landType === "low"
       ? "নিচু জমি হওয়ায় বাড়তি পানি বের করার নালা পরিষ্কার রাখা জরুরি।"
       : profile.landType === "high"
         ? "উঁচু জমি হওয়ায় সেচ ও রস ধরে রাখার দিকে খেয়াল রাখুন।"
         : "মাঝারি জমিতে সময়মতো সেচ ও আগাছা দমন করলে ভালো ফলন পাওয়া যায়।";
 
-  if (profile.status === "preparing") {
-    return `${landNote} চারা রোপণের আগে কৃষি অফিসের পরামর্শ অনুযায়ী ভিত্তি সার ব্যবহার করুন।`;
-  }
-  if (profile.fertilizers.includes("এখনো দিইনি")) {
-    return `${landNote} এখনো সার না দিয়ে থাকলে গাছের বয়স অনুযায়ী সঠিক মাত্রা কৃষি অফিস থেকে জেনে নিন।`;
-  }
-  return `${landNote} নিয়মিত পাতার রঙ পর্যবেক্ষণ করুন; অপ্রয়োজনীয় ওষুধ স্প্রে করা থেকে বিরত থাকুন।`;
+  const next =
+    profile.status === "preparing"
+      ? "চারা রোপণের আগে কৃষি অফিসের পরামর্শ অনুযায়ী ভিত্তি সার ব্যবহার করুন।"
+      : profile.fertilizers.includes("এখনো দিইনি")
+        ? "এখনো সার না দিয়ে থাকলে গাছের বয়স অনুযায়ী সঠিক মাত্রা কৃষি অফিস থেকে জেনে নিন।"
+        : "নিয়মিত পাতার রঙ পর্যবেক্ষণ করুন; অপ্রয়োজনীয় ওষুধ স্প্রে করা থেকে বিরত থাকুন।";
+
+  return { land, next };
+}
+
+export function suggestionForProfile(profile: FarmProfile): string {
+  const { land, next } = suggestionPartsForProfile(profile);
+  return `${land} ${next}`;
 }
 
 function isSeason(value: unknown): value is Season {

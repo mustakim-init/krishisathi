@@ -1,4 +1,5 @@
 import { formatDate } from "./format";
+import type { Lang } from "./i18n";
 
 export type WeatherKind = "sun" | "cloudSun" | "cloud" | "rain" | "storm";
 
@@ -58,6 +59,16 @@ const FULL_WEEKDAYS = [
   "শুক্রবার",
   "শনিবার",
 ];
+const WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const FULL_WEEKDAYS_EN = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 
 export type WeatherLabel = {
   label: string;
@@ -65,15 +76,18 @@ export type WeatherLabel = {
   date: string;
 };
 
-/** The next seven calendar days, starting today. */
-export function nextSevenDays(): WeatherLabel[] {
+/** The next seven calendar days, starting today, in the chosen language. */
+export function nextSevenDays(lang: Lang = "bn"): WeatherLabel[] {
   const today = new Date();
+  const short = lang === "bn" ? WEEKDAYS : WEEKDAYS_EN;
+  const full = lang === "bn" ? FULL_WEEKDAYS : FULL_WEEKDAYS_EN;
+  const todayLabel = lang === "bn" ? "আজ" : "Today";
   return Array.from({ length: 7 }, (_, index) => {
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() + index);
     return {
-      label: index === 0 ? "আজ" : WEEKDAYS[day.getDay()],
-      fullLabel: index === 0 ? "আজ" : FULL_WEEKDAYS[day.getDay()],
-      date: formatDate(day.getTime()),
+      label: index === 0 ? todayLabel : short[day.getDay()],
+      fullLabel: index === 0 ? todayLabel : full[day.getDay()],
+      date: formatDate(day.getTime(), lang),
     };
   });
 }

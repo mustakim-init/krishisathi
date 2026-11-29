@@ -41,6 +41,9 @@ export const ICONS = {
   ),
   diary: wrap(`<path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2v-17Z"/><path d="M9 8h6M9 12h6"/>`),
   person: wrap(`<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>`),
+  globe: wrap(
+    `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 4.2 6 4.2 9s-1.4 6-4.2 9c-2.8-3-4.2-6-4.2-9S9.2 6 12 3Z"/>`,
+  ),
   menu: wrap(`<path d="M4 7h16M4 12h16M4 17h16"/>`),
   play: wrap(`<path d="M8 5.5v13l11-6.5Z"/>`),
   pause: wrap(`<path d="M9 5.5v13M15 5.5v13"/>`),

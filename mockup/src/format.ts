@@ -1,3 +1,5 @@
+import type { Lang } from "./i18n";
+
 const BANGLA_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 const ENGLISH_FROM_BANGLA: Record<string, string> = {
   "০": "0",
@@ -22,7 +24,12 @@ export function fromBangla(value: string): string {
   return value.replace(/[০-৯]/g, (digit) => ENGLISH_FROM_BANGLA[digit] ?? digit);
 }
 
-const MONTHS = [
+/** A number in the chosen language's digits. */
+export function num(lang: Lang, value: number | string): string {
+  return lang === "bn" ? toBangla(value) : String(value);
+}
+
+const BANGLA_MONTHS = [
   "জানুয়ারি",
   "ফেব্রুয়ারি",
   "মার্চ",
@@ -37,22 +44,39 @@ const MONTHS = [
   "ডিসেম্বর",
 ];
 
+const ENGLISH_MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 function startOfDay(date: Date): number {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
 }
 
-/** Short Bangla date for saved items: আজ / গতকাল / ২৫ নভেম্বর. */
-export function formatDay(timestamp: number): string {
+/** Short date for saved items: Today / Yesterday / 25 November. */
+export function formatDay(timestamp: number, lang: Lang = "bn"): string {
   const now = new Date();
   const then = new Date(timestamp);
   const days = Math.round((startOfDay(now) - startOfDay(then)) / 86_400_000);
-  if (days <= 0) return "আজ";
-  if (days === 1) return "গতকাল";
-  return `${toBangla(then.getDate())} ${MONTHS[then.getMonth()]}`;
+  if (days <= 0) return lang === "bn" ? "আজ" : "Today";
+  if (days === 1) return lang === "bn" ? "গতকাল" : "Yesterday";
+  const month = lang === "bn" ? BANGLA_MONTHS[then.getMonth()] : ENGLISH_MONTHS[then.getMonth()];
+  return `${num(lang, then.getDate())} ${month}`;
 }
 
 /** Calendar date for headers and forecasts, including future days. */
-export function formatDate(timestamp: number): string {
+export function formatDate(timestamp: number, lang: Lang = "bn"): string {
   const date = new Date(timestamp);
-  return `${toBangla(date.getDate())} ${MONTHS[date.getMonth()]}`;
+  const month = lang === "bn" ? BANGLA_MONTHS[date.getMonth()] : ENGLISH_MONTHS[date.getMonth()];
+  return `${num(lang, date.getDate())} ${month}`;
 }

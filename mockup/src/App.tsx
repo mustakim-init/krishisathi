@@ -6,6 +6,7 @@ import { readTextSize, writeTextSize, type TextSize } from "./settings";
 import { DEFAULT_ANSWERS, type CaseAnswers } from "./data/demo";
 import { readProfile, writeProfile, type FarmProfile } from "./farm";
 import { readAuth, writeAuth, clearAuth, type Auth } from "./auth";
+import { dual, LanguageProvider, readLang, writeLang, type Lang } from "./i18n";
 import CoachMarks from "./components/CoachMarks";
 import Home from "./screens/Home";
 import Onboarding from "./screens/Onboarding";
@@ -51,6 +52,7 @@ type SetupReturn = "home" | "farm" | "settings" | "profile";
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>(initialScreen);
+  const [lang, setLang] = useState<Lang>(readLang);
   const [tour, setTour] = useState(false);
   const [textSize, setTextSize] = useState<TextSize>(readTextSize);
   const [answers, setAnswers] = useState<CaseAnswers>(DEFAULT_ANSWERS);
@@ -151,35 +153,45 @@ export default function App() {
     setTextSize(value);
   };
 
+  const changeLang = (value: Lang) => {
+    writeLang(value);
+    setLang(value);
+  };
+
   const activeTab = isTab(screen) ? screen : "home";
   const chrome = isTab(screen);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
     if (screen !== "home") setTour(false);
   }, [screen]);
 
   return (
-    <div className="device" data-text={textSize}>
-      <div className="screen">
-        <div className="statusbar">
-          <span aria-hidden="true">৯:৪১</span>
-          <span className="demo-badge">ডেমো</span>
-          <span className="statusbar__right" aria-hidden="true">
-            <svg viewBox="0 0 24 16" width="18" height="12">
-              <path d="M1 11h3v4H1zM6 8h3v7H6zM11 5h3v10h-3zM16 2h3v13h-3z" fill="currentColor" />
-            </svg>
-            <svg viewBox="0 0 26 12" width="24" height="11">
-              <rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <rect x="3" y="3" width="14" height="6" rx="1.6" fill="currentColor" />
-              <rect x="23" y="4" width="2.5" height="4" rx="1" fill="currentColor" />
-            </svg>
-          </span>
-        </div>
+    <LanguageProvider lang={lang}>
+      <div className="device" data-text={textSize}>
+        <div className="screen">
+          <div className="statusbar">
+            <span aria-hidden="true">{lang === "bn" ? "৯:৪১" : "9:41"}</span>
+            <span className="demo-badge">{dual(lang, "ডেমো")}</span>
+            <span className="statusbar__right" aria-hidden="true">
+              <svg viewBox="0 0 24 16" width="18" height="12">
+                <path d="M1 11h3v4H1zM6 8h3v7H6zM11 5h3v10h-3zM16 2h3v13h-3z" fill="currentColor" />
+              </svg>
+              <svg viewBox="0 0 26 12" width="24" height="11">
+                <rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                <rect x="3" y="3" width="14" height="6" rx="1.6" fill="currentColor" />
+                <rect x="23" y="4" width="2.5" height="4" rx="1" fill="currentColor" />
+              </svg>
+            </span>
+          </div>
 
-        <main className="views">
-          {screen === "onboarding" && (
-            <Onboarding onFinish={finishOnboarding} onGuide={() => go("guide")} />
-          )}
+          <main className="views">
+            {screen === "onboarding" && (
+              <Onboarding onFinish={finishOnboarding} onLangChange={changeLang} />
+            )}
           {screen === "login" && <Login onDone={finishLogin} onSkip={skipLogin} />}
           {screen === "setup" && (
             <FarmSetup
@@ -255,6 +267,8 @@ export default function App() {
               profile={profile}
               textSize={textSize}
               onChangeTextSize={changeTextSize}
+              lang={lang}
+              onChangeLang={changeLang}
               onSetup={() => openSetup("settings")}
               onBack={() => goBack("profile")}
             />
@@ -270,16 +284,17 @@ export default function App() {
                 if (detail?.value) go(detail.value as Screen);
               }}
             >
-              <NavigationBarItem value="home" label="হোম" icon={ICONS.home} />
-              <NavigationBarItem value="talk" label="কথা বলুন" icon={ICONS.mic} />
-              <NavigationBarItem value="farm" label="আমার জমি" icon={ICONS.sprout} />
-              <NavigationBarItem value="help" label="সাহায্য" icon={ICONS.help} />
+              <NavigationBarItem value="home" label={dual(lang, "হোম")} icon={ICONS.home} />
+              <NavigationBarItem value="talk" label={dual(lang, "কথা")} icon={ICONS.mic} />
+              <NavigationBarItem value="farm" label={dual(lang, "জমি")} icon={ICONS.sprout} />
+              <NavigationBarItem value="help" label={dual(lang, "সাহায্য")} icon={ICONS.help} />
             </NavigationBar>
           </div>
         )}
 
         {tour && screen === "home" && <CoachMarks onDone={endTour} />}
+        </div>
       </div>
-    </div>
+    </LanguageProvider>
   );
 }

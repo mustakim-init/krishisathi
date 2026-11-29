@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "material/react";
 import { ICONS } from "../icons";
-import { toBangla } from "../format";
+import { num } from "../format";
 import {
   AREAS,
   CROP_STATUSES,
@@ -13,27 +13,28 @@ import {
   stageFor,
   type FarmProfile,
 } from "../farm";
+import { Bi, dual, tr, useLang } from "../i18n";
 
 const STEPS = [
   {
     title: "জমিতে কি চাষ শুরু করেছেন?",
-    hint: "আপনি এখন কোন অবস্থায় আছেন বললে সেই অনুযায়ী পরামর্শ দেওয়া হবে।",
+    hint: "আপনি এখন কোন অবস্থায় আছেন, সেটাই বেছে নিন।",
   },
   {
     title: "কোন মৌসুম ও কত দিনের ধান?",
-    hint: "মৌসুম আর গাছের বয়স জানলে সঠিক ধাপের কাজ বের করা যায়।",
+    hint: "মৌসুম আর বয়স জানালে কাজগুলো ঠিকঠাক দেখাতে পারব।",
   },
   {
     title: "জমির ধরন ও সেচের অবস্থা কী?",
-    hint: "জমি উঁচু না নিচু এবং সেচের ব্যবস্থা আছে কি না জানলে পানি ব্যবস্থাপনা বলা যায়।",
+    hint: "জমি কেমন আর পানি দেওয়ার ব্যবস্থা আছে কি না জানান।",
   },
   {
-    title: "জমিতে কী কী সার দিয়েছেন?",
-    hint: "একাধিক অপশন বাছতে পারেন, বা এখনো না দিয়ে থাকলে তা জানান।",
+    title: "জমিতে কী কী সার দিয়েছেন?",
+    hint: "যেগুলো দিয়েছেন, সব বেছে নিন।",
   },
   {
     title: "আপনার নাম, জেলা ও জমির মাপ",
-    hint: "এগুলো ঐচ্ছিক — হোম স্ক্রিন ও আবহাওয়া দেখাতে কাজে লাগবে।",
+    hint: "না দিলেও চলবে। দিলে হোম স্ক্রিনে নাম আর জেলা দেখাবে।",
   },
 ] as const;
 
@@ -46,6 +47,7 @@ export default function FarmSetup({
   onDone: (profile: FarmProfile) => void;
   onCancel: () => void;
 }) {
+  const lang = useLang();
   const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState<FarmProfile>(initial);
 
@@ -70,15 +72,21 @@ export default function FarmSetup({
   return (
     <section className="view view--setup">
       <header className="setup__top">
-        <span className="setup__brand">আমার জমি সেটআপ</span>
+        <span className="setup__brand">
+          <Bi bn="আমার জমি সেটআপ" inline />
+        </span>
         <span className="setup__top-right">
           <span className="setup__count">
-            ধাপ {toBangla(index + 1)} / {toBangla(STEPS.length)}
+            <Bi
+              bn={`ধাপ ${num("bn", index + 1)} / ${num("bn", STEPS.length)}`}
+              english={`Step ${index + 1} / ${STEPS.length}`}
+              inline
+            />
           </span>
           <button
             type="button"
             className="setup__close"
-            aria-label="সেটআপ বাতিল"
+            aria-label={tr(lang, "সেটআপ বাতিল")}
             onClick={onCancel}
             dangerouslySetInnerHTML={{ __html: ICONS.close }}
           />
@@ -93,12 +101,16 @@ export default function FarmSetup({
 
       <div className="setup__body">
         <div>
-          <h1 className="setup__title">{step.title}</h1>
-          <p className="setup__hint">{step.hint}</p>
+          <h1 className="setup__title">
+            <Bi bn={step.title} />
+          </h1>
+          <p className="setup__hint">
+            <Bi bn={step.hint} />
+          </p>
         </div>
 
         {index === 0 && (
-          <div className="choices choices--stack" role="group" aria-label="জমির অবস্থা">
+          <div className="choices choices--stack" role="group" aria-label={tr(lang, "জমির অবস্থা")}>
             {CROP_STATUSES.map((item) => (
               <button
                 key={item.value}
@@ -107,8 +119,12 @@ export default function FarmSetup({
                 aria-pressed={draft.status === item.value}
                 onClick={() => update({ status: item.value })}
               >
-                <span>{item.label}</span>
-                <span className="fineprint">{item.sub}</span>
+                <span>
+                  <Bi bn={item.label} />
+                </span>
+                <span className="fineprint">
+                  <Bi bn={item.sub} />
+                </span>
               </button>
             ))}
           </div>
@@ -116,8 +132,10 @@ export default function FarmSetup({
 
         {index === 1 && (
           <>
-            <p className="step-label">মৌসুম</p>
-            <div className="choices" role="group" aria-label="মৌসুম">
+            <p className="step-label">
+              <Bi bn="মৌসুম" />
+            </p>
+            <div className="choices" role="group" aria-label={tr(lang, "মৌসুম")}>
               {SEASONS.map((item) => (
                 <button
                   key={item.value}
@@ -126,15 +144,17 @@ export default function FarmSetup({
                   aria-pressed={draft.season === item.value}
                   onClick={() => update({ season: item.value })}
                 >
-                  {item.label}
+                  <Bi bn={item.label} inline />
                 </button>
               ))}
             </div>
 
             {draft.status !== "preparing" && (
               <>
-                <p className="step-label">রোপণের কত দিন হয়েছে?</p>
-                <div className="choices setup__days" role="group" aria-label="রোপণের দিন">
+                <p className="step-label">
+                  <Bi bn="রোপণের কত দিন হয়েছে?" />
+                </p>
+                <div className="choices setup__days" role="group" aria-label={tr(lang, "রোপণের দিন")}>
                   {PLANTED_DAYS.map((days) => (
                     <button
                       key={days}
@@ -143,8 +163,12 @@ export default function FarmSetup({
                       aria-pressed={draft.plantedDays === days}
                       onClick={() => update({ plantedDays: days })}
                     >
-                      <span>{toBangla(days)} দিন</span>
-                      <span className="fineprint">{stageFor(days).label}</span>
+                      <span>
+                        <Bi bn={`${num("bn", days)} দিন`} english={`${days} days`} inline />
+                      </span>
+                      <span className="fineprint">
+                        <Bi bn={stageFor(days).label} inline />
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -155,8 +179,10 @@ export default function FarmSetup({
 
         {index === 2 && (
           <>
-            <p className="step-label">জমির ধরন</p>
-            <div className="choices choices--stack" role="group" aria-label="জমির ধরন">
+            <p className="step-label">
+              <Bi bn="জমির ধরন" />
+            </p>
+            <div className="choices choices--stack" role="group" aria-label={tr(lang, "জমির ধরন")}>
               {LAND_TYPES.map((item) => (
                 <button
                   key={item.value}
@@ -165,21 +191,27 @@ export default function FarmSetup({
                   aria-pressed={draft.landType === item.value}
                   onClick={() => update({ landType: item.value })}
                 >
-                  <span>{item.label}</span>
-                  <span className="fineprint">{item.sub}</span>
+                  <span>
+                    <Bi bn={item.label} />
+                  </span>
+                  <span className="fineprint">
+                    <Bi bn={item.sub} />
+                  </span>
                 </button>
               ))}
             </div>
 
-            <p className="step-label">সেচের ব্যবস্থা আছে?</p>
-            <div className="choices" role="group" aria-label="সেচের ব্যবস্থা">
+            <p className="step-label">
+              <Bi bn="সেচের ব্যবস্থা আছে?" />
+            </p>
+            <div className="choices" role="group" aria-label={tr(lang, "সেচের ব্যবস্থা")}>
               <button
                 type="button"
                 className={`choice ${draft.hasIrrigation === true ? "is-selected" : ""}`}
                 aria-pressed={draft.hasIrrigation === true}
                 onClick={() => update({ hasIrrigation: true })}
               >
-                হ্যাঁ, আছে
+                <Bi bn="হ্যাঁ, আছে" inline />
               </button>
               <button
                 type="button"
@@ -187,14 +219,14 @@ export default function FarmSetup({
                 aria-pressed={draft.hasIrrigation === false}
                 onClick={() => update({ hasIrrigation: false })}
               >
-                বৃষ্টির ওপর নির্ভর
+                <Bi bn="বৃষ্টির ওপর নির্ভর" inline />
               </button>
             </div>
           </>
         )}
 
         {index === 3 && (
-          <div className="choices" role="group" aria-label="সার প্রয়োগ">
+          <div className="choices" role="group" aria-label={tr(lang, "সার প্রয়োগ")}>
             {FERTILIZER_OPTIONS.map((item) => {
               const selected = draft.fertilizers.includes(item);
               return (
@@ -205,7 +237,7 @@ export default function FarmSetup({
                   aria-pressed={selected}
                   onClick={() => toggleFertilizer(item)}
                 >
-                  {item}
+                  <Bi bn={item} inline />
                 </button>
               );
             })}
@@ -215,19 +247,23 @@ export default function FarmSetup({
         {index === 4 && (
           <>
             <label className="setup__field">
-              <span className="setup__field-label">আপনার নাম</span>
+              <span className="setup__field-label">
+                <Bi bn="আপনার নাম" inline />
+              </span>
               <input
                 className="setup__input"
                 type="text"
                 value={draft.name}
-                placeholder="যেমন: রহিম মিয়া"
+                placeholder={tr(lang, "যেমন: রহিম মিয়া")}
                 autoComplete="off"
                 onChange={(event) => update({ name: event.target.value })}
               />
             </label>
 
-            <p className="step-label">জেলা</p>
-            <div className="choices" role="group" aria-label="জেলা">
+            <p className="step-label">
+              <Bi bn="জেলা" />
+            </p>
+            <div className="choices" role="group" aria-label={tr(lang, "জেলা")}>
               {DISTRICTS.map((district) => (
                 <button
                   key={district}
@@ -236,13 +272,15 @@ export default function FarmSetup({
                   aria-pressed={draft.district === district}
                   onClick={() => update({ district })}
                 >
-                  {district}
+                  <Bi bn={district} inline />
                 </button>
               ))}
             </div>
 
-            <p className="step-label">জমির পরিমাণ (শতাংশ)</p>
-            <div className="choices" role="group" aria-label="জমির পরিমাণ">
+            <p className="step-label">
+              <Bi bn="জমির পরিমাণ (শতাংশ)" />
+            </p>
+            <div className="choices" role="group" aria-label={tr(lang, "জমির পরিমাণ")}>
               {AREAS.map((area) => (
                 <button
                   key={area}
@@ -251,7 +289,11 @@ export default function FarmSetup({
                   aria-pressed={draft.areaShotangsho === area}
                   onClick={() => update({ areaShotangsho: area })}
                 >
-                  {toBangla(area)} শতাংশ
+                  <Bi
+                    bn={`${num("bn", area)} শতাংশ`}
+                    english={`${area} shotangsho`}
+                    inline
+                  />
                 </button>
               ))}
             </div>
@@ -261,11 +303,11 @@ export default function FarmSetup({
 
       <div className="actions">
         <Button variant="filled" size="l" onClick={next}>
-          {last ? "তথ্য সেভ করুন" : "পরবর্তী"}
+          {dual(lang, last ? "তথ্য সেভ করুন" : "পরবর্তী")}
         </Button>
         {index > 0 && (
           <Button variant="text" size="m" onClick={() => setIndex(index - 1)}>
-            পেছনে যান
+            {dual(lang, "পেছনে যান")}
           </Button>
         )}
       </div>

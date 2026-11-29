@@ -3,13 +3,14 @@ import { BottomSheet, Button, Checkbox, Progress } from "material/react";
 import Card from "../components/Card";
 import { ICONS } from "../icons";
 import { PhoneHeader } from "../components/PhoneHeader";
-import { fromBangla, toBangla } from "../format";
+import { fromBangla, num } from "../format";
 import {
   hasFarm,
   landLabel,
   seasonLabel,
   stageFor,
   suggestionForProfile,
+  suggestionPartsForProfile,
   tasksForProfile,
   type FarmProfile,
 } from "../farm";
@@ -21,6 +22,7 @@ import {
   writeExpenses,
   type Expense,
 } from "../expenses";
+import { Bi, dual, en, tr, useLang } from "../i18n";
 
 export default function Farm({
   profile,
@@ -29,6 +31,7 @@ export default function Farm({
   profile: FarmProfile;
   onSetup: () => void;
 }) {
+  const lang = useLang();
   const [done, setDone] = useState<boolean[]>([false, false, false]);
   const [ledger, setLedger] = useState(false);
   const [expenses, setExpenses] = useState<Expense[]>(readExpenses);
@@ -45,16 +48,32 @@ export default function Farm({
         ? stageFor(days)
         : null;
 
-  const meta = [
+  const metaBn = [
     seasonLabel(profile.season),
     landLabel(profile.landType),
-    profile.areaShotangsho !== null ? `${toBangla(profile.areaShotangsho)} শতাংশ` : null,
+    profile.areaShotangsho !== null ? `${num("bn", profile.areaShotangsho)} শতাংশ` : null,
   ]
     .filter(Boolean)
     .join(" · ");
 
+  const metaEn = [
+    seasonLabel(profile.season) ? en(seasonLabel(profile.season)!) : null,
+    landLabel(profile.landType) ? en(landLabel(profile.landType)!) : null,
+    profile.areaShotangsho !== null ? `${profile.areaShotangsho} shotangsho` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const fieldNameBn = profile.district ? `${profile.district} জমি` : "আমার ধান জমি";
+  const fieldNameEn = profile.district
+    ? `${en(profile.district)} field`
+    : "My rice field";
+
   const tasks = configured ? tasksForProfile(profile) : [];
   const suggestion = configured ? suggestionForProfile(profile) : "";
+  const suggestionEn = configured
+    ? (({ land, next }) => `${en(land)} ${en(next)}`)(suggestionPartsForProfile(profile))
+    : "";
   const finished = done.slice(0, tasks.length).filter(Boolean).length;
   const nextTask = tasks.find((_, index) => !done[index]);
   const totalCost = expenses.reduce((sum, item) => sum + item.amount, 0);
@@ -82,6 +101,8 @@ export default function Farm({
     writeExpenses(next);
   };
 
+  const progressPercent = stage?.percent ?? 10;
+
   return (
     <section className="view">
       <PhoneHeader title="আমার জমি" />
@@ -93,13 +114,14 @@ export default function Farm({
             aria-hidden="true"
             dangerouslySetInnerHTML={{ __html: ICONS.sprout }}
           />
-          <h2 className="panel__title">আগে আপনার জমির তথ্য দিন</h2>
+          <h2 className="panel__title">
+            <Bi bn="আগে আপনার জমির তথ্য দিন" />
+          </h2>
           <p className="lede">
-            আপনি কি চাষ শুরু করেছেন নাকি জমি তৈরি করছেন, কী সার দিয়েছেন ও জমি কেমন—এই তথ্যগুলো দিলে
-            এখানে সঠিক পরামর্শ ও আজকের কাজ দেখাবে।
+            <Bi bn="আপনার জমির তথ্য দিলে এখানে আজকের কাজ আর পরামর্শ দেখাবে।" />
           </p>
           <Button variant="filled" size="l" onClick={onSetup}>
-            জমির তথ্য দিন
+            {dual(lang, "জমির তথ্য দিন")}
           </Button>
         </Card>
       ) : (
@@ -108,52 +130,87 @@ export default function Farm({
             <div className="field__top">
               <div>
                 <p className="field__name">
-                  {profile.district ? `${profile.district} জমি` : "আমার ধান জমি"}
+                  <Bi bn={fieldNameBn} english={fieldNameEn} />
                 </p>
-                <p className="field__meta">{meta || "তথ্য দেওয়া আছে"}</p>
+                <p className="field__meta">
+                  <Bi bn={metaBn || "তথ্য দেওয়া আছে"} english={metaEn || en("তথ্য দেওয়া আছে")} />
+                </p>
               </div>
-              <span className="pill">{stage?.label ?? "চলমান"}</span>
+              <span className="pill">
+                <Bi bn={stage?.label ?? "চলমান"} inline />
+              </span>
             </div>
 
             {profile.status !== "preparing" && (
               <div className="field__stage">
-                <span>গাছের বয়স</span>
-                <strong>{days !== null ? `${toBangla(days)} দিন` : "উল্লেখ নেই"}</strong>
+                <span>
+                  <Bi bn="গাছের বয়স" inline />
+                </span>
+                <strong>
+                  {days !== null ? (
+                    <Bi bn={`${num("bn", days)} দিন`} english={`${days} days`} />
+                  ) : (
+                    <Bi bn="উল্লেখ নেই" />
+                  )}
+                </strong>
               </div>
             )}
 
             <Progress
-              value={stage?.percent ?? 10}
+              value={progressPercent}
               max={100}
-              aria-label={`ফসলের অগ্রগতি ${toBangla(stage?.percent ?? 10)} শতাংশ`}
+              aria-label={
+                lang === "bn"
+                  ? `ফসলের অগ্রগতি ${num("bn", progressPercent)} শতাংশ`
+                  : `Crop progress ${progressPercent} percent`
+              }
             />
 
             <div className="field__scale" aria-hidden="true">
-              <span>জমি তৈরি</span>
-              <span>বৃদ্ধি</span>
-              <span>পাকা</span>
+              <span>
+                <Bi bn="জমি তৈরি" inline />
+              </span>
+              <span>
+                <Bi bn="বৃদ্ধি" inline />
+              </span>
+              <span>
+                <Bi bn="পাকা" inline />
+              </span>
             </div>
 
             <Button variant="outlined" size="s" onClick={onSetup}>
-              জমির তথ্য বদলান
+              {dual(lang, "জমির তথ্য বদলান")}
             </Button>
           </Card>
 
           <Card variant="outlined" className="panel">
-            <h2 className="panel__title">আপনার জমির জন্য পরামর্শ</h2>
-            <p className="fineprint">{suggestion}</p>
+            <h2 className="panel__title">
+              <Bi bn="আপনার জমির পরামর্শ" />
+            </h2>
+            <p className="fineprint">
+              <Bi bn={suggestion} english={suggestionEn} />
+            </p>
             {profile.fertilizers.length > 0 && (
               <p className="fineprint">
-                <strong>দেওয়া সার:</strong> {profile.fertilizers.join(", ")}
+                <strong>
+                  <Bi bn="দেওয়া সার:" inline />
+                </strong>{" "}
+                {profile.fertilizers.map((item) => tr(lang, item)).join(", ")}
               </p>
             )}
           </Card>
 
           <section className="block">
             <div className="today__head">
-              <h2 className="block__title">এখন কী করবেন</h2>
+              <h2 className="block__title">
+                <Bi bn="এখন কী করবেন" />
+              </h2>
               <span className="fineprint">
-                {toBangla(finished)} / {toBangla(tasks.length)} শেষ
+                <Bi
+                  bn={`${num("bn", finished)} / ${num("bn", tasks.length)} শেষ`}
+                  english={`${finished} / ${tasks.length} done`}
+                  inline
+                />
               </span>
             </div>
 
@@ -167,40 +224,61 @@ export default function Farm({
                       toggle(index, Boolean(target.checked));
                     }}
                   />
-                  <span>{task}</span>
+                  <span>
+                    <Bi bn={task} />
+                  </span>
                 </label>
               ))}
             </div>
           </section>
 
           <section className="block">
-            <h2 className="block__title">পরের কাজ</h2>
+            <h2 className="block__title">
+              <Bi bn="পরের কাজ" />
+            </h2>
             {nextTask ? (
               <div className="reminder">
-                <span className="reminder__title">{nextTask}</span>
-                <span className="reminder__when">বাকি</span>
+                <span className="reminder__title">
+                  <Bi bn={nextTask} />
+                </span>
+                <span className="reminder__when">
+                  <Bi bn="বাকি" inline />
+                </span>
               </div>
             ) : (
-              <p className="fineprint">আজকের সব কাজ শেষ। নতুন তথ্য দিলে পরের কাজ দেখাবে।</p>
+              <p className="fineprint">
+                <Bi bn="আজকের সব কাজ শেষ। নতুন তথ্য দিলে পরের কাজ দেখাবে।" />
+              </p>
             )}
           </section>
 
           <Card variant="outlined" className="panel">
-            <h2 className="panel__title">খরচের খাতা</h2>
+            <h2 className="panel__title">
+              <Bi bn="খরচের খাতা" />
+            </h2>
             <p className="fineprint">
-              {expenses.length > 0
-                ? `আপনার লেখা মোট খরচ: ${toBangla(totalCost)} টাকা`
-                : "এখনো কোনো খরচ যোগ করা হয়নি"}
+              {expenses.length > 0 ? (
+                <Bi
+                  bn={`মোট খরচ: ${num("bn", totalCost)} টাকা`}
+                  english={`Total: ${totalCost} taka`}
+                />
+              ) : (
+                <Bi bn="এখনো কোনো খরচ যোগ করা হয়নি" />
+              )}
             </p>
             <Button variant="filled" size="m" icon={ICONS.plus} onClick={() => setLedger(true)}>
-              খরচ যোগ করুন
+              {dual(lang, "খরচ যোগ করুন")}
             </Button>
           </Card>
         </>
       )}
 
       <Overlay>
-        <BottomSheet open={ledger} headline="খরচের খাতা" onClose={() => setLedger(false)}>
+        <BottomSheet
+          open={ledger}
+          headline={tr(lang, "খরচের খাতা")}
+          onClose={() => setLedger(false)}
+        >
           <div className="sheet-body">
             <form
               className="expense-form"
@@ -209,8 +287,10 @@ export default function Farm({
                 addExpense();
               }}
             >
-              <p className="step-label">কী কিনেছেন?</p>
-              <div className="choices" role="group" aria-label="খরচের খাত">
+              <p className="step-label">
+                <Bi bn="কী কিনেছেন?" />
+              </p>
+              <div className="choices" role="group" aria-label={tr(lang, "খরচের খাতা")}>
                 {EXPENSE_CATEGORIES.map((item) => (
                   <button
                     key={item}
@@ -219,19 +299,21 @@ export default function Farm({
                     aria-pressed={category === item}
                     onClick={() => setCategory(item)}
                   >
-                    {item}
+                    <Bi bn={item} />
                   </button>
                 ))}
               </div>
 
               <label className="setup__field">
-                <span className="setup__field-label">টাকার পরিমাণ</span>
+                <span className="setup__field-label">
+                  <Bi bn="টাকার পরিমাণ" inline />
+                </span>
                 <input
                   className="setup__input"
                   type="text"
                   inputMode="numeric"
                   value={amount}
-                  placeholder="যেমন: ৫০০"
+                  placeholder={tr(lang, "যেমন: ৫০০")}
                   onChange={(event) => {
                     setAmount(event.target.value);
                     setError("");
@@ -241,29 +323,41 @@ export default function Farm({
 
               {error && (
                 <p className="login__error" role="alert">
-                  {error}
+                  <Bi bn={error} />
                 </p>
               )}
 
               <Button variant="filled" size="m" type="button" icon={ICONS.plus} onClick={addExpense}>
-                এই খরচ যোগ করুন
+                {dual(lang, "এই খরচ যোগ করুন")}
               </Button>
             </form>
 
             <div className="ledger">
               {expenses.length === 0 ? (
-                <p className="fineprint">যোগ করলে এখানে আপনার খরচের তালিকা দেখাবে।</p>
+                <p className="fineprint">
+                  <Bi bn="খরচ যোগ করলে এখানে তালিকা দেখাবে।" />
+                </p>
               ) : (
                 <>
                   {expenses.map((item) => (
                     <div key={item.id} className="ledger__row">
-                      <span>{item.category}</span>
+                      <span>
+                        <Bi bn={item.category} />
+                      </span>
                       <span className="ledger__amount">
-                        {toBangla(item.amount)} টাকা
+                        <Bi
+                          bn={`${num("bn", item.amount)} টাকা`}
+                          english={`${item.amount} taka`}
+                          inline
+                        />
                         <button
                           type="button"
                           className="ledger__delete"
-                          aria-label={`${item.category} খরচ মুছুন`}
+                          aria-label={
+                            lang === "bn"
+                              ? `${item.category} খরচ মুছুন`
+                              : `Remove ${en(item.category)} cost`
+                          }
                           onClick={() => removeExpense(item.id)}
                           dangerouslySetInnerHTML={{ __html: ICONS.trash }}
                         />
@@ -271,15 +365,23 @@ export default function Farm({
                     </div>
                   ))}
                   <div className="ledger__row ledger__row--total">
-                    <strong>মোট</strong>
-                    <strong>{toBangla(totalCost)} টাকা</strong>
+                    <strong>
+                      <Bi bn="মোট" inline />
+                    </strong>
+                    <strong>
+                      <Bi
+                        bn={`${num("bn", totalCost)} টাকা`}
+                        english={`${totalCost} taka`}
+                        inline
+                      />
+                    </strong>
                   </div>
                 </>
               )}
             </div>
 
             <p className="fineprint">
-              এই খরচগুলো শুধু আপনার ফোনে সেভ থাকে। কোনো ব্যাংক বা হিসাবের সঙ্গে যুক্ত হয় না।
+              <Bi bn="খরচগুলো শুধু এই ফোনে থাকে। কোথাও পাঠানো হয় না।" />
             </p>
           </div>
         </BottomSheet>

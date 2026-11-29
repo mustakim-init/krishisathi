@@ -4,13 +4,14 @@ import Card from "../components/Card";
 import { ICONS } from "../icons";
 import { PhoneHeader } from "../components/PhoneHeader";
 import Overlay from "../components/Overlay";
-import { toBangla } from "../format";
+import { num } from "../format";
 import type { FarmProfile } from "../farm";
+import { Bi, dual, en, tr, useLang } from "../i18n";
 
 const FAQ = [
   {
     q: "কীভাবে কথা বলব?",
-    a: "‘কথা বলুন’ ট্যাবে যান। নিচের মাইকে চাপ দিন অথবা লেখার ঘরে নিজের সমস্যা লিখুন। ডেমোতে কথোপকথনটি আগে থেকে সেট করা।",
+    a: "‘কথা বলুন’ ট্যাবে যান। নিচের মাইকে চাপ দিন অথবা লেখার ঘরে নিজের সমস্যা লিখুন। ডেমোতে কথোপকথন আগে থেকেই সাজানো।",
   },
   {
     q: "কীভাবে ছবি দেব?",
@@ -18,18 +19,18 @@ const FAQ = [
   },
   {
     q: "ইন্টারনেট না থাকলে কী চলবে?",
-    a: "সঠিক চাষের নিয়ম, জমির তথ্য আর খরচের খাতা এই ফোনেই থাকে। কথা বলার জন্য ইন্টারনেট লাগবে।",
+    a: "চাষের নিয়ম, জমির তথ্য আর খরচের খাতা এই ফোনেই থাকে। কথা বলার জন্য ইন্টারনেট লাগবে।",
   },
   {
     q: "লগইন করতে কী লাগবে?",
-    a: "শুধু মোবাইল নম্বর, অথবা জিমেইল। মোবাইল নম্বরে ৪ সংখ্যার কোড যাবে—কোনো পাসওয়ার্ড লাগবে না। ডেমোতে কোডটি পর্দায় দেখানো হয়।",
+    a: "শুধু মোবাইল নম্বর বা জিমেইল। নম্বরে ৪ সংখ্যার কোড যাবে। কোনো পাসওয়ার্ড লাগবে না। ডেমোতে কোডটা পর্দায় দেখায়।",
   },
 ];
 
 const TUTORIALS = [
   {
     id: "talk",
-    title: "কথা বলে সমস্যা বলবেন যেভাবে",
+    title: "কথা বলে সমস্যা বলা",
     duration: "৪৫ সেকেন্ড",
     icon: ICONS.mic,
     steps: [
@@ -47,13 +48,13 @@ const TUTORIALS = [
     steps: [
       "কথা বলার স্ক্রিনে ক্যামেরা আইকনে চাপ দিন।",
       "ডেমোতে নমুনা ছবি থেকে একটি বেছে নিন।",
-      "ধানের বয়স ও জমির পানি—দুটি প্রশ্নের উত্তর দিন।",
+      "ধানের বয়স আর জমির পানি, দুটো প্রশ্নের উত্তর দিন।",
       "‘পুরো সমাধান দেখুন’ চাপুন।",
     ],
   },
   {
     id: "farm",
-    title: "জমির কাজ ও খরচ লিখবেন যেভাবে",
+    title: "জমির কাজ আর খরচ লেখা",
     duration: "৫০ সেকেন্ড",
     icon: ICONS.sprout,
     steps: [
@@ -90,6 +91,7 @@ export default function Help({
   onTour: () => void;
   onSettings: () => void;
 }) {
+  const lang = useLang();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [tutorial, setTutorial] = useState<Tutorial | null>(null);
   const [frame, setFrame] = useState(0);
@@ -121,27 +123,40 @@ export default function Help({
     setFrame((current) => (current + 1) % tutorial.steps.length);
   };
 
+  const districtLineBn = profile.district ? `${profile.district} জেলা` : "জেলা এখনো দেওয়া হয়নি";
+  const districtLineEn = profile.district
+    ? `${en(profile.district)} district`
+    : "District not added yet";
+
   return (
     <section className="view">
       <PhoneHeader title="সাহায্য" />
 
-      <p className="lede">অ্যাপটি কীভাবে চালাবেন, জরুরি নম্বর আর সাধারণ প্রশ্ন — সব এখানে।</p>
+      <p className="lede">
+        <Bi bn="অ্যাপ চালানো, জরুরি নম্বর আর সাধারণ প্রশ্ন, সব এখানে।" />
+      </p>
 
       <Card variant="filled" className="panel">
-        <h2 className="panel__title">কীভাবে ব্যবহার করবেন</h2>
-        <p>কোন বাটনে কী কাজ হয়, সহজ ভাষায় ধাপে ধাপে দেখে নিন।</p>
+        <h2 className="panel__title">
+          <Bi bn="কীভাবে ব্যবহার করবেন" />
+        </h2>
+        <p>
+          <Bi bn="কোন বাটনে কী কাজ হয়, সহজ ভাষায় ধাপে ধাপে দেখে নিন।" />
+        </p>
         <div className="contact__actions">
           <Button variant="filled" size="m" icon={ICONS.book} onClick={onGuide}>
-            ধাপে ধাপে দেখুন
+            {dual(lang, "ধাপে ধাপে দেখুন")}
           </Button>
           <Button variant="outlined" size="m" icon={ICONS.sparkle} onClick={onTour}>
-            হোমে দেখান
+            {dual(lang, "হোমে দেখান")}
           </Button>
         </div>
       </Card>
 
       <section className="block">
-        <h2 className="block__title">টিউটোরিয়াল ভিডিও</h2>
+        <h2 className="block__title">
+          <Bi bn="টিউটোরিয়াল ভিডিও" />
+        </h2>
         <div className="tutorial-list">
           {TUTORIALS.map((item) => (
             <button
@@ -163,8 +178,12 @@ export default function Help({
                 />
               </span>
               <span className="tutorial-card__text">
-                <span className="tutorial-card__title">{item.title}</span>
-                <span className="tutorial-card__meta">{item.duration} · ডেমো</span>
+                <span className="tutorial-card__title">
+                  <Bi bn={item.title} />
+                </span>
+                <span className="tutorial-card__meta">
+                  <Bi bn={item.duration} inline /> · {tr(lang, "ডেমো")}
+                </span>
               </span>
             </button>
           ))}
@@ -173,8 +192,12 @@ export default function Help({
 
       <section className="block">
         <div className="today__head">
-          <h2 className="block__title">জরুরি নম্বর</h2>
-          <span className="pill">সরকারি</span>
+          <h2 className="block__title">
+            <Bi bn="জরুরি নম্বর" />
+          </h2>
+          <span className="pill">
+            <Bi bn="সরকারি" inline />
+          </span>
         </div>
         <div className="emergency">
           {EMERGENCY.map((item) => (
@@ -190,10 +213,14 @@ export default function Help({
                 dangerouslySetInnerHTML={{ __html: ICONS.phone }}
               />
               <span className="emergency__text">
-                <span className="emergency__label">{item.label}</span>
-                <span className="emergency__sub">{item.sub}</span>
+                <span className="emergency__label">
+                  <Bi bn={item.label} />
+                </span>
+                <span className="emergency__sub">
+                  <Bi bn={item.sub} />
+                </span>
               </span>
-              <span className="emergency__num">{toBangla(item.digits)}</span>
+              <span className="emergency__num">{num(lang, item.digits)}</span>
             </button>
           ))}
         </div>
@@ -202,13 +229,19 @@ export default function Help({
       <Card variant="filled" className="panel">
         <div className="contact__head">
           <div>
-            <p className="contact__name">জেলার কৃষি অফিস</p>
-            <p className="contact__line">
-              {profile.district ? `${profile.district} জেলা` : "জেলা এখনো দেওয়া হয়নি"}
+            <p className="contact__name">
+              <Bi bn="জেলার কৃষি অফিস" />
             </p>
-            <p className="contact__line">জেলার নম্বর জানতে ১৬১২৩ অথবা ৩৩৩-এ কল করুন</p>
+            <p className="contact__line">
+              <Bi bn={districtLineBn} english={districtLineEn} />
+            </p>
+            <p className="contact__line">
+              <Bi bn="জেলার নম্বর জানতে ১৬১২৩ অথবা ৩৩৩-এ কল করুন" />
+            </p>
           </div>
-          <span className="pill">জেলা</span>
+          <span className="pill">
+            <Bi bn="জেলা" inline />
+          </span>
         </div>
         <div className="contact__actions">
           <Button
@@ -217,14 +250,14 @@ export default function Help({
             icon={ICONS.phone}
             onClick={() => setCall({ digits: "16123", label: "কৃষি কল সেন্টার" })}
           >
-            কৃষি কল সেন্টার
+            {dual(lang, "কৃষি কল সেন্টার")}
           </Button>
           <Button
             variant="outlined"
             size="m"
             onClick={() => setCall({ digits: "333", label: "সরকারি তথ্য ও সেবা" })}
           >
-            ৩৩৩
+            {num(lang, "333")}
           </Button>
         </div>
       </Card>
@@ -232,17 +265,23 @@ export default function Help({
       <Card variant="outlined" className="panel">
         <div className="contact__head">
           <div>
-            <p className="contact__name">সেটিংস</p>
-            <p className="contact__line">লেখার সাইজ, বলার গতি আর ভাইব্রেশন</p>
+            <p className="contact__name">
+              <Bi bn="সেটিংস" />
+            </p>
+            <p className="contact__line">
+              <Bi bn="লেখার সাইজ, বলার গতি আর ভাইব্রেশন" />
+            </p>
           </div>
           <Button variant="outlined" size="s" icon={ICONS.gear} onClick={onSettings}>
-            খুলুন
+            {dual(lang, "খুলুন")}
           </Button>
         </div>
       </Card>
 
       <section className="block">
-        <h2 className="block__title">সাধারণ প্রশ্ন</h2>
+        <h2 className="block__title">
+          <Bi bn="সাধারণ প্রশ্ন" />
+        </h2>
         <div className="faq">
           {FAQ.map((item, index) => {
             const isOpen = openFaq === index;
@@ -254,14 +293,20 @@ export default function Help({
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaq(isOpen ? null : index)}
                 >
-                  <span>{item.q}</span>
+                  <span>
+                    <Bi bn={item.q} />
+                  </span>
                   <span
                     className={`stage__chevron ${isOpen ? "is-open" : ""}`}
                     aria-hidden="true"
                     dangerouslySetInnerHTML={{ __html: ICONS.chevronDown }}
                   />
                 </button>
-                {isOpen && <p className="faq__a">{item.a}</p>}
+                {isOpen && (
+                  <p className="faq__a">
+                    <Bi bn={item.a} />
+                  </p>
+                )}
               </div>
             );
           })}
@@ -271,42 +316,50 @@ export default function Help({
       <Overlay>
         <BottomSheet
           open={call !== null}
-          headline={call?.label ?? "কল করুন"}
+          headline={call ? tr(lang, call.label) : tr(lang, "কল করুন")}
           onClose={() => setCall(null)}
         >
           <div className="sheet-body">
-            <p className="call__number">{call ? toBangla(call.digits) : ""}</p>
+            <p className="call__number">{call ? num(lang, call.digits) : ""}</p>
             <p className="fineprint">
-              চাপলে ফোনের ডায়ালার খুলবে। অ্যাপ নিজে থেকে কল করবে না।
+              <Bi bn="চাপলে ফোনের ডায়ালার খুলবে। অ্যাপ নিজে থেকে কল করবে না।" />
             </p>
             <a className="call__dial" href={`tel:${call?.digits ?? ""}`}>
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.phone }} />
-              ডায়ালার খুলুন
+              <Bi bn="ডায়ালার খুলুন" inline />
             </a>
             <Button variant="text" size="m" onClick={() => setCall(null)}>
-              বন্ধ করুন
+              {dual(lang, "বন্ধ করুন")}
             </Button>
           </div>
         </BottomSheet>
 
         <BottomSheet
           open={tutorial !== null}
-          headline={tutorial?.title ?? "টিউটোরিয়াল"}
+          headline={tutorial ? tr(lang, tutorial.title) : tr(lang, "টিউটোরিয়াল")}
           onClose={closeTutorial}
         >
           {tutorial && (
             <div className="sheet-body">
               <div className="player">
                 <div className="player__stage">
-                  <span className="player__badge">ডেমো টিউটোরিয়াল</span>
+                  <span className="player__badge">
+                    <Bi bn="ডেমো টিউটোরিয়াল" inline />
+                  </span>
                   <span
                     className="player__icon"
                     aria-hidden="true"
                     dangerouslySetInnerHTML={{ __html: tutorial.icon }}
                   />
-                  <p className="player__caption">{tutorial.steps[frame]}</p>
+                  <p className="player__caption">
+                    <Bi bn={tutorial.steps[frame]} />
+                  </p>
                   <span className="player__count">
-                    ধাপ {toBangla(frame + 1)} / {toBangla(tutorial.steps.length)}
+                    <Bi
+                      bn={`ধাপ ${num("bn", frame + 1)} / ${num("bn", tutorial.steps.length)}`}
+                      english={`Step ${frame + 1} / ${tutorial.steps.length}`}
+                      inline
+                    />
                   </span>
                 </div>
 
@@ -326,15 +379,15 @@ export default function Help({
                       aria-hidden="true"
                       dangerouslySetInnerHTML={{ __html: playing ? ICONS.pause : ICONS.play }}
                     />
-                    {playing ? "বিরতি" : "চালান"}
+                    {dual(lang, playing ? "বিরতি" : "চালান")}
                   </button>
                   <Button variant="text" size="s" onClick={nextFrame}>
-                    পরের ধাপ
+                    {dual(lang, "পরের ধাপ")}
                   </Button>
                 </div>
               </div>
               <p className="fineprint">
-                ডেমোতে ভিডিও ফাইলের বদলে ধাপে ধাপে দেখানো হচ্ছে। আসল ভিডিও পরে যুক্ত হবে।
+                <Bi bn="ডেমোতে ভিডিও ফাইলের বদলে ধাপে ধাপে দেখানো হচ্ছে। আসল ভিডিও পরে যুক্ত হবে।" />
               </p>
             </div>
           )}

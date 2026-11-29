@@ -8,6 +8,9 @@ export type ChatMessage = {
   id: number;
   role: "farmer" | "ai";
   text: string;
+  /** English wording for a sentence built at run time. Fixed demo lines are
+      translated from the dictionary instead. */
+  textEn?: string;
   /** A drawn sample photo attached to the message, never a real camera image. */
   photo?: PhotoVariant;
 };

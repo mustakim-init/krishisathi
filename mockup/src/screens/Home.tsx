@@ -3,7 +3,8 @@ import Card from "../components/Card";
 import { ICONS } from "../icons";
 import type { Screen } from "../nav";
 import { hasFarm, stageFor, tasksForProfile, type FarmProfile } from "../farm";
-import { toBangla } from "../format";
+import { num } from "../format";
+import { Bi, dual, en, tr, useLang } from "../i18n";
 import { DEMO_WEATHER } from "../weather";
 
 const TILES = [
@@ -11,21 +12,21 @@ const TILES = [
     screen: "farm",
     icon: ICONS.sprout,
     title: "আমার জমি",
-    sub: "অবস্থা, কাজ ও খরচ",
+    sub: "কাজ আর খরচের হিসাব",
     tone: "tile--tint",
   },
   {
     screen: "guides",
     icon: ICONS.book,
-    title: "সঠিক চাষের নিয়ম",
-    sub: "অফলাইনেও ব্যবহার করুন",
+    title: "চাষের নিয়ম",
+    sub: "অফলাইনেও পড়া যায়",
     tone: "tile--surface",
   },
   {
     screen: "saved",
     icon: ICONS.diary,
-    title: "সংরক্ষিত তথ্যসমূহ",
-    sub: "ফোনেই সংরক্ষিত থাকে",
+    title: "সংরক্ষিত তথ্য",
+    sub: "ফোনেই থাকে",
     tone: "tile--surface",
   },
 ] as const satisfies ReadonlyArray<{
@@ -45,6 +46,7 @@ export default function Home({
   onGo: (screen: Screen) => void;
   onSetup: () => void;
 }) {
+  const lang = useLang();
   const configured = hasFarm(profile);
   const days = profile.plantedDays;
   const stage =
@@ -55,11 +57,41 @@ export default function Home({
         : null;
   const previewTasks = configured ? tasksForProfile(profile).slice(0, 2) : [];
 
-  const profileMeta = profile.district
-    ? [profile.district, profile.areaShotangsho !== null && `${toBangla(profile.areaShotangsho)} শতাংশ`]
+  const profileMetaBn = profile.district
+    ? [
+        profile.district,
+        profile.areaShotangsho !== null &&
+          `${num("bn", profile.areaShotangsho)} শতাংশ`,
+      ]
         .filter(Boolean)
         .join(" · ")
     : "জমির তথ্য দিন";
+
+  const profileMetaEn = profile.district
+    ? [
+        en(profile.district),
+        profile.areaShotangsho !== null && `${profile.areaShotangsho} shotangsho`,
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : "Add farm details";
+  const todaySub =
+    configured && stage
+      ? profile.status === "preparing"
+        ? "জমি তৈরির ধাপে আছেন"
+        : days !== null
+          ? `ধান এখন ${stage.label} ধাপে · ${num(lang, days)} দিন`
+          : `ধান এখন ${stage.label} ধাপে`
+      : "জমির তথ্য দিলে আজকের কাজ দেখাবে";
+
+  const todaySubEn =
+    configured && stage
+      ? profile.status === "preparing"
+        ? "You are preparing the field"
+        : days !== null
+          ? `Rice is at the ${en(stage.label).toLowerCase()} stage · ${days} days`
+          : `Rice is at the ${en(stage.label).toLowerCase()} stage`
+      : "Add farm details to see today's tasks";
 
   return (
     <section className="view">
@@ -72,19 +104,23 @@ export default function Home({
         >
           <span className="home__avatar" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.person }} />
           <span className="home__who">
-            <span className="home__name">{profile.name.trim() || "আমার প্রোফাইল"}</span>
-            <span className="home__meta">{profileMeta}</span>
+            <span className="home__name">
+              <Bi bn={profile.name.trim() || "আমার প্রোফাইল"} />
+            </span>
+            <span className="home__meta">
+              <Bi bn={profileMetaBn} english={profileMetaEn} />
+            </span>
           </span>
         </button>
         <div className="home__top-actions">
-          <div className="home__weather" aria-label="আজকের আবহাওয়া ৩২ ডিগ্রি রোদ">
+          <div className="home__weather" aria-label={tr(lang, "আজকের আবহাওয়া ৩২ ডিগ্রি রোদ")}>
             <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.sun }} />
-            <span>৩২°</span>
+            <span>{num(lang, DEMO_WEATHER.current.temp)}°</span>
           </div>
           <button
             type="button"
             className="home__icon-btn"
-            aria-label="সেটিংস"
+            aria-label={tr(lang, "সেটিংস")}
             onClick={() => onGo("settings")}
             dangerouslySetInnerHTML={{ __html: ICONS.gear }}
           />
@@ -98,14 +134,18 @@ export default function Home({
             variant="primary"
             size="large"
             icon={ICONS.mic}
-            ariaLabel="কথা বলুন"
+            ariaLabel={tr(lang, "কথা বলুন")}
             onClick={() => onGo("talk")}
           />
         </div>
-        <h2 className="hero-ask__title">কথা বলুন, সমাধান করুন</h2>
-        <p className="hero-ask__hint">মুখে বলুন, লিখুন বা পাতার ছবি দিন</p>
+        <h2 className="hero-ask__title">
+          <Bi bn="কী সমস্যা, বলুন" />
+        </h2>
+        <p className="hero-ask__hint">
+          <Bi bn="বলুন, লিখুন বা ছবি দিন" />
+        </p>
         <Button variant="filled" size="m" onClick={() => onGo("talk")}>
-          আপনার সমস্যা বলুন
+          {dual(lang, "আপনার সমস্যা বলুন")}
         </Button>
       </Card>
 
@@ -122,8 +162,12 @@ export default function Home({
               aria-hidden="true"
               dangerouslySetInnerHTML={{ __html: tile.icon }}
             />
-            <span className="tile__title">{tile.title}</span>
-            <span className="tile__sub">{tile.sub}</span>
+            <span className="tile__title">
+              <Bi bn={tile.title} inline />
+            </span>
+            <span className="tile__sub">
+              <Bi bn={tile.sub} inline />
+            </span>
           </button>
         ))}
 
@@ -138,10 +182,24 @@ export default function Home({
             aria-hidden="true"
             dangerouslySetInnerHTML={{ __html: ICONS.cloudSun }}
           />
-          <span className="tile__now">{toBangla(DEMO_WEATHER.current.temp)}°</span>
-          <span className="tile__title">৭ দিনের আবহাওয়া</span>
+          <span className="tile__now">{num(lang, DEMO_WEATHER.current.temp)}°</span>
+          <span className="tile__title">
+            <Bi bn="৭ দিনের আবহাওয়া" inline />
+          </span>
           <span className="tile__sub">
-            {profile.district ? `${profile.district} · ডেমো` : "ডেমো পূর্বাভাস"}
+            <Bi
+              bn={
+                profile.district
+                  ? `${profile.district} · ডেমো`
+                  : "ডেমো পূর্বাভাস"
+              }
+              english={
+                profile.district
+                  ? `${en(profile.district)} · Demo`
+                  : "Demo forecast"
+              }
+              inline
+            />
           </span>
         </button>
       </div>
@@ -149,18 +207,14 @@ export default function Home({
       <Card variant="filled" className="today">
         <div className="today__head">
           <div>
-            <p className="today__title">আজকের কাজ</p>
+            <p className="today__title">
+              <Bi bn="আজকের কাজ" />
+            </p>
             <p className="today__sub">
-              {configured && stage
-                ? profile.status === "preparing"
-                  ? "জমি তৈরির ধাপে আছেন"
-                  : days !== null
-                    ? `ধান এখন ${stage.label} ধাপে · ${toBangla(days)} দিন`
-                    : `ধান এখন ${stage.label} ধাপে`
-                : "জমির তথ্য দিলে আজকের কাজ দেখাবে"}
+              <Bi bn={todaySub} english={todaySubEn} />
             </p>
           </div>
-          {stage && <span className="pill">{stage.label}</span>}
+          {stage && <span className="pill">{tr(lang, stage.label)}</span>}
         </div>
 
         {configured ? (
@@ -168,13 +222,13 @@ export default function Home({
             {previewTasks.map((task) => (
               <li key={task}>
                 <span className="tick-list__dot" aria-hidden="true" />
-                {task}
+                <Bi bn={task} />
               </li>
             ))}
           </ul>
         ) : (
           <Button variant="outlined" size="m" onClick={onSetup}>
-            জমির তথ্য দিন
+            {dual(lang, "জমির তথ্য দিন")}
           </Button>
         )}
       </Card>
