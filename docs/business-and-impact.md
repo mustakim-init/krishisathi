@@ -62,21 +62,76 @@ Verified agriculture experts, such as agriculture graduates and advisers, answer
 
 ---
 
-## Unit economics framework
+## Unit economics
 
-We have not measured real costs yet, so we do not publish price numbers. We will measure them during the build window.
+All amounts are in BDT per month unless stated. Some inputs come from published sources. The rest are our own assumptions, marked as such, and we will replace them with measured numbers in the build window and the pilot.
 
-| Variable | Meaning | How we find it |
-|---|---|---|
-| N | Active farmers in a sponsor programme | Set per partner |
-| C_ai | AI and speech cost per farmer per month | Measured from real request sizes and conversation counts |
-| P_sponsor | Sponsor fee per active farmer per month | Priced above C_ai plus the share of backend and review costs |
-| Consults | Paid consultations per month | Measured in the pilot |
-| Fee and payout | What the farmer pays and what the expert gets | Fee minus payout minus payment fees is the margin per consultation |
+### Inputs
 
-**Monthly margin** = N × (P_sponsor − C_ai) + consultation margin + ad and sponsor income − fixed costs (hosting, knowledge-base review).
+| # | Input | Value | Basis |
+|---|---|---|---|
+| A1 | Exchange rate | 123 BDT per USD | Wise mid-market rate was about 122.8 on 1 December 2026 (rounded up) |
+| A2 | AI model price | USD 1.50 per 1M input tokens, USD 7.50 per 1M output tokens | Google's [Vertex AI pricing page](https://cloud.google.com/vertex-ai/generative-ai/pricing) lists this as the standard price for its Flash-class models from 1 January 2027, with half-price introductory pricing until 31 December 2026. If we choose another model, only this row changes. |
+| A3 | Tokens per conversation | 14,000 input, 2,000 output | Our estimate: about 4 turns with roughly 3,500 input tokens each (instructions, retrieved guidance, chat history, one leaf photo, a short voice clip). Bangla text uses many tokens, so output is set high. **Assumption** |
+| A4 | AI cost per conversation | BDT 9 | Raw cost is USD 0.036, about BDT 4.4. We double it for retries and a second safety-check pass. |
+| A5 | Conversations per active farmer | 6 per month in season | **Assumption** |
+| A6 | Sponsor fee | BDT 100 (about USD 0.81) per active farmer per month | **Assumption**, to test with sponsors in the pilot |
+| A7 | Fixed costs | Pilot: BDT 20,000 (hosting and key proxy 5,000, part-time knowledge review 15,000). Growth case: BDT 150,000 | **Assumption** |
+| A8 | Expert consultations | 5% of active farmers book one per month. The farmer or sponsor pays BDT 100 for a session of about 10 minutes. The expert gets BDT 60, which is BDT 360 per hour. Payment fee 1.5%. | **Assumption** |
+| A9 | Ads | 1.5 ads per conversation at BDT 40 per 1,000 views (about USD 0.33) | **Assumption**, kept low on purpose |
+| A10 | Sponsored suggestions | 1% of conversations lead to a click, worth BDT 20 per click | **Assumption** |
 
-The business works when sponsor fees and consultation margins cover AI cost, expert payouts and fixed costs. Ads and product suggestions are extra income on top.
+### Per farmer, per month
+
+AI cost for one active farmer is 6 conversations × BDT 9 = **BDT 54**. A sponsor paying BDT 100 leaves BDT 46 to cover fixed costs and profit.
+
+### Pilot case: one NGO or cooperative, 1,000 active farmers, all sponsored
+
+| Revenue | BDT | Cost | BDT |
+|---|---|---|---|
+| Sponsor fees (1,000 × 100) | 100,000 | AI conversations (1,000 × 54) | 54,000 |
+| Consultation fees (50 × 100) | 5,000 | Consultations: expert payout, payment fee and AI (50 × 70.5) | 3,525 |
+| Event-based ads | 360 | Fixed costs | 20,000 |
+| Sponsored suggestions | 1,200 | | |
+| **Total** | **106,560** | **Total** | **77,525** |
+
+**Net: about BDT 29,000 per month (about USD 236), or BDT 29 per farmer.** Break-even is about **408 farmers**, and the lowest sponsor fee that still breaks even at 1,000 farmers is about **BDT 71**.
+
+### Growth case: 50,000 active farmers, half of them sponsored
+
+Farmers without a sponsor still cost us AI money, so we limit them to 3 free AI conversations a month. Sponsored farmers get the full 6.
+
+| Revenue | BDT | Cost | BDT |
+|---|---|---|---|
+| Sponsor fees (25,000 × 100) | 2,500,000 | AI, sponsored (25,000 × 54) | 1,350,000 |
+| Consultation fees (2,500 × 100) | 250,000 | AI, unsponsored (25,000 × 3 × 9) | 675,000 |
+| Event-based ads | 18,000 | Consultations (2,500 × 70.5) | 176,250 |
+| Sponsored suggestions | 60,000 | Fixed costs | 150,000 |
+| **Total** | **2,828,000** | **Total** | **2,351,250** |
+
+**Net: about BDT 477,000 per month (about USD 3,900).** Without the cap on free conversations, the same case loses about BDT 198,000 a month, so the cap is part of the model.
+
+### What the numbers tell us
+
+- **The model stands on sponsor fee versus AI cost.** Ads and suggestions together add about BDT 1,560 a month in the pilot case, and consultations add about BDT 1,475. Take away all three and the pilot case still earns about BDT 26,000. We therefore do not rely on ads.
+- **Consultations are not a profit engine.** They earn about BDT 29 each. Their value is quality, trust, and paid work for experts.
+- **Two numbers decide everything, and the pilot must prove them:** what a sponsor will pay per farmer, and what a conversation really costs.
+
+### What if we are wrong?
+
+Pilot case, 1,000 farmers, monthly net:
+
+| Change | Net (BDT) |
+|---|---|
+| Base case | +29,035 |
+| AI cost per conversation doubles | −25,415 |
+| Sponsor fee drops to BDT 70 | −965 |
+| Sponsor fee drops to BDT 50 | −20,965 |
+| Sponsor fee BDT 70 and AI cost 1.5 times higher | −28,190 |
+| No ads and no suggestions | +27,475 |
+| No consultations | +27,560 |
+
+If AI cost turns out higher, we respond in this order: shorter answers, cached instructions and guidance, a cheaper model for routine turns, then a higher sponsor fee.
 
 ---
 
