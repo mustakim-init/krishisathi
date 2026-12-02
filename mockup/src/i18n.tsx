@@ -241,10 +241,10 @@ export const EN: Record<string, string> = {
   "উত্তর": "Answer",
   "ধানের বাদামি দাগ রোগ হতে পারে": "This may be brown spot disease",
   "মোটামুটি নিশ্চিত": "Fairly sure",
-  "পাতায় বাদামি দাগ আছে, জমিতেও পানি জমে আছে। এই দুটো লক্ষণ বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে কৃষি অফিসে দেখান।":
-    "There are brown spots on the leaves and water is standing in the field. Both match brown spot disease. Do the steps below, and show it to the agriculture office to be sure.",
-  "পাতার বাদামি দাগ আর ধানের বয়সের সঙ্গে এই রোগ মেলে। জমিতে পানি জমে না থাকলেও এটা হতে পারে। নিশ্চিত হতে কৃষি অফিসে দেখান।":
-    "The brown spots and the age of your rice fit this disease. It can happen even when water is not standing in the field. Show it to the agriculture office to be sure.",
+  "পাতায় বাদামি দাগ আছে, জমিতেও পানি জমে আছে। এই দুটো লক্ষণ বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে বা বিস্তারিত জানতে কৃষি অফিসে যোগাযোগ করুন।":
+    "There are brown spots on the leaves and water is standing in the field. Both match brown spot disease. Do the steps below, and contact the agriculture office to be sure or for more details.",
+  "পাতার বাদামি দাগ আর ধানের বয়সের সঙ্গে এই রোগ মেলে। জমিতে পানি জমে না থাকলেও এটা হতে পারে। নিশ্চিত হতে বা বিস্তারিত জানতে কৃষি অফিসে যোগাযোগ করুন।":
+    "The brown spots and the age of your rice fit this disease. It can happen even when water is not standing in the field. Contact the agriculture office to be sure or for more details.",
   "শোনাচ্ছে...": "Playing...",
   "পুরো উত্তর শুনুন": "Listen to the full answer",
   "কেন এটা মনে হলো": "Why I think so",
@@ -254,10 +254,6 @@ export const EN: Record<string, string> = {
   "পানি জমে আছে": "Water is standing",
   "পানি জমে নেই": "No standing water",
   "যে লক্ষণ মিলেছে": "Signs that match",
-  "সতর্কতা": "Caution",
-  "এটা নমুনা উত্তর। এটা দেখে নিশ্চিত করে রোগ বলা যায় না।": "This is a sample answer. It cannot confirm a disease.",
-  "কোনো ওষুধ দেওয়ার আগে নিজের এলাকার কৃষি অফিসে জিজ্ঞেস করুন।":
-    "Before using any medicine, ask your local agriculture office.",
   "কৃষি অফিসে যোগাযোগ করুন": "Contact the agriculture office",
   "আরও প্রশ্ন করুন": "Ask more questions",
   "আরেকটা ছবি তুলুন": "Take another photo",
@@ -269,7 +265,7 @@ export const EN: Record<string, string> = {
   "জমি থেকে বাড়তি পানি বের করে দিন।": "Drain the extra water from the field.",
   "যে পাতায় অনেক দাগ, সেগুলো তুলে ফেলুন।": "Remove the leaves that have a lot of spots.",
   "সারির মাঝে আলো-বাতাস চলাচলের জায়গা রাখুন।": "Leave room for light and air between the rows.",
-  "নিশ্চিত হতে একটা পাতা নিয়ে কৃষি অফিসে দেখান।": "Take a leaf to the agriculture office to be sure.",
+  "নিশ্চিত হতে বা বিস্তারিত জানতে কৃষি অফিসে যোগাযোগ করুন।": "Contact the agriculture office to be sure or for more details.",
 
   /* Talk */
   "আগের চ্যাট": "Earlier chats",
@@ -311,8 +307,8 @@ export const EN: Record<string, string> = {
   "বাদামি দাগ": "Brown spots",
   "পাতা পোড়া": "Burnt leaf",
   "হলদে পাতা": "Yellow leaf",
-  "পাতায় বাদামি দাগ আর জমিতে পানি জমে থাকার কথা বললেন। দুটোই বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে কৃষি অফিসে দেখান।":
-    "You mentioned brown spots on the leaves and standing water in the field. Both match brown spot disease. Do the steps below, and show it to the agriculture office to be sure.",
+  "পাতায় বাদামি দাগ আর জমিতে পানি জমে থাকার কথা বললেন। দুটোই বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে বা বিস্তারিত জানতে কৃষি অফিসে যোগাযোগ করুন।":
+    "You mentioned brown spots on the leaves and standing water in the field. Both match brown spot disease. Do the steps below, and contact the agriculture office to be sure or for more details.",
   "নিচে পুরো উত্তর দেখুন।": "See the full answer below.",
   "ছবিটা দেখলাম। পাতায় বাদামি দাগ আছে।": "I looked at the photo. The leaf has brown spots.",
 
@@ -454,8 +450,6 @@ export const EN: Record<string, string> = {
   "ফসল, পোকা ও সারের পরামর্শ": "Crop, insect and fertilizer advice",
   "সরকারি তথ্য ও সেবা": "Government information and services",
   "জেলা প্রশাসন ও কৃষি অফিসের তথ্য": "District administration and agriculture office information",
-  "নারী ও শিশু সহায়তা": "Women and children support",
-  "নির্যাতন ও সহায়তা": "Abuse and support",
 
   /* Settings */
   "নিজের সুবিধা মতো লেখার সাইজ আর শোনার গতি ঠিক করে নিন।":
@@ -636,8 +630,8 @@ export const EN: Record<string, string> = {
     "Understood. Send a leaf photo from another part of the field and I can compare.",
   "ছবিটা দেখলাম। নতুন জায়গাতেও দাগ আছে। জমিতে পানি জমে থাকলে বের করে দিন, আর ভেজা পাতা যতটা পারুন সরিয়ে ফেলুন।":
     "I looked at the photo. The new spot has the marks too. Drain any standing water and remove as many wet leaves as you can.",
-  "ধন্যবাদ। কৃষি অফিসে একটা পাতা দেখালে আরও নিশ্চিত হওয়া যাবে।":
-    "Thank you. Showing a leaf at the agriculture office will make it more certain.",
+  "ধন্যবাদ। আরও নিশ্চিত হতে চাইলে কৃষি অফিসে যোগাযোগ করুন।":
+    "Thank you. If you want to be more sure, contact the agriculture office.",
   "এক্সপার্টকে লিখুন...": "Write to the expert...",
   "এক্সপার্টকে লিখুন": "Write to the expert",
 

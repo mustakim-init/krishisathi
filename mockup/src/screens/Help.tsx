@@ -75,7 +75,6 @@ const EMERGENCY = [
   { digits: "16263", label: "স্বাস্থ্য বাতায়ন", sub: "ডাক্তারের পরামর্শ" },
   { digits: "16123", label: "কৃষি কল সেন্টার", sub: "ফসল, পোকা ও সারের পরামর্শ" },
   { digits: "333", label: "সরকারি তথ্য ও সেবা", sub: "জেলা প্রশাসন ও কৃষি অফিসের তথ্য" },
-  { digits: "109", label: "নারী ও শিশু সহায়তা", sub: "নির্যাতন ও সহায়তা" },
 ];
 
 type Tutorial = (typeof TUTORIALS)[number];
