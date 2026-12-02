@@ -20,8 +20,8 @@ export function PhoneHeader({ title, onBack }: { title: string; onBack?: () => v
 
   return (
     <>
-      <div className={`view__bar${stuck ? " is-stuck" : ""}`} ref={bar}>
-        {onBack && (
+      {onBack && (
+        <div className={`view__bar${stuck ? " is-stuck" : ""}`} ref={bar}>
           <Button
             variant="text"
             size="m"
@@ -31,8 +31,8 @@ export function PhoneHeader({ title, onBack }: { title: string; onBack?: () => v
           >
             {stuck ? null : dual(lang, "ফিরে যান")}
           </Button>
-        )}
-      </div>
+        </div>
+      )}
       <h1 className="view__title">
         <Bi bn={title} />
       </h1>
