@@ -1,7 +1,7 @@
 /* The farmer's own cost entries. Nothing is pre-filled: the total on the farm
    screen is computed only from what the farmer adds on this device. */
 
-export const EXPENSE_CATEGORIES = ["বীজ", "সার", "সেচ", "শ্রমিক", "ওষুধ", "অন্যান্য"] as const;
+export const EXPENSE_CATEGORIES = ["বীজ", "সার", "সেচ", "মজুরি", "ওষুধ", "অন্যান্য"] as const;
 
 export type Expense = {
   id: string;

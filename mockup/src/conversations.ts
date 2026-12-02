@@ -50,7 +50,7 @@ function demoConversations(): Conversation[] {
       answers: { age: "৩০ দিন", standingWater: "না" },
       demo: true,
       messages: [
-        { id: 1, role: "farmer", text: "গাছের পাতা হলদে হয়ে যাচ্ছে।" },
+        { id: 1, role: "farmer", text: "ধানের পাতা হলদে হয়ে যাচ্ছে।" },
         { id: 2, role: "ai", text: AGE_QUESTION.text },
         { id: 3, role: "farmer", text: "৩০ দিন" },
         { id: 4, role: "ai", text: WATER_QUESTION.text },
@@ -124,7 +124,7 @@ export function newConversationId(): string {
 
 export function titleFor(messages: ChatMessage[]): string {
   const first = messages.find((message) => message.role === "farmer");
-  if (!first) return "নতুন কথা";
-  if (first.photo) return "পাতার ছবি দেখানো হয়েছে";
+  if (!first) return "নতুন চ্যাট";
+  if (first.photo) return "পাতার ছবি দেওয়া হয়েছে";
   return first.text.length > 46 ? `${first.text.slice(0, 46)}…` : first.text;
 }

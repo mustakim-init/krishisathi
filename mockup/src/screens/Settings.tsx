@@ -21,7 +21,7 @@ const TEXT_OPTIONS: { value: TextSize; label: string }[] = [
 ];
 
 const SPEED_OPTIONS: { value: VoiceSpeed; label: string; sub: string }[] = [
-  { value: "normal", label: "স্বাভাবিক", sub: "যেমন সাধারণত বলেন" },
+  { value: "normal", label: "স্বাভাবিক", sub: "সাধারণ কথার মতো" },
   { value: "slow", label: "ধীরে", sub: "আস্তে আস্তে শোনাবে" },
 ];
 
@@ -63,7 +63,7 @@ export default function Settings({
       <PhoneHeader title="সেটিংস" onBack={onBack} />
 
       <p className="lede">
-        <Bi bn="পড়া আর শোনার সুবিধা মতো ঠিক করে নিন।" />
+        <Bi bn="নিজের সুবিধা মতো লেখার সাইজ আর শোনার গতি ঠিক করে নিন।" />
       </p>
 
       <Card variant="filled" className="panel">
@@ -71,7 +71,7 @@ export default function Settings({
           <Bi bn="ভাষা" />
         </h2>
         <p>
-          <Bi bn="পুরো অ্যাপ এই ভাষাতেই চলবে।" />
+          <Bi bn="অ্যাপের সব লেখা এই ভাষায় দেখাবে।" />
         </p>
         <div className="lang-pick" role="group" aria-label={tr(lang, "ভাষা")}>
           <button
@@ -107,7 +107,7 @@ export default function Settings({
 
       <Card variant="filled" className="panel">
         <h2 className="panel__title">
-          <Bi bn="আমার খামার" />
+          <Bi bn="আমার জমি" />
         </h2>
         <p>
           <Bi bn="এই তথ্যগুলো আপনার ফোনেই সেভ থাকে।" />
@@ -178,7 +178,7 @@ export default function Settings({
           <Bi bn="লেখার সাইজ" />
         </h2>
         <p>
-          <Bi bn="বড় করলে পুরো অ্যাপের লেখা বড় দেখাবে।" />
+          <Bi bn="বড় করলে অ্যাপের সব লেখা বড় দেখাবে।" />
         </p>
         <div className="options" role="group" aria-label={tr(lang, "লেখার সাইজ")}>
           {TEXT_OPTIONS.map((option) => {
@@ -206,7 +206,7 @@ export default function Settings({
         </div>
         <p className="fineprint">
           <Bi
-            bn={`এখন লেখা ${currentText} সাইজে আছে।`}
+            bn={`এখন লেখার সাইজ: ${currentText}।`}
             english={`Text is now ${en(currentText)} size.`}
           />
         </p>
@@ -217,7 +217,7 @@ export default function Settings({
           <Bi bn="শোনার গতি" />
         </h2>
         <p>
-          <Bi bn="উত্তর কত ধীরে শোনাবে।" />
+          <Bi bn="উত্তর কত ধীরে শোনানো হবে।" />
         </p>
         <div className="options" role="group" aria-label={tr(lang, "শোনার গতি")}>
           {SPEED_OPTIONS.map((option) => {

@@ -11,45 +11,45 @@ import { Bi, dual, en, tr, useLang } from "../i18n";
 const FAQ = [
   {
     q: "কীভাবে কথা বলব?",
-    a: "‘কথা বলুন’ ট্যাবে যান। নিচের মাইকে চাপ দিন অথবা লেখার ঘরে নিজের সমস্যা লিখুন। ডেমোতে কথোপকথন আগে থেকেই সাজানো।",
+    a: "‘কথা বলুন’ ট্যাবে যান। নিচের মাইকে চাপ দিন, অথবা লেখার ঘরে আপনার সমস্যা লিখুন। ডেমোতে প্রশ্ন আর উত্তর আগে থেকেই ঠিক করা আছে।",
   },
   {
     q: "কীভাবে ছবি দেব?",
-    a: "‘কথা বলুন’ স্ক্রিনে লেখার ঘরের ভেতরের ক্যামেরা আইকনে চাপুন। ডেমোতে আসল ক্যামেরা খোলে না, তাই তিনটি নমুনা ছবি দেওয়া আছে।",
+    a: "‘কথা বলুন’ স্ক্রিনে লেখার ঘরের ভেতরের ক্যামেরা আইকনে চাপুন। ডেমোতে আসল ক্যামেরা খোলে না, তাই তিনটা নমুনা ছবি দেওয়া আছে।",
   },
   {
     q: "ইন্টারনেট না থাকলে কী চলবে?",
-    a: "চাষের নিয়ম, জমির তথ্য আর খরচের খাতা এই ফোনেই থাকে। কথা বলার জন্য ইন্টারনেট লাগবে।",
+    a: "চাষের নিয়ম, জমির তথ্য আর খরচের খাতা এই ফোনেই থাকে। প্রশ্ন করতে ইন্টারনেট লাগবে।",
   },
   {
     q: "লগইন করতে কী লাগবে?",
-    a: "শুধু মোবাইল নম্বর বা জিমেইল। নম্বরে ৪ সংখ্যার কোড যাবে। কোনো পাসওয়ার্ড লাগবে না। ডেমোতে কোডটা পর্দায় দেখায়।",
+    a: "শুধু মোবাইল নম্বর বা জিমেইল লাগবে। নম্বরে ৪ অঙ্কের কোড যাবে। পাসওয়ার্ড লাগবে না। ডেমোতে কোডটা পর্দাতেই দেখানো হয়।",
   },
 ];
 
 const TUTORIALS = [
   {
     id: "talk",
-    title: "কথা বলে সমস্যা বলা",
+    title: "মুখে বলে সমস্যা জানানো",
     duration: "৪৫ সেকেন্ড",
     icon: ICONS.mic,
     steps: [
       "‘কথা বলুন’ ট্যাবে যান।",
       "নিচের মাইক বাটনে চাপ দিন, ‘শুনছি’ লেখা আসবে।",
-      "সমস্যা বললে অ্যাপ ধাপে ধাপে প্রশ্ন করবে।",
+      "সমস্যা বললে অ্যাপ এক এক করে প্রশ্ন করবে।",
       "উত্তর শুনতে ‘শুনুন’ বাটনে চাপ দিন।",
     ],
   },
   {
     id: "photo",
-    title: "পাতার ছবি দিয়ে সমাধান",
+    title: "পাতার ছবি তুলে উত্তর পান",
     duration: "৪০ সেকেন্ড",
     icon: ICONS.camera,
     steps: [
       "কথা বলার স্ক্রিনে ক্যামেরা আইকনে চাপ দিন।",
-      "ডেমোতে নমুনা ছবি থেকে একটি বেছে নিন।",
+      "ডেমোতে নমুনা ছবির একটা বেছে নিন।",
       "ধানের বয়স আর জমির পানি, দুটো প্রশ্নের উত্তর দিন।",
-      "‘পুরো সমাধান দেখুন’ চাপুন।",
+      "‘পুরো উত্তর দেখুন’ চাপুন।",
     ],
   },
   {
@@ -60,8 +60,8 @@ const TUTORIALS = [
     steps: [
       "‘আমার জমি’ ট্যাবে যান।",
       "কাজ শেষ হলে পাশের ঘরে টিক দিন।",
-      "‘খরচ যোগ করুন’ চেপে খাত ও টাকা লিখুন।",
-      "মোট খরচ আপনার লেখা থেকেই হিসাব হবে।",
+      "‘খরচ লিখুন’ চেপে কীসের খরচ আর কত টাকা, লিখুন।",
+      "আপনি যা লিখবেন, তা যোগ করেই মোট খরচ দেখানো হবে।",
     ],
   },
 ];
@@ -133,7 +133,7 @@ export default function Help({
       <PhoneHeader title="সাহায্য" />
 
       <p className="lede">
-        <Bi bn="অ্যাপ চালানো, জরুরি নম্বর আর সাধারণ প্রশ্ন, সব এখানে।" />
+        <Bi bn="অ্যাপ চালানোর নিয়ম, দরকারি ফোন নম্বর আর সবার প্রশ্নের উত্তর, সব এখানে।" />
       </p>
 
       <Card variant="filled" className="panel">
@@ -148,14 +148,14 @@ export default function Help({
             {dual(lang, "ধাপে ধাপে দেখুন")}
           </Button>
           <Button variant="outlined" size="m" icon={ICONS.sparkle} onClick={onTour}>
-            {dual(lang, "হোমে দেখান")}
+            {dual(lang, "হোমে ঘুরে দেখুন")}
           </Button>
         </div>
       </Card>
 
       <section className="block">
         <h2 className="block__title">
-          <Bi bn="টিউটোরিয়াল ভিডিও" />
+          <Bi bn="ভিডিও দেখে শিখুন" />
         </h2>
         <div className="tutorial-list">
           {TUTORIALS.map((item) => (
@@ -193,7 +193,7 @@ export default function Help({
       <section className="block">
         <div className="today__head">
           <h2 className="block__title">
-            <Bi bn="জরুরি নম্বর" />
+            <Bi bn="দরকারি ফোন নম্বর" />
           </h2>
           <span className="pill">
             <Bi bn="সরকারি" inline />
@@ -336,7 +336,7 @@ export default function Help({
 
         <BottomSheet
           open={tutorial !== null}
-          headline={tutorial ? tr(lang, tutorial.title) : tr(lang, "টিউটোরিয়াল")}
+          headline={tutorial ? tr(lang, tutorial.title) : tr(lang, "দেখে শেখা")}
           onClose={closeTutorial}
         >
           {tutorial && (
@@ -344,7 +344,7 @@ export default function Help({
               <div className="player">
                 <div className="player__stage">
                   <span className="player__badge">
-                    <Bi bn="ডেমো টিউটোরিয়াল" inline />
+                    <Bi bn="ডেমো: দেখে শেখা" inline />
                   </span>
                   <span
                     className="player__icon"
@@ -379,7 +379,7 @@ export default function Help({
                       aria-hidden="true"
                       dangerouslySetInnerHTML={{ __html: playing ? ICONS.pause : ICONS.play }}
                     />
-                    {dual(lang, playing ? "বিরতি" : "চালান")}
+                    {dual(lang, playing ? "একটু থামান" : "চালু করুন")}
                   </button>
                   <Button variant="text" size="s" onClick={nextFrame}>
                     {dual(lang, "পরের ধাপ")}
@@ -387,7 +387,7 @@ export default function Help({
                 </div>
               </div>
               <p className="fineprint">
-                <Bi bn="ডেমোতে ভিডিও ফাইলের বদলে ধাপে ধাপে দেখানো হচ্ছে। আসল ভিডিও পরে যুক্ত হবে।" />
+                <Bi bn="ডেমোতে ভিডিওর বদলে ধাপগুলো এক এক করে দেখানো হচ্ছে। আসল ভিডিও পরে যোগ হবে।" />
               </p>
             </div>
           )}

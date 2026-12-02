@@ -10,17 +10,17 @@ const STEPS = [
   {
     icon: "mic",
     title: "মুখে বলুন, উত্তর শুনুন",
-    text: "বড় মাইক চেপে সমস্যা বলুন। অ্যাপ ছোট প্রশ্ন করে, সহজ করে উত্তর দেয়।",
+    text: "মাইকের বাটন চেপে ধানের কী সমস্যা, বলুন। অ্যাপ দু-একটা ছোট প্রশ্ন করে সহজ ভাষায় উত্তর বলে দেবে।",
   },
   {
     icon: "camera",
-    title: "পাতার ছবি দেখান",
-    text: "দাগ বা পোকা দেখলে কাছ থেকে ছবি তুলুন। অ্যাপ আরও দুটি প্রশ্ন করবে।",
+    title: "পাতার ছবি তুলুন",
+    text: "পাতায় দাগ বা পোকা দেখলে কাছ থেকে একটা ছবি তুলুন। ছবি দেখে অ্যাপ আরও দুটো প্রশ্ন করবে।",
   },
   {
     icon: "book",
     title: "সবকিছু এক জায়গায়",
-    text: "গাইড, আজকের কাজ, খরচের খাতা আর জরুরি নম্বর। ইন্টারনেট ছাড়াও পাবেন।",
+    text: "চাষের নিয়ম, আজকের কাজ, খরচের খাতা আর দরকারি ফোন নম্বর। ইন্টারনেট না থাকলেও এগুলো দেখতে পাবেন।",
   },
 ] as const;
 
@@ -69,7 +69,7 @@ export default function Onboarding({
                 Choose your language
               </span>
             </h1>
-            <p className="onboard__text">{tr(lang, "পুরো অ্যাপ এই ভাষাতেই চলবে।")}</p>
+            <p className="onboard__text">{tr(lang, "অ্যাপের সব লেখা এই ভাষায় দেখাবে।")}</p>
 
             <div className="lang-pick" role="group" aria-label={tr(lang, "ভাষা বেছে নিন")}>
               <button
@@ -118,7 +118,7 @@ export default function Onboarding({
 
       <div className="onboard__actions">
         <Button variant="filled" size="l" onClick={next}>
-          {dual(lang, last ? "শুরু করুন" : "পরবর্তী")}
+          {dual(lang, last ? "শুরু করুন" : "পরের ধাপ")}
         </Button>
         {step > 0 && (
           <Button variant="text" size="m" onClick={() => setStep(step - 1)}>

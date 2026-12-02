@@ -19,14 +19,14 @@ const TILES = [
     screen: "guides",
     icon: ICONS.book,
     title: "চাষের নিয়ম",
-    sub: "অফলাইনেও পড়া যায়",
+    sub: "নেট ছাড়াও পড়া যায়",
     tone: "tile--surface",
   },
   {
     screen: "saved",
     icon: ICONS.diary,
-    title: "সংরক্ষিত তথ্য",
-    sub: "ফোনেই থাকে",
+    title: "সেভ করা চ্যাট",
+    sub: "ফোনেই জমা থাকে",
     tone: "tile--surface",
   },
 ] as const satisfies ReadonlyArray<{
@@ -36,6 +36,15 @@ const TILES = [
   sub: string;
   tone: string;
 }>;
+
+/* What the stage means in plain words, for the sentence on the home card. */
+const STAGE_NOW: Record<string, string> = {
+  "রোপণ": "রোপণের সময়",
+  "বৃদ্ধি": "বাড়ন্ত অবস্থা",
+  "ফুল আসা": "ফুল আসার সময়",
+  "পাকা": "পাকার সময়",
+  "কাটা": "কাটার সময়",
+};
 
 export default function Home({
   profile,
@@ -70,7 +79,7 @@ export default function Home({
   const profileMetaEn = profile.district
     ? [
         en(profile.district),
-        profile.areaShotangsho !== null && `${profile.areaShotangsho} shotangsho`,
+        profile.areaShotangsho !== null && `${profile.areaShotangsho} decimal`,
       ]
         .filter(Boolean)
         .join(" · ")
@@ -78,18 +87,18 @@ export default function Home({
   const todaySub =
     configured && stage
       ? profile.status === "preparing"
-        ? "জমি তৈরির ধাপে আছেন"
+        ? "এখন জমি তৈরির সময়"
         : days !== null
-          ? `ধান এখন ${stage.label} ধাপে · ${num(lang, days)} দিন`
-          : `ধান এখন ${stage.label} ধাপে`
-      : "জমির তথ্য দিলে আজকের কাজ দেখাবে";
+          ? `ধানের বয়স ${num(lang, days)} দিন · এখন ${STAGE_NOW[stage.label] ?? stage.label}`
+          : `এখন ${STAGE_NOW[stage.label] ?? stage.label}`
+      : "জমির তথ্য দিলে আজকের কাজ দেখতে পাবেন";
 
   const todaySubEn =
     configured && stage
       ? profile.status === "preparing"
         ? "You are preparing the field"
         : days !== null
-          ? `Rice is at the ${en(stage.label).toLowerCase()} stage · ${days} days`
+          ? `Your rice is ${days} days old · ${en(stage.label).toLowerCase()} stage`
           : `Rice is at the ${en(stage.label).toLowerCase()} stage`
       : "Add farm details to see today's tasks";
 
@@ -139,10 +148,10 @@ export default function Home({
           />
         </div>
         <h2 className="hero-ask__title">
-          <Bi bn="কী সমস্যা, বলুন" />
+          <Bi bn="কথা বলুন, সমাধান শুনুন" />
         </h2>
         <p className="hero-ask__hint">
-          <Bi bn="বলুন, লিখুন বা ছবি দিন" />
+          <Bi bn="মুখে বলুন, লিখুন বা ছবি তুলুন" />
         </p>
         <Button variant="filled" size="m" onClick={() => onGo("talk")}>
           {dual(lang, "আপনার সমস্যা বলুন")}

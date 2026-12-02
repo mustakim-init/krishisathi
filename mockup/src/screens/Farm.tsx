@@ -59,12 +59,12 @@ export default function Farm({
   const metaEn = [
     seasonLabel(profile.season) ? en(seasonLabel(profile.season)!) : null,
     landLabel(profile.landType) ? en(landLabel(profile.landType)!) : null,
-    profile.areaShotangsho !== null ? `${profile.areaShotangsho} shotangsho` : null,
+    profile.areaShotangsho !== null ? `${profile.areaShotangsho} decimal` : null,
   ]
     .filter(Boolean)
     .join(" · ");
 
-  const fieldNameBn = profile.district ? `${profile.district} জমি` : "আমার ধান জমি";
+  const fieldNameBn = profile.district ? `${profile.district} জমি` : "আমার ধানের জমি";
   const fieldNameEn = profile.district
     ? `${en(profile.district)} field`
     : "My rice field";
@@ -118,7 +118,7 @@ export default function Farm({
             <Bi bn="আগে আপনার জমির তথ্য দিন" />
           </h2>
           <p className="lede">
-            <Bi bn="আপনার জমির তথ্য দিলে এখানে আজকের কাজ আর পরামর্শ দেখাবে।" />
+            <Bi bn="জমির তথ্য দিলে এখানে আপনার আজকের কাজ আর পরামর্শ দেখতে পাবেন।" />
           </p>
           <Button variant="filled" size="l" onClick={onSetup}>
             {dual(lang, "জমির তথ্য দিন")}
@@ -137,20 +137,20 @@ export default function Farm({
                 </p>
               </div>
               <span className="pill">
-                <Bi bn={stage?.label ?? "চলমান"} inline />
+                <Bi bn={stage?.label ?? "চাষ চলছে"} inline />
               </span>
             </div>
 
             {profile.status !== "preparing" && (
               <div className="field__stage">
                 <span>
-                  <Bi bn="গাছের বয়স" inline />
+                  <Bi bn="ধানের বয়স" inline />
                 </span>
                 <strong>
                   {days !== null ? (
                     <Bi bn={`${num("bn", days)} দিন`} english={`${days} days`} />
                   ) : (
-                    <Bi bn="উল্লেখ নেই" />
+                    <Bi bn="বলা হয়নি" />
                   )}
                 </strong>
               </div>
@@ -185,7 +185,7 @@ export default function Farm({
 
           <Card variant="outlined" className="panel">
             <h2 className="panel__title">
-              <Bi bn="আপনার জমির পরামর্শ" />
+              <Bi bn="আপনার জমির জন্য পরামর্শ" />
             </h2>
             <p className="fineprint">
               <Bi bn={suggestion} english={suggestionEn} />
@@ -193,7 +193,7 @@ export default function Farm({
             {profile.fertilizers.length > 0 && (
               <p className="fineprint">
                 <strong>
-                  <Bi bn="দেওয়া সার:" inline />
+                  <Bi bn="যে সার দিয়েছেন:" inline />
                 </strong>{" "}
                 {profile.fertilizers.map((item) => tr(lang, item)).join(", ")}
               </p>
@@ -207,8 +207,8 @@ export default function Farm({
               </h2>
               <span className="fineprint">
                 <Bi
-                  bn={`${num("bn", finished)} / ${num("bn", tasks.length)} শেষ`}
-                  english={`${finished} / ${tasks.length} done`}
+                  bn={`${num("bn", tasks.length)}টার মধ্যে ${num("bn", finished)}টা শেষ`}
+                  english={`${finished} of ${tasks.length} done`}
                   inline
                 />
               </span>
@@ -247,7 +247,7 @@ export default function Farm({
               </div>
             ) : (
               <p className="fineprint">
-                <Bi bn="আজকের সব কাজ শেষ। নতুন তথ্য দিলে পরের কাজ দেখাবে।" />
+                <Bi bn="আজকের সব কাজ শেষ। জমির নতুন তথ্য দিলে পরের কাজ দেখতে পাবেন।" />
               </p>
             )}
           </section>
@@ -263,11 +263,11 @@ export default function Farm({
                   english={`Total: ${totalCost} taka`}
                 />
               ) : (
-                <Bi bn="এখনো কোনো খরচ যোগ করা হয়নি" />
+                <Bi bn="এখনো কোনো খরচ লেখা হয়নি" />
               )}
             </p>
             <Button variant="filled" size="m" icon={ICONS.plus} onClick={() => setLedger(true)}>
-              {dual(lang, "খরচ যোগ করুন")}
+              {dual(lang, "খরচ লিখুন")}
             </Button>
           </Card>
         </>
@@ -288,7 +288,7 @@ export default function Farm({
               }}
             >
               <p className="step-label">
-                <Bi bn="কী কিনেছেন?" />
+                <Bi bn="কীসের খরচ?" />
               </p>
               <div className="choices" role="group" aria-label={tr(lang, "খরচের খাতা")}>
                 {EXPENSE_CATEGORIES.map((item) => (
@@ -306,7 +306,7 @@ export default function Farm({
 
               <label className="setup__field">
                 <span className="setup__field-label">
-                  <Bi bn="টাকার পরিমাণ" inline />
+                  <Bi bn="কত টাকা?" inline />
                 </span>
                 <input
                   className="setup__input"
@@ -328,14 +328,14 @@ export default function Farm({
               )}
 
               <Button variant="filled" size="m" type="button" icon={ICONS.plus} onClick={addExpense}>
-                {dual(lang, "এই খরচ যোগ করুন")}
+                {dual(lang, "খাতায় লিখুন")}
               </Button>
             </form>
 
             <div className="ledger">
               {expenses.length === 0 ? (
                 <p className="fineprint">
-                  <Bi bn="খরচ যোগ করলে এখানে তালিকা দেখাবে।" />
+                  <Bi bn="খরচ লিখলে এখানে তালিকা দেখতে পাবেন।" />
                 </p>
               ) : (
                 <>
@@ -381,7 +381,7 @@ export default function Farm({
             </div>
 
             <p className="fineprint">
-              <Bi bn="খরচগুলো শুধু এই ফোনে থাকে। কোথাও পাঠানো হয় না।" />
+              <Bi bn="খরচের হিসাব শুধু আপনার ফোনেই থাকে। কোথাও পাঠানো হয় না।" />
             </p>
           </div>
         </BottomSheet>

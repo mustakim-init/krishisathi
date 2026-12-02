@@ -18,19 +18,19 @@ import { Bi, dual, tr, useLang } from "../i18n";
 const STEPS = [
   {
     title: "জমিতে কি চাষ শুরু করেছেন?",
-    hint: "আপনি এখন কোন অবস্থায় আছেন, সেটাই বেছে নিন।",
+    hint: "এখন আপনার জমির যে অবস্থা, সেটা বেছে নিন।",
   },
   {
     title: "কোন মৌসুম ও কত দিনের ধান?",
-    hint: "মৌসুম আর বয়স জানালে কাজগুলো ঠিকঠাক দেখাতে পারব।",
+    hint: "মৌসুম আর ধানের বয়স জানালে অ্যাপ ঠিক সময়ের কাজগুলো দেখাতে পারবে।",
   },
   {
-    title: "জমির ধরন ও সেচের অবস্থা কী?",
-    hint: "জমি কেমন আর পানি দেওয়ার ব্যবস্থা আছে কি না জানান।",
+    title: "আপনার জমি কেমন, সেচের ব্যবস্থা আছে কি?",
+    hint: "জমি উঁচু না নিচু, আর সেচ দেওয়ার সুযোগ আছে কি না, জানান।",
   },
   {
     title: "জমিতে কী কী সার দিয়েছেন?",
-    hint: "যেগুলো দিয়েছেন, সব বেছে নিন।",
+    hint: "যা যা দিয়েছেন, সবগুলো বেছে নিন।",
   },
   {
     title: "আপনার নাম, জেলা ও জমির মাপ",
@@ -73,7 +73,7 @@ export default function FarmSetup({
     <section className="view view--setup">
       <header className="setup__top">
         <span className="setup__brand">
-          <Bi bn="আমার জমি সেটআপ" inline />
+          <Bi bn="জমির তথ্য দিন" inline />
         </span>
         <span className="setup__top-right">
           <span className="setup__count">
@@ -86,7 +86,7 @@ export default function FarmSetup({
           <button
             type="button"
             className="setup__close"
-            aria-label={tr(lang, "সেটআপ বাতিল")}
+            aria-label={tr(lang, "বাতিল করুন")}
             onClick={onCancel}
             dangerouslySetInnerHTML={{ __html: ICONS.close }}
           />
@@ -152,9 +152,9 @@ export default function FarmSetup({
             {draft.status !== "preparing" && (
               <>
                 <p className="step-label">
-                  <Bi bn="রোপণের কত দিন হয়েছে?" />
+                  <Bi bn="চারা লাগানোর কত দিন হলো?" />
                 </p>
-                <div className="choices setup__days" role="group" aria-label={tr(lang, "রোপণের দিন")}>
+                <div className="choices setup__days" role="group" aria-label={tr(lang, "চারা লাগানোর পর কত দিন")}>
                   {PLANTED_DAYS.map((days) => (
                     <button
                       key={days}
@@ -226,7 +226,7 @@ export default function FarmSetup({
         )}
 
         {index === 3 && (
-          <div className="choices" role="group" aria-label={tr(lang, "সার প্রয়োগ")}>
+          <div className="choices" role="group" aria-label={tr(lang, "সার দিয়েছেন")}>
             {FERTILIZER_OPTIONS.map((item) => {
               const selected = draft.fertilizers.includes(item);
               return (
@@ -291,7 +291,7 @@ export default function FarmSetup({
                 >
                   <Bi
                     bn={`${num("bn", area)} শতাংশ`}
-                    english={`${area} shotangsho`}
+                    english={`${area} decimal`}
                     inline
                   />
                 </button>
@@ -303,7 +303,7 @@ export default function FarmSetup({
 
       <div className="actions">
         <Button variant="filled" size="l" onClick={next}>
-          {dual(lang, last ? "তথ্য সেভ করুন" : "পরবর্তী")}
+          {dual(lang, last ? "তথ্য সেভ করুন" : "পরের ধাপ")}
         </Button>
         {index > 0 && (
           <Button variant="text" size="m" onClick={() => setIndex(index - 1)}>

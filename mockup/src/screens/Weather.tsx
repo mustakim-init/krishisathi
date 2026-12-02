@@ -40,7 +40,7 @@ export default function Weather({
     <section className="view weather">
       <PhoneHeader title="আবহাওয়া" onBack={onBack} />
       <p className="lede">
-        <Bi bn="আজ থেকে সামনের সাত দিনের ডেমো পূর্বাভাস।" />
+        <Bi bn="আজ থেকে পরের সাত দিনের ডেমো পূর্বাভাস।" />
       </p>
 
       <section
@@ -123,7 +123,7 @@ export default function Weather({
         </div>
         <p className="weather-summary__text">
           <Bi
-            bn={`আজসহ সাত দিনের মধ্যে ${num("bn", rainyDays)} দিন বৃষ্টির সম্ভাবনা; সবচেয়ে বেশি ${wettest.fullLabel} (${num("bn", days[wettestIndex].rain)}%)।`}
+            bn={`আগামী সাত দিনের মধ্যে ${num("bn", rainyDays)} দিন বৃষ্টির সম্ভাবনা আছে। সবচেয়ে বেশি বৃষ্টি হতে পারে ${wettest.fullLabel}, সম্ভাবনা ${num("bn", days[wettestIndex].rain)}%।`}
             english={`Rain is likely on ${rainyDays} of the next seven days, most on ${en(wettest.fullLabel)} (${days[wettestIndex].rain}%).`}
           />
         </p>
@@ -200,15 +200,6 @@ export default function Weather({
             );
           })}
         </ul>
-      </Card>
-
-      <Card variant="outlined" className="panel weather-note">
-        <p className="panel__strong">
-          <Bi bn="এটি ডেমো পূর্বাভাস।" />
-        </p>
-        <p className="fineprint">
-          <Bi bn="আসল আবহাওয়া সেবা এখনো যুক্ত হয়নি। জরুরি সিদ্ধান্তের আগে স্থানীয় পূর্বাভাস ও কৃষি অফিসের পরামর্শ নিন।" />
-        </p>
       </Card>
     </section>
   );

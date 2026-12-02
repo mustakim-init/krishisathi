@@ -35,7 +35,7 @@ export default function Saved({
   const farmLineEn = profile.district
     ? [
         en(profile.district),
-        profile.areaShotangsho !== null ? `${profile.areaShotangsho} shotangsho` : null,
+        profile.areaShotangsho !== null ? `${profile.areaShotangsho} decimal` : null,
       ]
         .filter(Boolean)
         .join(" · ")
@@ -43,10 +43,10 @@ export default function Saved({
 
   return (
     <section className="view">
-      <PhoneHeader title="সংরক্ষিত তথ্য" onBack={onBack} />
+      <PhoneHeader title="সেভ করা চ্যাট" onBack={onBack} />
 
       <p className="lede">
-        <Bi bn="আপনার কথা আর পরামর্শ এই ফোনেই থাকে।" />
+        <Bi bn="আপনার চ্যাট আর পাওয়া পরামর্শ এই ফোনেই থাকে।" />
       </p>
 
       <Card variant="filled" className="panel">
@@ -67,11 +67,11 @@ export default function Saved({
 
       <div className="saved-head">
         <h2 className="block__title">
-          <Bi bn="সংরক্ষিত কথা" />
+          <Bi bn="সেভ করা চ্যাট" />
         </h2>
         <span className="fineprint">
           <Bi
-            bn={`${num("bn", conversations.length)}টি`}
+            bn={`${num("bn", conversations.length)}টা`}
             english={`${conversations.length} saved`}
             inline
           />
@@ -81,7 +81,7 @@ export default function Saved({
       {conversations.length === 0 ? (
         <Card variant="outlined" className="empty-farm">
           <p className="lede">
-            <Bi bn="এখনো কোনো কথা সংরক্ষিত হয়নি।" />
+            <Bi bn="এখনো কোনো চ্যাট সেভ হয়নি।" />
           </p>
           <Button variant="filled" size="m" icon={ICONS.mic} onClick={onTalk}>
             {dual(lang, "কথা বলুন")}
@@ -105,12 +105,12 @@ export default function Saved({
                   <span className="saved-item__date">{formatDay(item.updatedAt, lang)}</span>
                 </span>
                 <span className="saved-item__snippet">
-                  <Bi bn={last?.text ?? "কোনো উত্তর নেই"} />
+                  <Bi bn={last?.text ?? "এখনো উত্তর পাওয়া যায়নি"} />
                 </span>
                 <span className="saved-item__meta">
-                  {tr(lang, item.demo ? "ডেমো" : "আপনার কথা")} ·{" "}
+                  {tr(lang, item.demo ? "ডেমো" : "আপনার চ্যাট")} ·{" "}
                   <Bi
-                    bn={`${num("bn", item.messages.length)}টি বার্তা`}
+                    bn={`${num("bn", item.messages.length)}টা মেসেজ`}
                     english={`${item.messages.length} messages`}
                     inline
                   />

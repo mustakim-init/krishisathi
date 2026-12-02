@@ -40,7 +40,6 @@ export const EN: Record<string, string> = {
   "কৃষিসাথী": "KrishiSathi",
   "ডেমো": "Demo",
   "হোম": "Home",
-  "কথা": "Talk",
   "কথা বলুন": "Talk",
   "জমি": "Farm",
   "আমার জমি": "My farm",
@@ -48,130 +47,129 @@ export const EN: Record<string, string> = {
 
   /* Onboarding */
   "ভাষা বেছে নিন": "Choose your language",
-  "পুরো অ্যাপ এই ভাষাতেই চলবে।": "The whole app will use this language.",
+  "অ্যাপের সব লেখা এই ভাষায় দেখাবে।": "All the text in the app will be in this language.",
   "বাংলা": "Bangla",
   "ইংরেজি": "English",
   "মুখে বলুন, উত্তর শুনুন": "Speak your problem, hear the answer",
-  "বড় মাইক চেপে সমস্যা বলুন। অ্যাপ ছোট প্রশ্ন করে, সহজ করে উত্তর দেয়।":
-    "Press the big mic and say what is wrong. The app asks a couple of short questions, then answers in plain words.",
-  "পাতার ছবি দেখান": "Show a leaf photo",
-  "দাগ বা পোকা দেখলে কাছ থেকে ছবি তুলুন। অ্যাপ আরও দুটি প্রশ্ন করবে।":
-    "If you see spots or insects, take a close photo. The app asks two more questions.",
+  "মাইকের বাটন চেপে ধানের কী সমস্যা, বলুন। অ্যাপ দু-একটা ছোট প্রশ্ন করে সহজ ভাষায় উত্তর বলে দেবে।":
+    "Press the mic button and say what is wrong with your rice. The app asks a couple of short questions, then answers in plain words.",
+  "পাতার ছবি তুলুন": "Take a leaf photo",
+  "পাতায় দাগ বা পোকা দেখলে কাছ থেকে একটা ছবি তুলুন। ছবি দেখে অ্যাপ আরও দুটো প্রশ্ন করবে।":
+    "If you see spots or insects on a leaf, take a close-up photo. The app then asks two more questions.",
   "সবকিছু এক জায়গায়": "Everything in one place",
-  "গাইড, আজকের কাজ, খরচের খাতা আর জরুরি নম্বর। ইন্টারনেট ছাড়াও পাবেন।":
-    "Guides, today's tasks, the cost diary and helplines. All work offline.",
+  "চাষের নিয়ম, আজকের কাজ, খরচের খাতা আর দরকারি ফোন নম্বর। ইন্টারনেট না থাকলেও এগুলো দেখতে পাবেন।":
+    "Farming guides, today's tasks, the expense diary and useful phone numbers. You can see them even without internet.",
   "শুরু করুন": "Start",
-  "পরবর্তী": "Next",
+  "পরের ধাপ": "Next",
   "পেছনে": "Back",
   "ধাপ": "Step",
   "এর": "of",
-  "শুরু করুন · এখনই": "Start now",
+  "এখনই শুরু করুন": "Start now",
 
   /* Sign in */
-  "আপনার হিসাব তৈরি করুন": "Create your account",
-  "শুধু একটি কোড, পাসওয়ার্ড নয়": "Just a code, no password",
+  "অ্যাপে ঢুকুন": "Sign in to the app",
+  "পাসওয়ার্ড লাগবে না, শুধু একটা কোড": "No password, just a code",
   "মোবাইল নম্বর": "Mobile number",
   "কোড পাঠান": "Send code",
   "অথবা": "or",
-  "জিমেইল লগইন": "Sign in with Gmail",
-  "ডেমো: আসল এসএমএস বা জিমেইল নেই।": "Demo: no real SMS or Gmail.",
-  "কোড যাচাই করুন": "Verify the code",
+  "জিমেইল দিয়ে ঢুকুন": "Sign in with Gmail",
+  "এটা ডেমো। আসল এসএমএস বা জিমেইল যুক্ত নেই।": "This is a demo. Real SMS and Gmail are not connected.",
+  "কোডটা লিখুন": "Enter the code",
   "ডেমো কোড:": "Demo code:",
-  "৪ সংখ্যার কোড": "4-digit code",
-  "যাচাই করুন": "Verify",
-  "কোড আবার পাঠান": "Send the code again",
+  "৪ অঙ্কের কোড": "4-digit code",
+  "নিশ্চিত করুন": "Confirm",
+  "আবার কোড পাঠান": "Send the code again",
   "নম্বর বদলান": "Change number",
-  "লগইন ছাড়া চালিয়ে যান": "Continue without signing in",
-  "কোড আবার পাঠানো হয়েছে (ডেমো)।": "The code was sent again (demo).",
-  "কোড মিলছে না। ডেমো কোড ১২৩৪ লিখুন।": "The code does not match. Enter demo code 1234.",
-  "নম্বরে কোড পাঠানো হয়েছে।": "was sent a code.",
+  "লগইন না করেই চালিয়ে যান": "Continue without signing in",
+  "আবার কোড পাঠানো হয়েছে (ডেমো)।": "The code was sent again (demo).",
+  "কোডটা মেলেনি। ডেমো কোড ১২৩৪ লিখুন।": "That code is not right. Enter the demo code 1234.",
+  "নম্বরে একটা কোড পাঠানো হয়েছে।": "A code was sent to the number.",
 
   /* Home */
   "কাজ আর খরচের হিসাব": "Tasks and costs",
   "চাষের নিয়ম": "Farming guides",
-  "অফলাইনেও পড়া যায়": "Works offline",
-  "সংরক্ষিত তথ্য": "Saved",
-  "ফোনেই থাকে": "Kept on this phone",
+  "নেট ছাড়াও পড়া যায়": "Works without internet",
+  "সেভ করা চ্যাট": "Saved chats",
+  "ফোনেই জমা থাকে": "Kept on this phone",
   "৭ দিনের আবহাওয়া": "7-day weather",
   "ডেমো পূর্বাভাস": "Demo forecast",
   "জমির তথ্য দিন": "Add farm details",
   "আমার প্রোফাইল": "My profile",
   "আজকের আবহাওয়া ৩২ ডিগ্রি রোদ": "Today's weather, 32 degrees, sunny",
   "সেটিংস": "Settings",
-  "কী সমস্যা, বলুন": "Tell us what is wrong",
-  "বলুন, লিখুন বা ছবি দিন": "Speak, type or send a photo",
+  "ধানের কী সমস্যা, বলুন": "What is wrong with your rice?",
+  "মুখে বলুন, লিখুন বা ছবি তুলুন": "Speak, type or take a photo",
   "আপনার সমস্যা বলুন": "Tell us your problem",
   "আজকের কাজ": "Today's tasks",
-  "জমি তৈরির ধাপে আছেন": "You are preparing the field",
-  "জমির তথ্য দিলে আজকের কাজ দেখাবে": "Add farm details to see today's tasks",
-  "শতাংশ": "shotangsho",
+  "এখন জমি তৈরির সময়": "It is time to prepare the field",
+  "জমির তথ্য দিলে আজকের কাজ দেখতে পাবেন": "Add farm details to see today's tasks",
+  "শতাংশ": "decimal",
 
   /* Farm */
   "জমি তৈরি": "Preparing",
-  "চলমান": "Ongoing",
-  "আপনার জমির পরামর্শ": "Advice for your field",
-  "দেওয়া সার:": "Fertilizer applied:",
+  "চাষ চলছে": "Cultivating",
+  "আপনার জমির জন্য পরামর্শ": "Advice for your field",
+  "যে সার দিয়েছেন:": "Fertilizer applied:",
   "এখন কী করবেন": "What to do now",
   "শেষ": "done",
   "পরের কাজ": "Next task",
   "বাকি": "Due",
-  "আজকের সব কাজ শেষ। নতুন তথ্য দিলে পরের কাজ দেখাবে।":
+  "আজকের সব কাজ শেষ। জমির নতুন তথ্য দিলে পরের কাজ দেখতে পাবেন।":
     "All of today's tasks are done. Add new details to see the next task.",
-  "খরচের খাতা": "Cost diary",
-  "এখনো কোনো খরচ যোগ করা হয়নি": "No costs added yet",
-  "খরচ যোগ করুন": "Add a cost",
-  "কী কিনেছেন?": "What did you buy?",
-  "টাকার পরিমাণ": "Amount in taka",
+  "খরচের খাতা": "Expense diary",
+  "এখনো কোনো খরচ লেখা হয়নি": "No expenses written yet",
+  "খরচ লিখুন": "Add an expense",
+  "কীসের খরচ?": "What was it for?",
+  "কত টাকা?": "How much (taka)?",
   "যেমন: ৫০০": "e.g. 500",
-  "এই খরচ যোগ করুন": "Add this cost",
-  "খরচ যোগ করলে এখানে তালিকা দেখাবে।": "Your costs will show here.",
+  "খাতায় লিখুন": "Write it in the diary",
+  "খরচ লিখলে এখানে তালিকা দেখতে পাবেন।": "Your expenses will be listed here.",
   "মোট": "Total",
   "টাকা": "taka",
-  "খরচগুলো শুধু এই ফোনে থাকে। কোথাও পাঠানো হয় না।":
-    "These costs stay on this phone. Nothing is sent anywhere.",
-  "টাকার পরিমাণ লিখুন।": "Enter the amount in taka.",
-  "গাছের বয়স": "Plant age",
+  "খরচের হিসাব শুধু আপনার ফোনেই থাকে। কোথাও পাঠানো হয় না।":
+    "Your expenses stay only on this phone. Nothing is sent anywhere.",
+  "কত টাকা, সেটা লিখুন।": "Enter the amount in taka.",
+  "ধানের বয়স": "Rice age",
   "দিন": "days",
-  "উল্লেখ নেই": "Not given",
+  "বলা হয়নি": "Not given",
   "জমির তথ্য বদলান": "Change farm details",
-  "আমার ধান জমি": "My rice field",
+  "আমার ধানের জমি": "My rice field",
   "তথ্য দেওয়া আছে": "Details added",
-  "আগে আপনার জমির তথ্য দিন": "First, add your farm details",
-  "আপনার জমির তথ্য দিলে এখানে আজকের কাজ আর পরামর্শ দেখাবে।":
+  "আগে জমির তথ্য দিন": "First, add your farm details",
+  "জমির তথ্য দিলে এখানে আপনার আজকের কাজ আর পরামর্শ দেখতে পাবেন।":
     "Add your farm details to see today's tasks and advice here.",
   "আপনার জমির তথ্য দিন": "Add your farm details",
-  "ফসলের অগ্রগতি": "Crop progress",
+  "ধান কতটা এগিয়েছে": "How far the rice has come",
   "বৃদ্ধি": "Growing",
   "পাকা": "Ripening",
 
   /* Farm setup */
   "জমিতে কি চাষ শুরু করেছেন?": "Have you started cultivating?",
-  "আপনি এখন কোন অবস্থায় আছেন, সেটাই বেছে নিন।":
-    "Pick where you are right now.",
+  "এখন আপনার জমির যা অবস্থা, সেটা বেছে নিন।":
+    "Pick what is true for your field right now.",
   "কোন মৌসুম ও কত দিনের ধান?": "Which season, and how old is the rice?",
-  "মৌসুম আর বয়স জানালে কাজগুলো ঠিকঠাক দেখাতে পারব।":
-    "Season and age help us show the right tasks.",
-  "জমির ধরন ও সেচের অবস্থা কী?": "What is the land type and irrigation?",
-  "জমি কেমন আর পানি দেওয়ার ব্যবস্থা আছে কি না জানান।":
-    "Tell us about the land and whether you can irrigate.",
+  "মৌসুম আর ধানের বয়স জানালে অ্যাপ ঠিক সময়ের কাজগুলো দেখাতে পারবে।":
+    "With the season and age, the app can show the right tasks for now.",
+  "আপনার জমি কেমন, সেচের ব্যবস্থা আছে কি?": "What is your land like, and can you irrigate?",
+  "জমি উঁচু না নিচু, আর সেচ দেওয়ার সুযোগ আছে কি না, জানান।":
+    "Tell us whether the land is high or low, and whether you can irrigate.",
   "জমিতে কী কী সার দিয়েছেন?": "Which fertilizers have you applied?",
-  "যেগুলো দিয়েছেন, সব বেছে নিন।": "Pick everything you have used.",
+  "যা যা দিয়েছেন, সবগুলো বেছে নিন।": "Pick everything you have used.",
   "আপনার নাম, জেলা ও জমির মাপ": "Your name, district and field size",
   "না দিলেও চলবে। দিলে হোম স্ক্রিনে নাম আর জেলা দেখাবে।":
     "Optional. If you add them, your name and district show on the home screen.",
-  "আমার জমি সেটআপ": "Farm setup",
-  "সেটআপ বাতিল": "Cancel setup",
+  "বাতিল করুন": "Cancel",
   "মৌসুম": "Season",
-  "রোপণের কত দিন হয়েছে?": "Days since planting?",
+  "চারা লাগানোর কত দিন হলো?": "How many days since planting?",
   "জমির ধরন": "Land type",
   "সেচের ব্যবস্থা আছে?": "Do you have irrigation?",
   "হ্যাঁ, আছে": "Yes",
-  "বৃষ্টির ওপর নির্ভর": "Rain-fed",
-  "সার প্রয়োগ": "Fertilizer use",
+  "বৃষ্টির পানিই ভরসা": "Rain-fed",
+  "সার দিয়েছেন": "Fertilizer used",
   "আপনার নাম": "Your name",
   "যেমন: রহিম মিয়া": "e.g. Rahim Mia",
   "জেলা": "District",
-  "জমির পরিমাণ (শতাংশ)": "Field size (shotangsho)",
+  "জমির পরিমাণ (শতাংশ)": "Field size (decimal)",
   "তথ্য সেভ করুন": "Save details",
   "পেছনে যান": "Back",
 
@@ -185,11 +183,11 @@ export const EN: Record<string, string> = {
   "আমন": "Aman",
   "বর্ষার ধান": "Monsoon rice",
   "বোরো": "Boro",
-  "শীতের ধান": "Winter rice",
+  "শুকনো মৌসুমের ধান": "Dry-season rice",
   "উঁচু জমি": "High land",
   "পানি দ্রুত সরে যায়": "Water drains quickly",
   "মাঝারি জমি": "Medium land",
-  "সাধারণ ধান চাষের উপযোগী": "Good for usual rice farming",
+  "বেশি উঁচুও না, বেশি নিচুও না": "Neither too high nor too low",
   "নিচু জমি": "Low land",
   "বৃষ্টির পানি জমে থাকে": "Rainwater collects here",
   "ইউরিয়া": "Urea",
@@ -208,100 +206,98 @@ export const EN: Record<string, string> = {
   "রোপণ": "Planting",
   "ফুল আসা": "Flowering",
   "কাটা": "Harvest",
-  "জমি ভালোভাবে চাষ ও মই দিয়ে সমান করুন": "Plough the field well and level it with a ladder",
-  "আইল বেঁধে পানি ধরে রাখার ব্যবস্থা করুন": "Build field ridges to hold water",
-  "চারা রোপণের আগে ভিত্তি সার ও জৈব সার মেশানোর প্রস্তুতি নিন":
-    "Prepare to mix base fertilizer and organic manure before planting",
-  "সুস্থ ও সবল চারা বাছাই করে রোপণের জন্য প্রস্তুত রাখুন":
-    "Select healthy, strong seedlings and keep them ready for planting",
-  "রোপণের পর জমিতে হালকা ছিপছিপে পানি রাখুন": "Keep a shallow layer of water after planting",
-  "মরা চারা থাকলে ৭–১০ দিনের মধ্যে নতুন চারা দিয়ে পূরণ করুন":
-    "Replace dead seedlings with new ones within 7–10 days",
-  "আগাছা গজাচ্ছে কি না খেয়াল করুন": "Check whether weeds are growing",
-  "জমিতে বাড়তি পানি জমে থাকলে সরিয়ে দিন": "Drain any extra standing water",
-  "পাতার রঙ হলদে বা দাগযুক্ত হচ্ছে কি না দেখুন": "Check whether leaves are turning yellow or spotted",
-  "আগাছা পরিষ্কার করে সারির মাঝে আলো-বাতাস চলাচল রাখুন":
-    "Clear weeds so light and air can move between the rows",
-  "ধানের শীষ বের হওয়ার সময় জমিতে যেন রস থাকে তা দেখুন":
-    "Keep the field moist while the rice ears are forming",
-  "পাতা বা শীষে পোকা দেখা যাচ্ছে কি না খেয়াল করুন": "Check leaves and ears for insects",
-  "কোনো সন্দেহ হলে কৃষি অফিসের পরামর্শ নিন": "If you are unsure, ask the agriculture office",
-  "নিচু জমি হওয়ায় বাড়তি পানি বের করার নালা পরিষ্কার রাখা জরুরি।":
-    "Because the land is low, keep the drainage channel clear.",
-  "উঁচু জমি হওয়ায় সেচ ও রস ধরে রাখার দিকে খেয়াল রাখুন।":
-    "Because the land is high, pay attention to irrigation and keeping moisture in.",
-  "মাঝারি জমিতে সময়মতো সেচ ও আগাছা দমন করলে ভালো ফলন পাওয়া যায়।":
-    "On medium land, timely irrigation and weed control give a better yield.",
-  "চারা রোপণের আগে কৃষি অফিসের পরামর্শ অনুযায়ী ভিত্তি সার ব্যবহার করুন।":
-    "Before planting, use base fertilizer as advised by the agriculture office.",
-  "এখনো সার না দিয়ে থাকলে গাছের বয়স অনুযায়ী সঠিক মাত্রা কৃষি অফিস থেকে জেনে নিন।":
-    "If you have not applied fertilizer yet, ask the agriculture office for the right amount for the plant age.",
-  "নিয়মিত পাতার রঙ পর্যবেক্ষণ করুন; অপ্রয়োজনীয় ওষুধ স্প্রে করা থেকে বিরত থাকুন।":
-    "Check leaf colour regularly, and avoid unnecessary spraying.",
+  "জমিতে ভালো করে চাষ দিয়ে মই টেনে সমান করে নিন": "Plough the field well and level it with a plank (moi)",
+  "আইল বেঁধে নিন, যাতে জমিতে পানি ধরে থাকে": "Build up the field ridges so the field holds water",
+  "চারা লাগানোর আগে জমিতে জৈব সার আর গোড়ার সার দিতে হয়, তার জোগাড় রাখুন":
+    "Get organic manure and base fertilizer ready to apply before planting",
+  "সুস্থ আর শক্ত চারা বেছে লাগানোর জন্য তৈরি রাখুন":
+    "Pick healthy, strong seedlings and keep them ready for planting",
+  "চারা লাগানোর পর জমিতে ছিপছিপে পানি রাখুন": "Keep a shallow layer of water in the field after planting",
+  "মরা চারা থাকলে ৭–১০ দিনের মধ্যে নতুন চারা বসিয়ে ফাঁক ভরে দিন":
+    "If any seedlings died, fill the gaps with new ones within 7–10 days",
+  "জমিতে আগাছা হচ্ছে কি না দেখুন": "Check whether weeds are coming up",
+  "জমিতে বেশি পানি জমে থাকলে বের করে দিন": "Drain off any extra standing water",
+  "পাতা হলদে হচ্ছে বা দাগ পড়ছে কি না দেখুন": "Check whether the leaves are turning yellow or getting spots",
+  "আগাছা পরিষ্কার করুন, যাতে সারির মাঝে আলো-বাতাস ঢোকে":
+    "Clear the weeds so light and air reach between the rows",
+  "শীষ বের হওয়ার সময় জমি যেন শুকিয়ে না যায়, খেয়াল রাখুন":
+    "Make sure the field does not dry out while the ears are coming out",
+  "পাতায় বা শীষে পোকা আছে কি না দেখুন": "Check the leaves and ears for insects",
+  "কিছু বুঝতে না পারলে কৃষি অফিসে জিজ্ঞেস করুন": "If you are not sure, ask the agriculture office",
+  "আপনার জমি নিচু, তাই বাড়তি পানি বের হওয়ার নালা পরিষ্কার রাখুন।":
+    "Your land is low, so keep the drainage channel clear.",
+  "আপনার জমি উঁচু, তাই সেচ দিন আর জমির রস ধরে রাখার দিকে নজর দিন।":
+    "Your land is high, so irrigate and take care to keep moisture in.",
+  "মাঝারি জমিতে ঠিক সময়ে সেচ দিলে আর আগাছা তুললে ফলন ভালো হয়।":
+    "On medium land, timely irrigation and weeding give a better yield.",
+  "চারা লাগানোর আগে কৃষি অফিসের পরামর্শ মতো গোড়ার সার দিন।":
+    "Before planting, apply base fertilizer as the agriculture office advises.",
+  "এখনো সার না দিয়ে থাকলে, ধানের বয়স অনুযায়ী কতটা সার লাগবে তা কৃষি অফিস থেকে জেনে নিন।":
+    "If you have not applied fertilizer yet, ask the agriculture office how much is right for the age of your rice.",
+  "নিয়মিত পাতার রং দেখুন। দরকার ছাড়া ওষুধ স্প্রে করবেন না।":
+    "Check the leaf colour regularly, and do not spray medicine unless needed.",
 
   /* Result */
-  "ফলাফল": "Result",
-  "ডেমো ফলাফল": "Demo result",
-  "সম্ভাব্য সমস্যা: বাদামি দাগ রোগ": "Likely problem: brown spot disease",
-  "সম্ভাবনা: মাঝারি": "Confidence: medium",
-  "পাতায় বাদামি দাগ আর জমিতে পানি জমা, দুটোই মিলে যাচ্ছে। নিচের কাজগুলো করুন। নিশ্চিত হতে কৃষি অফিসে কথা বলুন।":
-    "Brown spots on the leaves and standing water both match this problem. Do the steps below, then talk to the agriculture office to be sure.",
-  "পাতায় বাদামি দাগ আর গাছের বয়স মিলে যাচ্ছে। জমিতে পানি জমে না থাকলেও একই কারণে এমন হতে পারে।":
-    "Brown spots on the leaves match the plant age. This can happen even when water does not stand in the field.",
-  "শোনানো হচ্ছে...": "Playing...",
+  "উত্তর": "Answer",
+  "ডেমো উত্তর": "Demo answer",
+  "ধানের বাদামি দাগ রোগ হতে পারে": "This may be brown spot disease",
+  "মোটামুটি নিশ্চিত": "Fairly sure",
+  "পাতায় বাদামি দাগ আছে, জমিতেও পানি জমে আছে। এই দুটো লক্ষণ বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে কৃষি অফিসে দেখান।":
+    "There are brown spots on the leaves and water is standing in the field. Both match brown spot disease. Do the steps below, and show it to the agriculture office to be sure.",
+  "পাতার বাদামি দাগ আর ধানের বয়সের সঙ্গে এই রোগ মেলে। জমিতে পানি জমে না থাকলেও এটা হতে পারে। নিশ্চিত হতে কৃষি অফিসে দেখান।":
+    "The brown spots and the age of your rice fit this disease. It can happen even when water is not standing in the field. Show it to the agriculture office to be sure.",
+  "শোনাচ্ছে...": "Playing...",
   "পুরো উত্তর শুনুন": "Listen to the full answer",
-  "কীভাবে বুঝলাম": "How I understood",
+  "কেন এটা মনে হলো": "Why I think so",
   "পাতার ছবি": "Leaf photo",
   "বাদামি গোল দাগ": "Brown round spots",
   "জমির পানি": "Field water",
   "পানি জমে আছে": "Water is standing",
   "পানি জমে নেই": "No standing water",
-  "যা দেখা যাচ্ছে": "What I see",
+  "যে লক্ষণ মিলেছে": "Signs that match",
   "সতর্কতা": "Caution",
-  "এটি ডেমো ফলাফল, চূড়ান্ত রোগ নির্ণয় নয়।": "This is a demo result, not a final diagnosis.",
-  "কোনো ওষুধ দেওয়ার আগে স্থানীয় কৃষি অফিসের পরামর্শ নিন।":
+  "এটা ডেমো উত্তর। এটা দেখে নিশ্চিত করে রোগ বলা যায় না।": "This is a demo answer. It cannot confirm a disease.",
+  "কোনো ওষুধ দেওয়ার আগে নিজের এলাকার কৃষি অফিসে জিজ্ঞেস করুন।":
     "Before using any medicine, ask your local agriculture office.",
   "কৃষি অফিসে যোগাযোগ করুন": "Contact the agriculture office",
   "আরও প্রশ্ন করুন": "Ask more questions",
-  "আরেকটি ছবি দেখান": "Show another photo",
-  "এই উত্তর আপনার ফোনে সেভ করা আছে, অফলাইনেও দেখা যাবে।":
-    "This answer is saved on your phone and can be viewed offline.",
-  "পাতায় গোলাকার বাদামি দাগ": "Round brown spots on the leaf",
-  "দাগের চারপাশে হালকা হলদে রঙ": "A pale yellow ring around the spots",
+  "আরেকটা ছবি তুলুন": "Take another photo",
+  "এই উত্তর আপনার ফোনে সেভ হয়েছে। ইন্টারনেট না থাকলেও দেখতে পাবেন।":
+    "This answer is saved on your phone. You can see it even without internet.",
+  "পাতায় গোল গোল বাদামি দাগ": "Round brown spots on the leaf",
+  "দাগের চারপাশে হালকা হলদে ছোপ": "A pale yellow ring around the spots",
   "জমিতে পানি জমে আছে": "Water is standing in the field",
-  "জমি থেকে বাড়তি পানি সরিয়ে দিন।": "Drain the extra water from the field.",
-  "বেশি আক্রান্ত পাতাগুলো তুলে ফেলুন।": "Remove the worst affected leaves.",
-  "জমিতে আলো-বাতাস ঢোকার ব্যবস্থা রাখুন।": "Let light and air into the field.",
-  "নিশ্চিত হতে পাতা নিয়ে কৃষি অফিসে দেখান।": "Take a leaf to the agriculture office to confirm.",
+  "জমি থেকে বাড়তি পানি বের করে দিন।": "Drain the extra water from the field.",
+  "যে পাতায় অনেক দাগ, সেগুলো তুলে ফেলুন।": "Remove the leaves that have a lot of spots.",
+  "সারির মাঝে আলো-বাতাস চলাচলের জায়গা রাখুন।": "Leave room for light and air between the rows.",
+  "নিশ্চিত হতে একটা পাতা নিয়ে কৃষি অফিসে দেখান।": "Take a leaf to the agriculture office to be sure.",
 
   /* Talk */
-  "কথার ইতিহাস": "Chat history",
-  "মুখে বলুন, লিখুন বা ছবি দিন": "Speak, type or send a photo",
+  "আগের চ্যাট": "Earlier chats",
   "নতুন": "New",
-  "শুনছি, বলুন...": "Listening, go ahead...",
+  "বলুন, শুনছি...": "Go ahead, I am listening...",
   "বলুন, শুনছি।": "Go ahead, I'm listening.",
-  "কী সমস্যা হচ্ছে?": "What is the problem?",
-  "বলুন, লিখুন বা পাতার ছবি দিন।": "Speak, type or send a leaf photo.",
+  "ধানের কী সমস্যা?": "What is wrong with your rice?",
+  "মুখে বলুন, লিখুন বা পাতার ছবি তুলুন।": "Speak, type or take a photo of a leaf.",
   "যেমন বলতে পারেন": "You can say",
-  "আঁকা নমুনা (ডেমো)": "Drawn sample (demo)",
+  "আঁকা নমুনা ছবি (ডেমো)": "Drawn sample photo (demo)",
   "থামান": "Stop",
   "শুনুন": "Listen",
   "উত্তর তৈরি হচ্ছে...": "Preparing an answer...",
-  "পুরো সমাধান দেখুন": "See the full solution",
-  "পাতার ছবি দিন": "Send a leaf photo",
+  "পুরো উত্তর দেখুন": "See the full answer",
   "আপনার সমস্যা লিখুন...": "Type your problem...",
   "আপনার সমস্যা লিখুন": "Type your problem",
   "পাঠান": "Send",
   "থামুন": "Stop",
-  "সমাধান দেখুন": "See the solution",
+  "উত্তর দেখুন": "See the answer",
   "বন্ধ করুন": "Close",
-  "নতুন কথা শুরু করুন": "Start a new conversation",
-  "সংরক্ষিত সব কথা": "See all saved chats",
-  "ডেমোতে ক্যামেরা খোলে না। নিচের ছবিগুলোর একটা বেছে নিন।":
-    "The demo does not open the camera. Pick one of the photos below.",
-  "নমুনা ছবি বাছুন": "Choose a sample photo",
-  "ছবি দিলে আরও দুটো প্রশ্ন করবে।":
-    "After a photo, there are two short questions.",
+  "নতুন চ্যাট শুরু করুন": "Start a new chat",
+  "সেভ করা সব চ্যাট": "See all saved chats",
+  "ডেমোতে ক্যামেরা খুলবে না। নিচের নমুনা ছবির একটা বেছে নিন।":
+    "The demo does not open the camera. Pick one of the sample photos below.",
+  "একটা নমুনা ছবি বেছে নিন": "Choose a sample photo",
+  "ছবি দিলে অ্যাপ আরও দুটো প্রশ্ন করবে।":
+    "After you send a photo, the app asks two more questions.",
   "আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে।": "My rice leaves have brown spots.",
   "আপনার ধানের বয়স কত দিন?": "How many days old is your rice?",
   "জমিতে কি পানি জমে আছে?": "Is water standing in the field?",
@@ -311,62 +307,61 @@ export const EN: Record<string, string> = {
   "হ্যাঁ": "Yes",
   "না": "No",
   "আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে": "My rice leaves have brown spots",
-  "গাছের পাতা হলদে হয়ে যাচ্ছে": "The plant leaves are turning yellow",
-  "গাছের পাতা হলদে হয়ে যাচ্ছে।": "The plant leaves are turning yellow.",
+  "ধানের পাতা হলদে হয়ে যাচ্ছে": "My rice leaves are turning yellow",
+  "ধানের পাতা হলদে হয়ে যাচ্ছে।": "My rice leaves are turning yellow.",
   "জমিতে পোকা দেখছি, কী করব?": "I see insects in the field, what should I do?",
   "বাদামি দাগ": "Brown spots",
   "পাতা পোড়া": "Burnt leaf",
   "হলদে পাতা": "Yellow leaf",
-  "সম্ভাবনা মাঝারি": "Confidence: medium",
-  "পাতায় বাদামি দাগ আর জমিতে পানি জমা থাকার কথা মিলে যাচ্ছে। নিচের ধাপগুলো দেখুন, তারপর নিশ্চিত হতে কৃষি অফিসের সঙ্গে কথা বলুন।":
-    "Brown spots on the leaves and standing water both point to this problem. See the steps below, then talk to the agriculture office to be sure.",
-  "নিচে পুরো সমাধান দেখুন।": "See the full solution below.",
+  "পাতায় বাদামি দাগ আর জমিতে পানি জমে থাকার কথা বললেন। দুটোই বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে কৃষি অফিসে দেখান।":
+    "You mentioned brown spots on the leaves and standing water in the field. Both match brown spot disease. Do the steps below, and show it to the agriculture office to be sure.",
+  "নিচে পুরো উত্তর দেখুন।": "See the full answer below.",
   "ছবিটা দেখলাম। পাতায় বাদামি দাগ আছে।": "I looked at the photo. The leaf has brown spots.",
 
   /* Guides */
-  "অফলাইনেও দেখা যাবে": "Works offline too",
-  "ইন্টারনেট ছাড়াও পড়া আর শোনা যাবে।":
-    "Read and listen without internet.",
-  "ধানের ছয়টা ধাপ। যেটায় চাপ দেবেন, সেই ধাপের কাজ দেখাবে।":
-    "Six stages of rice. Tap one to see its tasks.",
+  "নেট ছাড়াও দেখা যাবে": "Works without internet too",
+  "ইন্টারনেট না থাকলেও পড়তে আর শুনতে পারবেন।":
+    "You can read and listen even without internet.",
+  "ধান চাষের ছয়টা ধাপ। যেটায় চাপ দেবেন, তার কাজগুলো দেখতে পাবেন।":
+    "Six stages of growing rice. Tap one to see what to do.",
   "বীজতলা": "Seedbed",
   "সমান জমি বেছে নিন আর পরিষ্কার পানি ব্যবহার করুন।": "Choose level land and use clean water.",
-  "সমান উচ্চতার জমি বেছে নিন।": "Choose land with an even height.",
+  "জমি সমান করে নিন, যাতে সব জায়গায় পানি সমান থাকে।": "Level the bed so the water stays even everywhere.",
   "পরিষ্কার পানি দিয়ে জমি ভিজিয়ে রাখুন।": "Keep the land wet with clean water.",
-  "চারাগুলো সমানভাবে ছড়িয়ে দিন।": "Spread the seedlings evenly.",
-  "ঠিক বয়সের চারা সমান দূরত্বে লাগান।": "Plant seedlings of the right age at even spacing.",
-  "চারা ঠিক বয়সে তুলুন।": "Lift the seedlings at the right age.",
-  "সারি মিলিয়ে সমান দূরত্বে লাগান।": "Plant them in straight rows with even spacing.",
-  "লাগানোর পর হালকা পানি দিন।": "Give a little water after planting.",
-  "নিয়মিত জমি দেখে আসুন, কোনো বদল হলে খেয়াল করুন।":
-    "Visit the field regularly and notice any change.",
+  "বীজ সমান করে ছিটিয়ে দিন।": "Scatter the seeds evenly.",
+  "ঠিক বয়সের চারা সারি করে সমান দূরে দূরে লাগান।": "Plant seedlings of the right age in rows, evenly spaced.",
+  "চারা সময়মতো তুলুন, বেশি পুরোনো হতে দেবেন না।": "Lift the seedlings on time. Do not let them get too old.",
+  "সারি করে সমান দূরে দূরে লাগান।": "Plant in straight rows with even gaps.",
+  "লাগানোর পর ছিপছিপে পানি রাখুন।": "Keep a shallow layer of water after planting.",
+  "নিয়মিত জমি দেখুন। কিছু বদলালে খেয়াল রাখুন।":
+    "Visit the field regularly and watch for any change.",
   "সপ্তাহে অন্তত একবার জমি ঘুরে দেখুন।": "Walk around the field at least once a week.",
-  "পাতার রঙ বদলাচ্ছে কি না খেয়াল করুন।": "Check whether the leaf colour is changing.",
-  "জমিতে বাড়তি পানি জমতে দেবেন না।": "Do not let extra water collect in the field.",
-  "এই সময়ে জমি শুকিয়ে যেতে দেবেন না।": "Do not let the field dry out at this time.",
-  "জমি শুকিয়ে যেতে দেবেন না।": "Do not let the field dry out.",
-  "পোকা দেখলে পাতা পরীক্ষা করুন।": "If you see insects, check the leaves.",
-  "সমস্যা দেখলে কৃষি অফিসে জানান।": "If you see a problem, tell the agriculture office.",
-  "ধান পাকলে দানা শক্ত হয়, রঙ হলদে হয়।": "When rice ripens, the grain hardens and turns golden.",
+  "পাতার রং বদলাচ্ছে কি না দেখুন।": "Check whether the leaf colour is changing.",
+  "জমিতে বেশি পানি জমতে দেবেন না।": "Do not let too much water stand in the field.",
+  "ফুল আসার সময় জমিতে পানি-রস থাকা খুব জরুরি।": "Moisture in the field matters a lot while the rice is flowering.",
+  "জমি যেন শুকিয়ে না যায়, খেয়াল রাখুন।": "Make sure the field does not dry out.",
+  "পোকা দেখলে পাতা আর শীষ ভালো করে দেখুন।": "If you see insects, look closely at the leaves and ears.",
+  "কিছু বুঝতে না পারলে কৃষি অফিসে জানান।": "If you cannot tell what it is, tell the agriculture office.",
+  "ধান পাকলে দানা শক্ত হয়, আর শীষ সোনালি হয়ে আসে।": "When rice ripens, the grain hardens and the ears turn golden.",
   "দানা শক্ত হয়েছে কি না দেখুন।": "Check whether the grain has hardened.",
   "কাটার আগে আবহাওয়া দেখে নিন।": "Check the weather before harvesting.",
-  "পাকা ধান বেশি দিন খেতে ফেলে রাখবেন না।": "Do not leave ripe rice in the field for too long.",
+  "পাকা ধান বেশি দিন ক্ষেতে ফেলে রাখবেন না।": "Do not leave ripe rice in the field for too long.",
   "শুকনো দিনে কাটুন, তারপর ভালোভাবে শুকান।": "Harvest on a dry day, then dry it well.",
   "শুকনো দিনে ধান কাটুন।": "Harvest the rice on a dry day.",
-  "কাটা ধান ভালোভাবে শুকান।": "Dry the harvested rice well.",
-  "শুকনো জায়গায় ধান সংরক্ষণ করুন।": "Store the rice in a dry place.",
-  "পাতায় সমস্যা দেখছেন?": "See a problem on a leaf?",
-  "ছবি দিন বা কথা বলুন, সম্ভাব্য কারণ জানা যাবে।":
-    "Send a photo or speak, and you will see likely causes.",
+  "কাটা ধান রোদে ভালো করে শুকান।": "Dry the harvested rice well in the sun.",
+  "শুকনো জায়গায় ধান রেখে দিন।": "Store the rice in a dry place.",
+  "পাতায় কোনো সমস্যা দেখছেন?": "Seeing a problem on a leaf?",
+  "ছবি তুলুন বা মুখে বলুন, কী হতে পারে তা জানতে পারবেন।":
+    "Take a photo or speak, and you can find out what it might be.",
 
   /* How to use */
   "কীভাবে চালাবেন": "How to use the app",
   "অ্যাপে চারটা বড় কাজ। যেটা জানতে চান, সেটা বেছে নিন।":
     "Four main things. Pick the one you want to learn.",
   "হোম স্ক্রিন ঘুরে দেখুন": "Take a tour of the home screen",
-  "হোম স্ক্রিনের কোন বাটন কী কাজ করে, দেখিয়ে দেওয়া হবে।":
-    "We will point out what each button on the home screen does.",
-  "হোম স্ক্রিন দেখান": "Show the home tour",
+  "হোম স্ক্রিনের কোন বাটনে কী হয়, এক এক করে দেখানো হবে।":
+    "We will show you, one by one, what each button on the home screen does.",
+  "ঘুরে দেখুন": "Start the tour",
   "কাজ": "Task",
   "কথা বলে প্রশ্ন করুন": "Ask by speaking",
   "‘কথা বলুন’ ট্যাবে গিয়ে বড় মাইক বাটনে চাপ দিন।":
@@ -376,86 +371,85 @@ export const EN: Record<string, string> = {
   "উত্তর আবার শুনতে চাইলে ‘শুনুন’ বাটনে চাপ দিন।":
     "To hear the answer again, tap “Listen”.",
   "কথা বলার স্ক্রিনে যান": "Go to the Talk screen",
-  "ধানের পাতার ছবি দেখান": "Show a rice leaf photo",
+  "ধানের পাতার ছবি তুলুন": "Take a photo of a rice leaf",
   "‘কথা বলুন’ স্ক্রিনে লেখার ঘরের ক্যামেরা আইকনে চাপুন।":
     "On the Talk screen, tap the camera icon in the text box.",
-  "ডেমোতে একটি নমুনা ছবি বেছে নিন।": "In the demo, pick a sample photo.",
-  "দুটি ছোট প্রশ্নের উত্তর দিয়ে ‘পুরো সমাধান দেখুন’ চাপুন।":
-    "Answer the two short questions and tap “See the full solution”.",
+  "ডেমোতে একটা নমুনা ছবি বেছে নিন।": "In the demo, pick a sample photo.",
+  "দুটো ছোট প্রশ্নের উত্তর দিয়ে ‘পুরো উত্তর দেখুন’ চাপুন।":
+    "Answer the two short questions and tap ‘See the full answer’.",
   "জমির কাজ মনে রাখুন": "Keep track of farm work",
   "‘আমার জমি’ ট্যাবে আজকের কাজ দেখুন।": "Open the My farm tab to see today's tasks.",
   "কাজ শেষ হলে পাশের ঘরে টিক দিন।": "Tick the box when a task is done.",
-  "‘খরচ যোগ করুন’ চেপে নিজের খরচ লিখুন।": "Tap “Add a cost” to record what you spent.",
+  "‘খরচ লিখুন’ চেপে আপনার খরচ লিখে রাখুন।": "Tap ‘Add an expense’ to write down what you spent.",
   "আমার জমিতে যান": "Go to My farm",
   "নিয়ম পড়ুন, সাহায্য নিন": "Read guides, get help",
   "‘চাষের নিয়ম’ থেকে ধানের যেকোনো ধাপ বেছে নিন।":
     "Choose any rice stage from “Farming guides”.",
-  "প্রতিটি ধাপে তিনটি সহজ কাজ ও অডিও আছে।": "Each stage has three simple steps and audio.",
-  "নিশ্চিত না হলে ‘সাহায্য’ ট্যাবে জরুরি নম্বর পাবেন।":
-    "If you are unsure, the Help tab has emergency numbers.",
-  "নিয়মগুলো দেখুন": "See the guides",
+  "প্রতি ধাপে তিনটা সহজ কাজ আছে, শুনতেও পারবেন।": "Each stage has three simple steps, and you can listen to them too.",
+  "বুঝতে না পারলে ‘সাহায্য’ ট্যাবে দরকারি ফোন নম্বর পাবেন।":
+    "If you are not sure, the Help tab has useful phone numbers.",
+  "চাষের নিয়ম দেখুন": "See the farming guides",
 
   /* Help */
-  "অ্যাপ চালানো, জরুরি নম্বর আর সাধারণ প্রশ্ন, সব এখানে।":
-    "How to use the app, helplines and common questions, all here.",
+  "অ্যাপ চালানোর নিয়ম, দরকারি ফোন নম্বর আর সবার প্রশ্নের উত্তর, সব এখানে।":
+    "How to use the app, useful phone numbers and answers to common questions, all here.",
   "কীভাবে ব্যবহার করবেন": "How to use it",
   "কোন বাটনে কী কাজ হয়, সহজ ভাষায় ধাপে ধাপে দেখে নিন।":
     "See what each button does, step by step in simple words.",
   "ধাপে ধাপে দেখুন": "See the steps",
-  "হোমে দেখান": "Show on home",
-  "টিউটোরিয়াল ভিডিও": "Tutorial videos",
-  "জরুরি নম্বর": "Emergency numbers",
+  "হোমে ঘুরে দেখুন": "Tour the home screen",
+  "ভিডিও দেখে শিখুন": "Learn by video",
+  "দরকারি ফোন নম্বর": "Useful phone numbers",
   "সরকারি": "Government",
   "জেলার কৃষি অফিস": "District agriculture office",
   "জেলা এখনো দেওয়া হয়নি": "District not added yet",
   "জেলার নম্বর জানতে ১৬১২৩ অথবা ৩৩৩-এ কল করুন":
     "Call 16123 or 333 for the district number",
   "কৃষি কল সেন্টার": "Agriculture call centre",
-  "লেখার সাইজ, বলার গতি আর ভাইব্রেশন": "Text size, voice speed and vibration",
+  "লেখার সাইজ, শোনার গতি আর ভাইব্রেশন": "Text size, voice speed and vibration",
   "খুলুন": "Open",
-  "সাধারণ প্রশ্ন": "Common questions",
+  "অনেকে যা জানতে চান": "Questions people often ask",
   "কল করুন": "Call",
   "চাপলে ফোনের ডায়ালার খুলবে। অ্যাপ নিজে থেকে কল করবে না।":
     "Tapping opens your phone dialler. The app will not call by itself.",
   "ডায়ালার খুলুন": "Open dialler",
-  "টিউটোরিয়াল": "Tutorial",
-  "ডেমো টিউটোরিয়াল": "Demo tutorial",
-  "বিরতি": "Pause",
-  "চালান": "Play",
-  "পরের ধাপ": "Next step",
-  "ডেমোতে ভিডিও ফাইলের বদলে ধাপে ধাপে দেখানো হচ্ছে। আসল ভিডিও পরে যুক্ত হবে।":
-    "The demo shows steps instead of a video file. Real videos will be added later.",
+  "দেখে শেখা": "Learn",
+  "ডেমো: দেখে শেখা": "Demo: learn by watching",
+  "একটু থামান": "Pause",
+  "চালু করুন": "Play",
+  "ডেমোতে ভিডিওর বদলে ধাপগুলো এক এক করে দেখানো হচ্ছে। আসল ভিডিও পরে যোগ হবে।":
+    "In the demo, the steps are shown one by one instead of a video. Real videos will be added later.",
   "কীভাবে কথা বলব?": "How do I speak?",
-  "‘কথা বলুন’ ট্যাবে যান। নিচের মাইকে চাপ দিন অথবা লেখার ঘরে নিজের সমস্যা লিখুন। ডেমোতে কথোপকথন আগে থেকেই সাজানো।":
-    "Open the Talk tab. Tap the mic below or type your problem in the text box. In the demo the conversation is already scripted.",
+  "‘কথা বলুন’ ট্যাবে যান। নিচের মাইকে চাপ দিন, অথবা লেখার ঘরে আপনার সমস্যা লিখুন। ডেমোতে প্রশ্ন আর উত্তর আগে থেকেই ঠিক করা আছে।":
+    "Open the Talk tab. Tap the mic below, or type your problem in the text box. In the demo, the questions and answers are set in advance.",
   "কীভাবে ছবি দেব?": "How do I send a photo?",
-  "‘কথা বলুন’ স্ক্রিনে লেখার ঘরের ভেতরের ক্যামেরা আইকনে চাপুন। ডেমোতে আসল ক্যামেরা খোলে না, তাই তিনটি নমুনা ছবি দেওয়া আছে।":
+  "‘কথা বলুন’ স্ক্রিনে লেখার ঘরের ভেতরের ক্যামেরা আইকনে চাপুন। ডেমোতে আসল ক্যামেরা খোলে না, তাই তিনটা নমুনা ছবি দেওয়া আছে।":
     "On the Talk screen, tap the camera icon inside the text box. The demo does not open a real camera, so three sample photos are provided.",
   "ইন্টারনেট না থাকলে কী চলবে?": "What works without internet?",
-  "চাষের নিয়ম, জমির তথ্য আর খরচের খাতা এই ফোনেই থাকে। কথা বলার জন্য ইন্টারনেট লাগবে।":
-    "The farming guides, farm details and cost diary stay on this phone. Talking needs internet.",
+  "চাষের নিয়ম, জমির তথ্য আর খরচের খাতা এই ফোনেই থাকে। প্রশ্ন করতে ইন্টারনেট লাগবে।":
+    "The farming guides, farm details and expense diary stay on this phone. Asking a question needs internet.",
   "লগইন করতে কী লাগবে?": "What do I need to sign in?",
-  "শুধু মোবাইল নম্বর বা জিমেইল। নম্বরে ৪ সংখ্যার কোড যাবে। কোনো পাসওয়ার্ড লাগবে না। ডেমোতে কোডটা পর্দায় দেখায়।":
-    "Only a mobile number or Gmail. A 4-digit code goes to the number. No password. The demo shows the code on screen.",
-  "কথা বলে সমস্যা বলা": "Telling a problem by voice",
+  "শুধু মোবাইল নম্বর বা জিমেইল লাগবে। নম্বরে ৪ অঙ্কের কোড যাবে। পাসওয়ার্ড লাগবে না। ডেমোতে কোডটা পর্দাতেই দেখানো হয়।":
+    "Only a mobile number or Gmail. A 4-digit code is sent to the number. No password. In the demo, the code is shown on screen.",
+  "মুখে বলে সমস্যা জানানো": "Telling your problem by voice",
   "৪৫ সেকেন্ড": "45 seconds",
   "‘কথা বলুন’ ট্যাবে যান।": "Open the Talk tab.",
   "নিচের মাইক বাটনে চাপ দিন, ‘শুনছি’ লেখা আসবে।":
     "Tap the mic button below and wait for “Listening”.",
-  "সমস্যা বললে অ্যাপ ধাপে ধাপে প্রশ্ন করবে।": "When you say the problem, the app asks questions step by step.",
+  "সমস্যা বললে অ্যাপ এক এক করে প্রশ্ন করবে।": "After you say the problem, the app asks questions one by one.",
   "উত্তর শুনতে ‘শুনুন’ বাটনে চাপ দিন।": "Tap “Listen” to hear the answer.",
-  "পাতার ছবি দিয়ে সমাধান": "Find a solution with a leaf photo",
+  "পাতার ছবি তুলে উত্তর পান": "Get an answer with a leaf photo",
   "৪০ সেকেন্ড": "40 seconds",
   "কথা বলার স্ক্রিনে ক্যামেরা আইকনে চাপ দিন।": "On the Talk screen, tap the camera icon.",
-  "ডেমোতে নমুনা ছবি থেকে একটি বেছে নিন।": "In the demo, choose one of the sample photos.",
+  "ডেমোতে নমুনা ছবির একটা বেছে নিন।": "In the demo, choose one of the sample photos.",
   "ধানের বয়স আর জমির পানি, দুটো প্রশ্নের উত্তর দিন।":
     "Answer the two questions about rice age and field water.",
-  "‘পুরো সমাধান দেখুন’ চাপুন।": "Tap “See the full solution”.",
+  "‘পুরো উত্তর দেখুন’ চাপুন।": "Tap ‘See the full answer’.",
   "জমির কাজ আর খরচ লেখা": "Writing tasks and costs",
   "৫০ সেকেন্ড": "50 seconds",
   "‘আমার জমি’ ট্যাবে যান।": "Open the My farm tab.",
-  "‘খরচ যোগ করুন’ চেপে খাত ও টাকা লিখুন।": "Tap “Add a cost” and enter the category and amount.",
-  "মোট খরচ আপনার লেখা থেকেই হিসাব হবে।": "The total is calculated only from what you enter.",
+  "‘খরচ লিখুন’ চেপে কীসের খরচ আর কত টাকা, লিখুন।": "Tap ‘Add an expense’ and write what it was for and how much.",
+  "আপনি যা লিখবেন, তা যোগ করেই মোট খরচ দেখানো হবে।": "The total is added up from what you write.",
   "জাতীয় জরুরি সেবা": "National emergency service",
   "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স": "Police, fire service and ambulance",
   "ফায়ার সার্ভিস": "Fire service",
@@ -469,9 +463,8 @@ export const EN: Record<string, string> = {
   "নির্যাতন ও সহায়তা": "Abuse and support",
 
   /* Settings */
-  "পড়া আর শোনার সুবিধা মতো ঠিক করে নিন।":
-    "Adjust reading and listening to suit you.",
-  "আমার খামার": "My farm",
+  "নিজের সুবিধা মতো লেখার সাইজ আর শোনার গতি ঠিক করে নিন।":
+    "Set the text size and voice speed the way you like.",
   "এই তথ্যগুলো আপনার ফোনেই সেভ থাকে।": "These details are saved only on your phone.",
   "নাম": "Name",
   "দেওয়া হয়নি": "Not given",
@@ -480,15 +473,15 @@ export const EN: Record<string, string> = {
   "তথ্য বদলান": "Change details",
   "তথ্য দিন": "Add details",
   "লেখার সাইজ": "Text size",
-  "বড় করলে পুরো অ্যাপের লেখা বড় দেখাবে।": "Larger text makes the whole app easier to read.",
+  "বড় করলে অ্যাপের সব লেখা বড় দেখাবে।": "Larger text makes everything in the app easier to read.",
   "সাধারণ": "Normal",
   "বড়": "Large",
   "আরও বড়": "Larger",
   "শোনার গতি": "Voice speed",
-  "উত্তর কত ধীরে শোনাবে।": "How slowly answers are read aloud.",
+  "উত্তর কত ধীরে শোনানো হবে।": "How slowly answers are read aloud.",
   "স্বাভাবিক": "Normal",
   "ধীরে": "Slow",
-  "যেমন সাধারণত বলেন": "As usually spoken",
+  "সাধারণ কথার মতো": "Like normal speech",
   "আস্তে আস্তে শোনাবে": "Read more slowly",
   "মাইক ভাইব্রেশন": "Mic vibration",
   "কথা বলা শুরু বা শেষ হলে ফোন হালকা কাঁপবে।":
@@ -506,10 +499,10 @@ export const EN: Record<string, string> = {
   "বদলান": "Change",
   "অ্যাকাউন্ট": "Account",
   "লগইন করা নেই": "Not signed in",
-  "এই লগইন দিয়েই আপনার তথ্য এক জায়গায় থাকবে।":
-    "This sign-in keeps your details in one place.",
-  "মোবাইল নম্বর বা জিমেইল দিয়ে ঢুকলে আপনার তথ্য একসাথে থাকে।":
-    "Sign in with a mobile number or Gmail to keep your details together.",
+  "এই লগইনে আপনার তথ্য এক জায়গায় থাকবে।":
+    "Your details stay in one place with this sign-in.",
+  "মোবাইল নম্বর বা জিমেইল দিয়ে ঢুকলে আপনার তথ্য এক জায়গায় থাকবে।":
+    "Sign in with a mobile number or Gmail to keep your details in one place.",
   "লগআউট": "Sign out",
   "লগইন করুন": "Sign in",
   "জমির তথ্য": "Farm details",
@@ -518,25 +511,24 @@ export const EN: Record<string, string> = {
   "দেওয়া সার": "Fertilizer applied",
   "জমির তথ্য দিলে এখানে মৌসুম, জমির মাপ ও সার দেখাবে।":
     "Add farm details to see season, field size and fertilizer here.",
-  "সাহায্য ও জরুরি নম্বর": "Help and emergency numbers",
+  "সাহায্য ও ফোন নম্বর": "Help and phone numbers",
 
   /* Saved */
-  "আপনার কথা আর পরামর্শ এই ফোনেই থাকে।":
-    "Your chats and advice stay on this phone.",
-  "সংরক্ষিত কথা": "Saved conversations",
-  "এখনো কোনো কথা সংরক্ষিত হয়নি।": "No conversations saved yet.",
-  "কোনো উত্তর নেই": "No answer yet",
-  "আপনার কথা": "Your conversation",
+  "আপনার চ্যাট আর পাওয়া পরামর্শ এই ফোনেই থাকে।":
+    "Your chats and the advice you got stay on this phone.",
+  "এখনো কোনো চ্যাট সেভ হয়নি।": "No chats saved yet.",
+  "এখনো উত্তর পাওয়া যায়নি": "No answer yet",
+  "আপনার চ্যাট": "Your chat",
   "বার্তা": "messages",
   "জমির তথ্য এখনো দেওয়া হয়নি": "Farm details not added yet",
   "পাতায় বাদামি দাগ": "Brown spots on the leaf",
   "পাতা হলদে হয়ে যাচ্ছে": "Leaves turning yellow",
-  "নতুন কথা": "New conversation",
-  "পাতার ছবি দেখানো হয়েছে": "Leaf photo sent",
+  "নতুন চ্যাট": "New chat",
+  "পাতার ছবি দেওয়া হয়েছে": "Leaf photo sent",
 
   /* Weather */
   "আবহাওয়া": "Weather",
-  "আজ থেকে সামনের সাত দিনের ডেমো পূর্বাভাস।": "Demo forecast for the next seven days.",
+  "আজ থেকে পরের সাত দিনের ডেমো পূর্বাভাস।": "Demo forecast for the next seven days, starting today.",
   "আপনার জেলা": "Your district",
   "সর্বোচ্চ": "High",
   "সর্বনিম্ন": "Low",
@@ -547,9 +539,9 @@ export const EN: Record<string, string> = {
   "এই সপ্তাহে": "This week",
   "বৃষ্টির দিন": "Rainy days",
   "৭ দিনের পূর্বাভাস": "7-day forecast",
-  "এটি ডেমো পূর্বাভাস।": "This is a demo forecast.",
-  "আসল আবহাওয়া সেবা এখনো যুক্ত হয়নি। জরুরি সিদ্ধান্তের আগে স্থানীয় পূর্বাভাস ও কৃষি অফিসের পরামর্শ নিন।":
-    "A real weather service is not connected yet. Before important decisions, check your local forecast and ask the agriculture office.",
+  "এটা ডেমো পূর্বাভাস।": "This is a demo forecast.",
+  "এখানে আসল আবহাওয়ার খবর নেই, শুধু নমুনা। সার বা ওষুধ দেওয়ার মতো কাজের আগে স্থানীয় পূর্বাভাস দেখুন, আর কৃষি অফিসে জিজ্ঞেস করুন।":
+    "The real weather service is not connected yet. Before jobs like applying fertilizer or medicine, check the local forecast and ask the agriculture office.",
   "আংশিক মেঘলা": "Partly cloudy",
   "রোদ": "Sunny",
   "মেঘলা": "Cloudy",
@@ -573,26 +565,26 @@ export const EN: Record<string, string> = {
 
   /* Coach marks */
   "এখানে চাপ দিয়ে কথা বলুন": "Tap here to speak",
-  "বড় মাইক বাটনটাই সবচেয়ে সহজ। চাপ দিলে কথা বলা শুরু হবে।":
-    "The big mic button is the easiest way. Tap it and start speaking.",
+  "বড় মাইক বাটনে চাপ দিলেই কথা বলা শুরু হবে। এটাই সবচেয়ে সহজ উপায়।":
+    "Tap the big mic button and start speaking. It is the easiest way.",
   "এখানে ৭ দিনের আবহাওয়া": "Here is the 7-day weather",
-  "সামনের সাত দিনের বৃষ্টি আর তাপমাত্রা একসঙ্গে দেখতে এই অংশে চাপুন।":
+  "পরের সাত দিনের বৃষ্টি আর তাপমাত্রা দেখতে এখানে চাপুন।":
     "Tap here to see rain and temperature for the next seven days.",
-  "নিচের বার দিয়ে স্ক্রিন বদলান": "Use the bar below to change screens",
-  "হোম, কথা বলুন, আমার জমি আর সাহায্য। যেকোনো সময় যেতে পারবেন।":
-    "Home, Talk, My farm and Help. You can go to any of them anytime.",
-  "অ্যাপ চালানোর পরিচিতি": "App tour",
+  "নিচের বাটন দিয়ে এক স্ক্রিন থেকে আরেক স্ক্রিনে যান": "Use the buttons below to move between screens",
+  "হোম, কথা বলুন, আমার জমি আর সাহায্য। যখন খুশি যেকোনোটায় যেতে পারবেন।":
+    "Home, Talk, My farm and Help. You can go to any of them whenever you like.",
+  "অ্যাপ ঘুরে দেখুন": "App tour",
   "বাদ দিন": "Skip",
   "বুঝেছি": "Got it",
 
   /* Expense categories and setup labels */
   "বীজ": "Seeds",
   "সার": "Fertilizer",
-  "শ্রমিক": "Labour",
+  "মজুরি": "Labour",
   "ওষুধ": "Medicine",
   "অন্যান্য": "Other",
   "জমির অবস্থা": "Field status",
-  "রোপণের দিন": "Days since planting",
+  "চারা লাগানোর পর কত দিন": "Days since planting",
   "সেচের ব্যবস্থা": "Irrigation",
   "সর্বোচ্চ / সর্বনিম্ন": "High / Low",
   "আঁকা নমুনা ছবি": "Drawn sample photo",

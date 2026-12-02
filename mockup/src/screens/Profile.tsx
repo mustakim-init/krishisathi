@@ -58,7 +58,7 @@ export default function Profile({
     profile.hasIrrigation === true
       ? "আছে"
       : profile.hasIrrigation === false
-        ? "বৃষ্টির ওপর নির্ভর"
+        ? "বৃষ্টির পানিই ভরসা"
         : "দেওয়া হয়নি";
   const irrigationEn =
     profile.hasIrrigation === true
@@ -90,7 +90,7 @@ export default function Profile({
               }`}
               english={`${profile.district ? en(profile.district) : "District not added"}${
                 profile.areaShotangsho !== null
-                  ? ` · ${profile.areaShotangsho} shotangsho`
+                  ? ` · ${profile.areaShotangsho} decimal`
                   : ""
               }`}
             />
@@ -119,8 +119,8 @@ export default function Profile({
               <Bi
                 bn={
                   auth
-                    ? "এই লগইন দিয়েই আপনার তথ্য এক জায়গায় থাকবে।"
-                    : "মোবাইল নম্বর বা জিমেইল দিয়ে ঢুকলে আপনার তথ্য একসাথে থাকে।"
+                    ? "এই লগইনে আপনার তথ্য এক জায়গায় থাকবে।"
+                    : "মোবাইল নম্বর বা জিমেইল দিয়ে ঢুকলে আপনার তথ্য এক জায়গায় থাকবে।"
                 }
               />
             </p>
@@ -156,7 +156,7 @@ export default function Profile({
                 {profile.areaShotangsho !== null ? (
                   <Bi
                     bn={`${num("bn", profile.areaShotangsho)} শতাংশ`}
-                    english={`${profile.areaShotangsho} shotangsho`}
+                    english={`${profile.areaShotangsho} decimal`}
                     inline
                   />
                 ) : (
@@ -192,7 +192,7 @@ export default function Profile({
             </div>
             <div className="reasons__row">
               <dt>
-                <Bi bn="গাছের বয়স" inline />
+                <Bi bn="ধানের বয়স" inline />
               </dt>
               <dd>
                 {profile.plantedDays !== null ? (
@@ -255,7 +255,7 @@ export default function Profile({
             dangerouslySetInnerHTML={{ __html: ICONS.diary }}
           />
           <span className="link-row__label">
-            <Bi bn="সংরক্ষিত তথ্য" inline />
+            <Bi bn="সেভ করা চ্যাট" inline />
           </span>
           <span
             className="link-row__chevron"
@@ -285,7 +285,7 @@ export default function Profile({
             dangerouslySetInnerHTML={{ __html: ICONS.help }}
           />
           <span className="link-row__label">
-            <Bi bn="সাহায্য ও জরুরি নম্বর" inline />
+            <Bi bn="সাহায্য ও ফোন নম্বর" inline />
           </span>
           <span
             className="link-row__chevron"

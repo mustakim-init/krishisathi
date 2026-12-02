@@ -8,16 +8,16 @@ import { playbackMs } from "../settings";
 import { Bi, dual, useLang } from "../i18n";
 
 const SYMPTOMS = [
-  "পাতায় গোলাকার বাদামি দাগ",
-  "দাগের চারপাশে হালকা হলদে রঙ",
+  "পাতায় গোল গোল বাদামি দাগ",
+  "দাগের চারপাশে হালকা হলদে ছোপ",
   "জমিতে পানি জমে আছে",
 ];
 
 const STEPS = [
-  "জমি থেকে বাড়তি পানি সরিয়ে দিন।",
-  "বেশি আক্রান্ত পাতাগুলো তুলে ফেলুন।",
-  "জমিতে আলো-বাতাস ঢোকার ব্যবস্থা রাখুন।",
-  "নিশ্চিত হতে পাতা নিয়ে কৃষি অফিসে দেখান।",
+  "জমি থেকে বাড়তি পানি বের করে দিন।",
+  "যে পাতায় অনেক দাগ, সেগুলো তুলে ফেলুন।",
+  "সারির মাঝে আলো-বাতাস চলাচলের জায়গা রাখুন।",
+  "নিশ্চিত হতে একটা পাতা নিয়ে কৃষি অফিসে দেখান।",
 ];
 
 export default function Result({
@@ -45,35 +45,35 @@ export default function Result({
 
   return (
     <section className="view">
-      <PhoneHeader title="ফলাফল" onBack={onBack} />
+      <PhoneHeader title="উত্তর" onBack={onBack} />
 
       <div className="verdict">
         <p className="verdict__label">
-          <Bi bn="ডেমো ফলাফল" />
+          <Bi bn="ডেমো উত্তর" />
         </p>
         <h2 className="verdict__title">
-          <Bi bn="সম্ভাব্য সমস্যা: বাদামি দাগ রোগ" />
+          <Bi bn="ধানের বাদামি দাগ রোগ হতে পারে" />
         </h2>
         <span className="pill">
-          <Bi bn="সম্ভাবনা: মাঝারি" inline />
+          <Bi bn="মোটামুটি নিশ্চিত" inline />
         </span>
         <p className="verdict__body">
           <Bi
             bn={
               answers.standingWater === "না"
-                ? "পাতায় বাদামি দাগ আর গাছের বয়স মিলে যাচ্ছে। জমিতে পানি জমে না থাকলেও একই কারণে এমন হতে পারে।"
-                : "পাতায় বাদামি দাগ আর জমিতে পানি জমা, দুটোই মিলে যাচ্ছে। নিচের কাজগুলো করুন। নিশ্চিত হতে কৃষি অফিসে কথা বলুন।"
+                ? "পাতার বাদামি দাগ আর ধানের বয়সের সঙ্গে এই রোগ মেলে। জমিতে পানি জমে না থাকলেও এটা হতে পারে। নিশ্চিত হতে কৃষি অফিসে দেখান।"
+                : "পাতায় বাদামি দাগ আছে, জমিতেও পানি জমে আছে। এই দুটো লক্ষণ বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে কৃষি অফিসে দেখান।"
             }
           />
         </p>
         <Button variant="filled" size="m" icon={ICONS.volume} onClick={play}>
-          {dual(lang, playing ? "শোনানো হচ্ছে..." : "পুরো উত্তর শুনুন")}
+          {dual(lang, playing ? "শোনাচ্ছে..." : "পুরো উত্তর শুনুন")}
         </Button>
       </div>
 
       <Card variant="filled" className="panel">
         <h2 className="panel__title">
-          <Bi bn="কীভাবে বুঝলাম" />
+          <Bi bn="কেন এটা মনে হলো" />
         </h2>
         <dl className="reasons">
           <div className="reasons__row">
@@ -86,7 +86,7 @@ export default function Result({
           </div>
           <div className="reasons__row">
             <dt>
-              <Bi bn="গাছের বয়স" inline />
+              <Bi bn="ধানের বয়স" inline />
             </dt>
             <dd>
               <Bi bn={answers.age} />
@@ -105,7 +105,7 @@ export default function Result({
 
       <Card variant="filled" className="panel">
         <h2 className="panel__title">
-          <Bi bn="যা দেখা যাচ্ছে" />
+          <Bi bn="যে লক্ষণ মিলেছে" />
         </h2>
         <ul className="tick-list">
           {SYMPTOMS.map((item) => (
@@ -135,10 +135,10 @@ export default function Result({
           <Bi bn="সতর্কতা" />
         </h2>
         <p>
-          <Bi bn="এটি ডেমো ফলাফল, চূড়ান্ত রোগ নির্ণয় নয়।" />
+          <Bi bn="এটা ডেমো উত্তর। এটা দেখে নিশ্চিত করে রোগ বলা যায় না।" />
         </p>
         <p className="panel__strong">
-          <Bi bn="কোনো ওষুধ দেওয়ার আগে স্থানীয় কৃষি অফিসের পরামর্শ নিন।" />
+          <Bi bn="কোনো ওষুধ দেওয়ার আগে নিজের এলাকার কৃষি অফিসে জিজ্ঞেস করুন।" />
         </p>
       </Card>
 
@@ -150,12 +150,12 @@ export default function Result({
           {dual(lang, "আরও প্রশ্ন করুন")}
         </Button>
         <Button variant="outlined" size="m" icon={ICONS.camera} onClick={onRetake}>
-          {dual(lang, "আরেকটি ছবি দেখান")}
+          {dual(lang, "আরেকটা ছবি তুলুন")}
         </Button>
       </div>
 
       <p className="fineprint saved-note">
-        <Bi bn="এই উত্তর আপনার ফোনে সেভ করা আছে, অফলাইনেও দেখা যাবে।" />
+        <Bi bn="এই উত্তর আপনার ফোনে সেভ হয়েছে। ইন্টারনেট না থাকলেও দেখতে পাবেন।" />
       </p>
     </section>
   );

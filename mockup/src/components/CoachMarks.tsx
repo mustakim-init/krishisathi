@@ -14,19 +14,19 @@ const STEPS: Step[] = [
   {
     target: "[data-coach='mic']",
     title: "এখানে চাপ দিয়ে কথা বলুন",
-    body: "বড় মাইক বাটনটাই সবচেয়ে সহজ। চাপ দিলে কথা বলা শুরু হবে।",
+    body: "বড় মাইক বাটনে চাপ দিলেই কথা বলা শুরু হবে। এটাই সবচেয়ে সহজ উপায়।",
     side: "below",
   },
   {
     target: "[data-coach='weather']",
     title: "এখানে ৭ দিনের আবহাওয়া",
-    body: "সামনের সাত দিনের বৃষ্টি আর তাপমাত্রা একসঙ্গে দেখতে এই অংশে চাপুন।",
+    body: "পরের সাত দিনের বৃষ্টি আর তাপমাত্রা দেখতে এখানে চাপুন।",
     side: "below",
   },
   {
     target: "[data-coach='tabs']",
-    title: "নিচের বার দিয়ে স্ক্রিন বদলান",
-    body: "হোম, কথা বলুন, আমার জমি আর সাহায্য। যেকোনো সময় যেতে পারবেন।",
+    title: "নিচের বাটন দিয়ে এক স্ক্রিন থেকে আরেক স্ক্রিনে যান",
+    body: "হোম, কথা বলুন, আমার জমি আর সাহায্য। যখন খুশি যেকোনোটায় যেতে পারবেন।",
     side: "above",
   },
 ];
@@ -111,7 +111,7 @@ export default function CoachMarks({ onDone }: { onDone: () => void }) {
       ref={rootRef}
       role="dialog"
       aria-modal="true"
-      aria-label={tr(lang, "অ্যাপ চালানোর পরিচিতি")}
+      aria-label={tr(lang, "অ্যাপ ঘুরে দেখুন")}
     >
       {spot && (
         <div
@@ -139,7 +139,7 @@ export default function CoachMarks({ onDone }: { onDone: () => void }) {
             {dual(lang, "বাদ দিন")}
           </Button>
           <Button variant="filled" size="s" onClick={() => (last ? onDone() : setIndex(index + 1))}>
-            {dual(lang, last ? "বুঝেছি" : "পরবর্তী")}
+            {dual(lang, last ? "বুঝেছি" : "পরের ধাপ")}
           </Button>
         </div>
       </div>

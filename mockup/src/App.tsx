@@ -285,7 +285,7 @@ export default function App() {
               }}
             >
               <NavigationBarItem value="home" label={dual(lang, "হোম")} icon={ICONS.home} />
-              <NavigationBarItem value="talk" label={dual(lang, "কথা")} icon={ICONS.mic} />
+              <NavigationBarItem value="talk" label={dual(lang, "কথা বলুন")} icon={ICONS.mic} />
               <NavigationBarItem value="farm" label={dual(lang, "জমি")} icon={ICONS.sprout} />
               <NavigationBarItem value="help" label={dual(lang, "সাহায্য")} icon={ICONS.help} />
             </NavigationBar>

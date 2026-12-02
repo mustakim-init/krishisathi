@@ -34,7 +34,7 @@ export default function Login({
 
   const verify = () => {
     if (code !== DEMO_OTP) {
-      setError("কোড মিলছে না। ডেমো কোড ১২৩৪ লিখুন।");
+      setError("কোডটা মেলেনি। ডেমো কোড ১২৩৪ লিখুন।");
       return;
     }
     setError("");
@@ -57,8 +57,8 @@ export default function Login({
             <Bi
               bn={
                 stage === "phone"
-                  ? "আপনার হিসাব তৈরি করুন"
-                  : "শুধু একটি কোড, পাসওয়ার্ড নয়"
+                  ? "অ্যাপে ঢুকুন"
+                  : "পাসওয়ার্ড লাগবে না, শুধু একটা কোড"
               }
             />
           </p>
@@ -103,24 +103,24 @@ export default function Login({
               icon={ICONS.mail}
               onClick={() => onDone({ method: "google", email: "demo.farmer@gmail.com" })}
             >
-              {dual(lang, "জিমেইল লগইন")}
+              {dual(lang, "জিমেইল দিয়ে ঢুকুন")}
             </Button>
 
             <p className="login__demo">
-              <Bi bn="ডেমো: আসল এসএমএস বা জিমেইল নেই।" />
+              <Bi bn="এটা ডেমো। আসল এসএমএস বা জিমেইল যুক্ত নেই।" />
             </p>
           </Card>
         ) : (
           <Card variant="filled" className="panel login__card">
             <h2 className="panel__title">
-              <Bi bn="কোড যাচাই করুন" />
+              <Bi bn="কোডটা লিখুন" />
             </h2>
             <p className="fineprint">
               <Bi
                 bn={
                   digits
-                    ? `+৮৮ ${num("bn", digits.replace(/^0/, ""))} নম্বরে কোড পাঠানো হয়েছে।`
-                    : "আপনার নম্বরে কোড পাঠানো হয়েছে (ডেমো)।"
+                    ? `+৮৮ ${num("bn", digits.replace(/^0/, ""))} নম্বরে একটা কোড পাঠানো হয়েছে।`
+                    : "আপনার নম্বরে একটা কোড পাঠানো হয়েছে (ডেমো)।"
                 }
                 english={
                   digits
@@ -136,7 +136,7 @@ export default function Login({
 
             <label className="setup__field">
               <span className="setup__field-label">
-                <Bi bn="৪ সংখ্যার কোড" />
+                <Bi bn="৪ অঙ্কের কোড" />
               </span>
               <input
                 className="setup__input login__otp"
@@ -155,7 +155,7 @@ export default function Login({
 
             {resent && (
               <p className="fineprint">
-                <Bi bn="কোড আবার পাঠানো হয়েছে (ডেমো)।" />
+                <Bi bn="আবার কোড পাঠানো হয়েছে (ডেমো)।" />
               </p>
             )}
 
@@ -166,7 +166,7 @@ export default function Login({
             )}
 
             <Button variant="filled" size="l" onClick={verify}>
-              {dual(lang, "যাচাই করুন")}
+              {dual(lang, "নিশ্চিত করুন")}
             </Button>
 
             <div className="login__row">
@@ -179,7 +179,7 @@ export default function Login({
                   setResent(true);
                 }}
               >
-                <Bi bn="কোড আবার পাঠান" />
+                <Bi bn="আবার কোড পাঠান" />
               </button>
               <button
                 type="button"
@@ -197,7 +197,7 @@ export default function Login({
         )}
 
         <button type="button" className="login__skip" onClick={onSkip}>
-          {tr(lang, "লগইন ছাড়া চালিয়ে যান")}
+          {tr(lang, "লগইন না করেই চালিয়ে যান")}
         </button>
       </div>
     </section>
