@@ -598,11 +598,12 @@ export const EN: Record<string, string> = {
   "তিনজনই নমুনা। এখানে কোনো আসল বিশেষজ্ঞের নাম বা যোগ্যতা নেই।":
     "All three are samples. No real expert names or qualifications appear here.",
   "পরামর্শের খরচ কে দেবে?": "Who will pay for the consultation?",
-  "স্পনসর দেবে (নমুনা এনজিও)": "A sponsor will pay (sample NGO)",
-  "কৃষককে কোনো টাকা দিতে হবে না। খরচটা নমুনা এনজিও দেবে।":
-    "The farmer pays nothing. The sample NGO covers the cost.",
+  "প্রোগ্রামের কোটা থেকে (নমুনা এনজিও)": "From the programme quota (sample NGO)",
+  "আপনি নমুনা এনজিও প্রোগ্রামের সদস্য। এই মৌসুমে ২টা পরামর্শ বিনা খরচে পাবেন, ১টা বাকি আছে।":
+    "You are a member of the sample NGO programme. You get 2 free consultations this season, and 1 is left.",
   "আমি দেব": "I will pay",
-  "প্রতি পরামর্শ ১০০ টাকা।": "100 taka per consultation.",
+  "প্রোগ্রামের কোটা শেষ হলে বা প্রোগ্রামের বাইরে হলে প্রতি পরামর্শ ১০০ টাকা।":
+    "If the programme quota is used up, or you are not in a programme, each consultation costs 100 taka.",
   "পেমেন্ট": "Payment",
   "এখানে আসল টাকা কাটা হবে না। কোনো পিন বা নম্বর দিতে হবে না।":
     "No real money is taken here. You do not need a PIN or a number.",
