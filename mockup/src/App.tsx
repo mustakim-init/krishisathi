@@ -22,6 +22,10 @@ import FarmSetup from "./screens/FarmSetup";
 import Profile from "./screens/Profile";
 import Saved from "./screens/Saved";
 import Weather from "./screens/Weather";
+import Expert from "./screens/Expert";
+import ExpertChat from "./screens/ExpertChat";
+import ExpertCall from "./screens/ExpertCall";
+import { EXPERTS, type ExpertId } from "./data/experts";
 
 const ONBOARDED_KEY = "krishisathi.onboarded";
 const TOUR_KEY = "krishisathi.tour.done";
@@ -62,6 +66,7 @@ export default function App() {
   const [openConversationId, setOpenConversationId] = useState<string | null>(null);
   const [startWithPhoto, setStartWithPhoto] = useState(false);
   const [navStack, setNavStack] = useState<Screen[]>([]);
+  const [expertId, setExpertId] = useState<ExpertId>(EXPERTS[0].id);
 
   const replace = (next: Screen) => {
     setScreen(next);
@@ -160,6 +165,7 @@ export default function App() {
 
   const activeTab = isTab(screen) ? screen : "home";
   const chrome = isTab(screen);
+  const expert = EXPERTS.find((item) => item.id === expertId) ?? EXPERTS[0];
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -203,13 +209,26 @@ export default function App() {
           {screen === "home" && (
             <Home profile={profile} onGo={go} onSetup={() => openSetup("home")} />
           )}
+          {screen === "expert" && (
+            <Expert
+              onAskAi={() => go("talk")}
+              onStart={(id, mode) => {
+                setExpertId(id);
+                go(mode === "chat" ? "expertChat" : "expertCall");
+              }}
+            />
+          )}
+          {screen === "expertChat" && (
+            <ExpertChat expert={expert} onBack={() => goBack("expert")} />
+          )}
+          {screen === "expertCall" && <ExpertCall expert={expert} onEnd={() => goBack("expert")} />}
           {screen === "talk" && (
             <Talk
               onResult={(next) => {
                 setAnswers(next);
                 go("result");
               }}
-              onSaved={() => go("saved")}
+              onBack={() => goBack("home")}
               openConversationId={openConversationId}
               startWithPhoto={startWithPhoto}
               onIntentUsed={clearTalkIntent}
@@ -285,8 +304,8 @@ export default function App() {
               }}
             >
               <NavigationBarItem value="home" label={dual(lang, "হোম")} icon={ICONS.home} />
-              <NavigationBarItem value="talk" label={dual(lang, "কথা বলুন")} icon={ICONS.mic} />
-              <NavigationBarItem value="farm" label={dual(lang, "জমি")} icon={ICONS.sprout} />
+              <NavigationBarItem value="expert" label={dual(lang, "এক্সপার্ট")} icon={ICONS.headset} />
+              <NavigationBarItem value="farm" label={dual(lang, "আমার জমি")} icon={ICONS.sprout} />
               <NavigationBarItem value="help" label={dual(lang, "সাহায্য")} icon={ICONS.help} />
             </NavigationBar>
           </div>

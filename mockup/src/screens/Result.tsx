@@ -3,7 +3,7 @@ import { Button } from "material/react";
 import Card from "../components/Card";
 import { ICONS } from "../icons";
 import { PhoneHeader } from "../components/PhoneHeader";
-import type { CaseAnswers } from "../data/demo";
+import { DEMO_ANSWER, type CaseAnswers } from "../data/demo";
 import { playbackMs } from "../settings";
 import { Bi, dual, useLang } from "../i18n";
 
@@ -48,9 +48,6 @@ export default function Result({
       <PhoneHeader title="উত্তর" onBack={onBack} />
 
       <div className="verdict">
-        <p className="verdict__label">
-          <Bi bn="ডেমো উত্তর" />
-        </p>
         <h2 className="verdict__title">
           <Bi bn="ধানের বাদামি দাগ রোগ হতে পারে" />
         </h2>
@@ -135,12 +132,34 @@ export default function Result({
           <Bi bn="সতর্কতা" />
         </h2>
         <p>
-          <Bi bn="এটা ডেমো উত্তর। এটা দেখে নিশ্চিত করে রোগ বলা যায় না।" />
+          <Bi bn="এটা নমুনা উত্তর। এটা দেখে নিশ্চিত করে রোগ বলা যায় না।" />
         </p>
         <p className="panel__strong">
           <Bi bn="কোনো ওষুধ দেওয়ার আগে নিজের এলাকার কৃষি অফিসে জিজ্ঞেস করুন।" />
         </p>
       </Card>
+
+      {DEMO_ANSWER.medicineMentioned && (
+        <Card variant="outlined" className="panel sponsor">
+          <div className="sponsor__head">
+            <span className="sponsor__badge">
+              <Bi bn="স্পনসরড" inline />
+            </span>
+            <span className="sponsor__company">
+              <Bi bn="নমুনা অ্যাগ্রো" inline />
+            </span>
+          </div>
+          <p className="sponsor__product">
+            <Bi bn="নমুনা ছত্রাকনাশক" />
+          </p>
+          <p className="fineprint">
+            <Bi bn="উত্তরে ওষুধের কথা থাকলে এখানে স্পনসরের পণ্য দেখানো হয়। এটা বিজ্ঞাপন, উত্তর বদলায় না।" />
+          </p>
+          <Button variant="text" size="s" icon={ICONS.phone} onClick={onHelp}>
+            {dual(lang, "কৃষি অফিসে জিজ্ঞেস করুন")}
+          </Button>
+        </Card>
+      )}
 
       <div className="actions">
         <Button variant="filled" size="m" icon={ICONS.phone} onClick={onHelp}>

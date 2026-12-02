@@ -32,13 +32,13 @@ const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(re
 
 export default function Talk({
   onResult,
-  onSaved,
+  onBack,
   openConversationId,
   startWithPhoto,
   onIntentUsed,
 }: {
   onResult: (answers: CaseAnswers) => void;
-  onSaved: () => void;
+  onBack: () => void;
   openConversationId?: string | null;
   startWithPhoto?: boolean;
   onIntentUsed?: () => void;
@@ -312,9 +312,9 @@ export default function Talk({
         <button
           type="button"
           className="talk__menu"
-          aria-label={tr(lang, "আগের চ্যাট")}
-          onClick={() => setDrawer(true)}
-          dangerouslySetInnerHTML={{ __html: ICONS.menu }}
+          aria-label={tr(lang, "ফিরে যান")}
+          onClick={onBack}
+          dangerouslySetInnerHTML={{ __html: ICONS.back }}
         />
         <div className="talk__titles">
           <h1 className="talk__title">
@@ -324,13 +324,13 @@ export default function Talk({
             <Bi bn="মুখে বলুন, লিখুন বা ছবি তুলুন" />
           </p>
         </div>
-        {messages.length > 0 ? (
-          <Button variant="text" size="s" onClick={restart}>
-            {dual(lang, "নতুন")}
-          </Button>
-        ) : (
-          <span className="talk__top-spacer" aria-hidden="true" />
-        )}
+        <button
+          type="button"
+          className="talk__menu"
+          aria-label={tr(lang, "আগের চ্যাট")}
+          onClick={() => setDrawer(true)}
+          dangerouslySetInnerHTML={{ __html: ICONS.menu }}
+        />
       </header>
 
       <div className="chat" aria-live="polite">
@@ -388,7 +388,7 @@ export default function Talk({
               <span className="bubble__photo">
                 <LeafIllustration variant={message.photo} />
                 <span className="bubble__photo-tag">
-                  <Bi bn="আঁকা নমুনা ছবি (ডেমো)" />
+                  <Bi bn="আঁকা নমুনা ছবি" />
                 </span>
               </span>
             ) : (
@@ -540,25 +540,11 @@ export default function Talk({
                       <span className="drawer__item-title">
                         <Bi bn={item.title} />
                       </span>
-                      <span className="drawer__item-meta">
-                        {formatDay(item.updatedAt, lang)}
-                        {item.demo ? ` · ${tr(lang, "ডেমো")}` : ""}
-                      </span>
+                      <span className="drawer__item-meta">{formatDay(item.updatedAt, lang)}</span>
                     </button>
                   </li>
                 ))}
               </ul>
-
-              <button
-                type="button"
-                className="drawer__all"
-                onClick={() => {
-                  setDrawer(false);
-                  onSaved();
-                }}
-              >
-                <Bi bn="সেভ করা সব চ্যাট" />
-              </button>
             </aside>
           </div>
         )}
@@ -570,7 +556,7 @@ export default function Talk({
         >
           <div className="sheet-body">
             <p className="fineprint">
-              <Bi bn="ডেমোতে ক্যামেরা খুলবে না। নিচের নমুনা ছবির একটা বেছে নিন।" />
+              <Bi bn="এখানে ক্যামেরা খুলবে না। নিচের নমুনা ছবির একটা বেছে নিন।" />
             </p>
             <div className="samples" role="group" aria-label={tr(lang, "একটা নমুনা ছবি বেছে নিন")}>
               {PHOTO_SAMPLES.map((sample) => (

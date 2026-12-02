@@ -108,7 +108,7 @@ export default function Saved({
                   <Bi bn={last?.text ?? "এখনো উত্তর পাওয়া যায়নি"} />
                 </span>
                 <span className="saved-item__meta">
-                  {tr(lang, item.demo ? "ডেমো" : "আপনার চ্যাট")} ·{" "}
+                  {tr(lang, item.demo ? "নমুনা" : "আপনার চ্যাট")} ·{" "}
                   <Bi
                     bn={`${num("bn", item.messages.length)}টা মেসেজ`}
                     english={`${item.messages.length} messages`}

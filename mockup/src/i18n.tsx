@@ -73,16 +73,15 @@ export const EN: Record<string, string> = {
   "কোড পাঠান": "Send code",
   "অথবা": "or",
   "জিমেইল দিয়ে ঢুকুন": "Sign in with Gmail",
-  "এটা ডেমো। আসল এসএমএস বা জিমেইল যুক্ত নেই।": "This is a demo. Real SMS and Gmail are not connected.",
+  "আসল এসএমএস বা জিমেইল যুক্ত নেই।": "Real SMS and Gmail are not connected.",
   "কোডটা লিখুন": "Enter the code",
-  "ডেমো কোড:": "Demo code:",
+  "যেকোনো ৪ অঙ্কের কোড চলবে।": "Any 4-digit code works.",
   "৪ অঙ্কের কোড": "4-digit code",
   "নিশ্চিত করুন": "Confirm",
   "আবার কোড পাঠান": "Send the code again",
   "নম্বর বদলান": "Change number",
   "লগইন না করেই চালিয়ে যান": "Continue without signing in",
-  "আবার কোড পাঠানো হয়েছে (ডেমো)।": "The code was sent again (demo).",
-  "কোডটা মেলেনি। ডেমো কোড ১২৩৪ লিখুন।": "That code is not right. Enter the demo code 1234.",
+  "আবার কোড পাঠানো হয়েছে।": "The code was sent again.",
   "নম্বরে একটা কোড পাঠানো হয়েছে।": "A code was sent to the number.",
 
   /* Home */
@@ -92,7 +91,8 @@ export const EN: Record<string, string> = {
   "সেভ করা চ্যাট": "Saved chats",
   "ফোনেই জমা থাকে": "Kept on this phone",
   "৭ দিনের আবহাওয়া": "7-day weather",
-  "ডেমো পূর্বাভাস": "Demo forecast",
+  "নমুনা পূর্বাভাস": "Sample forecast",
+  "নমুনা": "Sample",
   "জমির তথ্য দিন": "Add farm details",
   "আমার প্রোফাইল": "My profile",
   "আজকের আবহাওয়া ৩২ ডিগ্রি রোদ": "Today's weather, 32 degrees, sunny",
@@ -239,7 +239,6 @@ export const EN: Record<string, string> = {
 
   /* Result */
   "উত্তর": "Answer",
-  "ডেমো উত্তর": "Demo answer",
   "ধানের বাদামি দাগ রোগ হতে পারে": "This may be brown spot disease",
   "মোটামুটি নিশ্চিত": "Fairly sure",
   "পাতায় বাদামি দাগ আছে, জমিতেও পানি জমে আছে। এই দুটো লক্ষণ বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে কৃষি অফিসে দেখান।":
@@ -256,7 +255,7 @@ export const EN: Record<string, string> = {
   "পানি জমে নেই": "No standing water",
   "যে লক্ষণ মিলেছে": "Signs that match",
   "সতর্কতা": "Caution",
-  "এটা ডেমো উত্তর। এটা দেখে নিশ্চিত করে রোগ বলা যায় না।": "This is a demo answer. It cannot confirm a disease.",
+  "এটা নমুনা উত্তর। এটা দেখে নিশ্চিত করে রোগ বলা যায় না।": "This is a sample answer. It cannot confirm a disease.",
   "কোনো ওষুধ দেওয়ার আগে নিজের এলাকার কৃষি অফিসে জিজ্ঞেস করুন।":
     "Before using any medicine, ask your local agriculture office.",
   "কৃষি অফিসে যোগাযোগ করুন": "Contact the agriculture office",
@@ -280,7 +279,6 @@ export const EN: Record<string, string> = {
   "ধানের কী সমস্যা?": "What is wrong with your rice?",
   "মুখে বলুন, লিখুন বা পাতার ছবি তুলুন।": "Speak, type or take a photo of a leaf.",
   "যেমন বলতে পারেন": "You can say",
-  "আঁকা নমুনা ছবি (ডেমো)": "Drawn sample photo (demo)",
   "থামান": "Stop",
   "শুনুন": "Listen",
   "উত্তর তৈরি হচ্ছে...": "Preparing an answer...",
@@ -293,8 +291,8 @@ export const EN: Record<string, string> = {
   "বন্ধ করুন": "Close",
   "নতুন চ্যাট শুরু করুন": "Start a new chat",
   "সেভ করা সব চ্যাট": "See all saved chats",
-  "ডেমোতে ক্যামেরা খুলবে না। নিচের নমুনা ছবির একটা বেছে নিন।":
-    "The demo does not open the camera. Pick one of the sample photos below.",
+  "এখানে ক্যামেরা খুলবে না। নিচের নমুনা ছবির একটা বেছে নিন।":
+    "The camera does not open here. Pick one of the sample photos below.",
   "একটা নমুনা ছবি বেছে নিন": "Choose a sample photo",
   "ছবি দিলে অ্যাপ আরও দুটো প্রশ্ন করবে।":
     "After you send a photo, the app asks two more questions.",
@@ -364,17 +362,16 @@ export const EN: Record<string, string> = {
   "ঘুরে দেখুন": "Start the tour",
   "কাজ": "Task",
   "কথা বলে প্রশ্ন করুন": "Ask by speaking",
-  "‘কথা বলুন’ ট্যাবে গিয়ে বড় মাইক বাটনে চাপ দিন।":
-    "Open the Talk tab and tap the big mic button.",
+  "হোম স্ক্রিনে গিয়ে বড় মাইক বাটনে চাপ দিন।":
+    "Go to the home screen and tap the big mic button.",
   "‘শুনছি’ লেখা এলে সমস্যা বলুন, অথবা নিচের ঘরে লিখুন।":
     "When you see “Listening”, say your problem, or type it in the box below.",
   "উত্তর আবার শুনতে চাইলে ‘শুনুন’ বাটনে চাপ দিন।":
     "To hear the answer again, tap “Listen”.",
   "কথা বলার স্ক্রিনে যান": "Go to the Talk screen",
   "ধানের পাতার ছবি তুলুন": "Take a photo of a rice leaf",
-  "‘কথা বলুন’ স্ক্রিনে লেখার ঘরের ক্যামেরা আইকনে চাপুন।":
+  "কথা বলুন স্ক্রিনে লেখার ঘরের ক্যামেরা আইকনে চাপুন।":
     "On the Talk screen, tap the camera icon in the text box.",
-  "ডেমোতে একটা নমুনা ছবি বেছে নিন।": "In the demo, pick a sample photo.",
   "দুটো ছোট প্রশ্নের উত্তর দিয়ে ‘পুরো উত্তর দেখুন’ চাপুন।":
     "Answer the two short questions and tap ‘See the full answer’.",
   "জমির কাজ মনে রাখুন": "Keep track of farm work",
@@ -414,26 +411,25 @@ export const EN: Record<string, string> = {
     "Tapping opens your phone dialler. The app will not call by itself.",
   "ডায়ালার খুলুন": "Open dialler",
   "দেখে শেখা": "Learn",
-  "ডেমো: দেখে শেখা": "Demo: learn by watching",
   "একটু থামান": "Pause",
   "চালু করুন": "Play",
-  "ডেমোতে ভিডিওর বদলে ধাপগুলো এক এক করে দেখানো হচ্ছে। আসল ভিডিও পরে যোগ হবে।":
-    "In the demo, the steps are shown one by one instead of a video. Real videos will be added later.",
+  "ভিডিওর বদলে ধাপগুলো এক এক করে দেখানো হচ্ছে। আসল ভিডিও পরে যোগ হবে।":
+    "The steps are shown one by one instead of a video. Real videos will be added later.",
   "কীভাবে কথা বলব?": "How do I speak?",
-  "‘কথা বলুন’ ট্যাবে যান। নিচের মাইকে চাপ দিন, অথবা লেখার ঘরে আপনার সমস্যা লিখুন। ডেমোতে প্রশ্ন আর উত্তর আগে থেকেই ঠিক করা আছে।":
-    "Open the Talk tab. Tap the mic below, or type your problem in the text box. In the demo, the questions and answers are set in advance.",
+  "হোম স্ক্রিনের বড় মাইকে চাপ দিন, অথবা লেখার ঘরে আপনার সমস্যা লিখুন। প্রশ্ন আর উত্তর আগে থেকেই ঠিক করা আছে।":
+    "Tap the big mic on the home screen, or type your problem in the text box. The questions and answers are set in advance.",
   "কীভাবে ছবি দেব?": "How do I send a photo?",
-  "‘কথা বলুন’ স্ক্রিনে লেখার ঘরের ভেতরের ক্যামেরা আইকনে চাপুন। ডেমোতে আসল ক্যামেরা খোলে না, তাই তিনটা নমুনা ছবি দেওয়া আছে।":
-    "On the Talk screen, tap the camera icon inside the text box. The demo does not open a real camera, so three sample photos are provided.",
+  "কথা বলুন স্ক্রিনে লেখার ঘরের ভেতরের ক্যামেরা আইকনে চাপুন। এখানে আসল ক্যামেরা খোলে না, তাই তিনটা নমুনা ছবি দেওয়া আছে।":
+    "On the Talk screen, tap the camera icon inside the text box. The camera does not open here, so three sample photos are provided.",
   "ইন্টারনেট না থাকলে কী চলবে?": "What works without internet?",
   "চাষের নিয়ম, জমির তথ্য আর খরচের খাতা এই ফোনেই থাকে। প্রশ্ন করতে ইন্টারনেট লাগবে।":
     "The farming guides, farm details and expense diary stay on this phone. Asking a question needs internet.",
   "লগইন করতে কী লাগবে?": "What do I need to sign in?",
-  "শুধু মোবাইল নম্বর বা জিমেইল লাগবে। নম্বরে ৪ অঙ্কের কোড যাবে। পাসওয়ার্ড লাগবে না। ডেমোতে কোডটা পর্দাতেই দেখানো হয়।":
-    "Only a mobile number or Gmail. A 4-digit code is sent to the number. No password. In the demo, the code is shown on screen.",
+  "শুধু মোবাইল নম্বর বা জিমেইল লাগবে। নম্বরে ৪ অঙ্কের কোড যাবে। পাসওয়ার্ড লাগবে না। কোডটা পর্দাতেই দেখানো হয়।":
+    "Only a mobile number or Gmail. A 4-digit code is sent to the number. No password. The code is shown on screen.",
   "মুখে বলে সমস্যা জানানো": "Telling your problem by voice",
   "৪৫ সেকেন্ড": "45 seconds",
-  "‘কথা বলুন’ ট্যাবে যান।": "Open the Talk tab.",
+  "হোম স্ক্রিনের বড় মাইকে চাপ দিন।": "Tap the big mic on the home screen.",
   "নিচের মাইক বাটনে চাপ দিন, ‘শুনছি’ লেখা আসবে।":
     "Tap the mic button below and wait for “Listening”.",
   "সমস্যা বললে অ্যাপ এক এক করে প্রশ্ন করবে।": "After you say the problem, the app asks questions one by one.",
@@ -441,7 +437,6 @@ export const EN: Record<string, string> = {
   "পাতার ছবি তুলে উত্তর পান": "Get an answer with a leaf photo",
   "৪০ সেকেন্ড": "40 seconds",
   "কথা বলার স্ক্রিনে ক্যামেরা আইকনে চাপ দিন।": "On the Talk screen, tap the camera icon.",
-  "ডেমোতে নমুনা ছবির একটা বেছে নিন।": "In the demo, choose one of the sample photos.",
   "ধানের বয়স আর জমির পানি, দুটো প্রশ্নের উত্তর দিন।":
     "Answer the two questions about rice age and field water.",
   "‘পুরো উত্তর দেখুন’ চাপুন।": "Tap ‘See the full answer’.",
@@ -528,7 +523,7 @@ export const EN: Record<string, string> = {
 
   /* Weather */
   "আবহাওয়া": "Weather",
-  "আজ থেকে পরের সাত দিনের ডেমো পূর্বাভাস।": "Demo forecast for the next seven days, starting today.",
+  "আজ থেকে পরের সাত দিনের পূর্বাভাস।": "The forecast for the next seven days, starting today.",
   "আপনার জেলা": "Your district",
   "সর্বোচ্চ": "High",
   "সর্বনিম্ন": "Low",
@@ -539,7 +534,6 @@ export const EN: Record<string, string> = {
   "এই সপ্তাহে": "This week",
   "বৃষ্টির দিন": "Rainy days",
   "৭ দিনের পূর্বাভাস": "7-day forecast",
-  "এটা ডেমো পূর্বাভাস।": "This is a demo forecast.",
   "এখানে আসল আবহাওয়ার খবর নেই, শুধু নমুনা। সার বা ওষুধ দেওয়ার মতো কাজের আগে স্থানীয় পূর্বাভাস দেখুন, আর কৃষি অফিসে জিজ্ঞেস করুন।":
     "The real weather service is not connected yet. Before jobs like applying fertilizer or medicine, check the local forecast and ask the agriculture office.",
   "আংশিক মেঘলা": "Partly cloudy",
@@ -571,8 +565,8 @@ export const EN: Record<string, string> = {
   "পরের সাত দিনের বৃষ্টি আর তাপমাত্রা দেখতে এখানে চাপুন।":
     "Tap here to see rain and temperature for the next seven days.",
   "নিচের বাটন দিয়ে এক স্ক্রিন থেকে আরেক স্ক্রিনে যান": "Use the buttons below to move between screens",
-  "হোম, কথা বলুন, আমার জমি আর সাহায্য। যখন খুশি যেকোনোটায় যেতে পারবেন।":
-    "Home, Talk, My farm and Help. You can go to any of them whenever you like.",
+  "হোম, এক্সপার্ট, আমার জমি আর সাহায্য। যখন খুশি যেকোনোটায় যেতে পারবেন।":
+    "Home, Expert, My farm and Help. You can go to any of them whenever you like.",
   "অ্যাপ ঘুরে দেখুন": "App tour",
   "বাদ দিন": "Skip",
   "বুঝেছি": "Got it",
@@ -590,8 +584,84 @@ export const EN: Record<string, string> = {
   "আঁকা নমুনা ছবি": "Drawn sample photo",
   "আঁকা নমুনা পাতা": "Drawn sample leaf",
 
+  /* Expert consultations */
+  "এক্সপার্ট": "Expert",
+  "কৃষি বিশেষজ্ঞের সাথে সরাসরি কথা বলুন।": "Talk directly to an agriculture expert.",
+  "AI-কে জিজ্ঞেস করুন": "Ask the AI",
+  "এখানকার এক্সপার্ট আর পেমেন্ট আসল নয়।":
+    "The experts and the payments here are not real.",
+  "নমুনা এক্সপার্ট ১": "Sample expert 1",
+  "নমুনা এক্সপার্ট ২": "Sample expert 2",
+  "নমুনা এক্সপার্ট ৩": "Sample expert 3",
+  "ধানের রোগ ও পোকা": "Rice diseases and pests",
+  "সার ও মাটি": "Fertilizer and soil",
+  "বীজ ও চারা": "Seed and seedlings",
+  "এখন অনলাইনে": "Online now",
+  "এখন ব্যস্ত": "Busy now",
+  "চ্যাট করুন": "Chat",
+  "অডিও কল": "Call",
+  "প্রতি পরামর্শ: ১০০ টাকা": "Per consultation: 100 taka",
+  "তিনজনই নমুনা। এখানে কোনো আসল বিশেষজ্ঞের নাম বা যোগ্যতা নেই।":
+    "All three are samples. No real expert names or qualifications appear here.",
+  "পরামর্শের খরচ কে দেবে?": "Who will pay for the consultation?",
+  "স্পনসর দেবে (নমুনা এনজিও)": "A sponsor will pay (sample NGO)",
+  "কৃষককে কোনো টাকা দিতে হবে না। খরচটা নমুনা এনজিও দেবে।":
+    "The farmer pays nothing. The sample NGO covers the cost.",
+  "আমি দেব": "I will pay",
+  "প্রতি পরামর্শ ১০০ টাকা।": "100 taka per consultation.",
+  "পেমেন্ট": "Payment",
+  "এখানে আসল টাকা কাটা হবে না। কোনো পিন বা নম্বর দিতে হবে না।":
+    "No real money is taken here. You do not need a PIN or a number.",
+  "পেমেন্ট করুন": "Make the payment",
+  "কোনো আসল ব্যাংক বা মোবাইল ব্যাংক যুক্ত নেই।":
+    "No real bank or mobile bank is connected.",
+  "মোবাইল ব্যাংক": "Mobile banking",
+
+  /* Expert case card and chat */
+  "আপনার কেস এক্সপার্টের কাছে গেছে": "Your case has gone to the expert",
+  "সমস্যা": "Problem",
+  "জমিতে পানি": "Field water",
+  "AI-র ধারণা": "The AI's guess",
+  "ছবি": "Photo",
+  "ধানের পাতায় বাদামি দাগ": "Brown spots on the rice leaf",
+  "জমে আছে": "Standing",
+  "বাদামি দাগ রোগ (মোটামুটি নিশ্চিত)": "Brown spot disease (fairly sure)",
+  "পাঠানো হয়েছে": "Sent",
+  "সব আবার বলতে হবে না। AI আপনার কথা আর ছবির সারাংশ পাঠিয়ে দিয়েছে।":
+    "You do not have to repeat everything. The AI sent your words and a summary of the photo.",
+  "এক্সপার্ট চ্যাট": "Expert chat",
+  "আপনার ছবি আর তথ্য দেখলাম। দাগ আরও ছড়িয়েছে কি না দেখা দরকার। জমির আরেক জায়গা থেকে একটা পাতার ছবি পাঠাতে পারবেন?":
+    "I have seen your photo and the details. We need to check whether the spots have spread. Can you send a photo of a leaf from another part of the field?",
+  "বুঝলাম। জমির আরেক জায়গা থেকে একটা পাতার ছবি পাঠালে আমি মিলিয়ে দেখতে পারব।":
+    "Understood. Send a leaf photo from another part of the field and I can compare.",
+  "ছবিটা দেখলাম। নতুন জায়গাতেও দাগ আছে। জমিতে পানি জমে থাকলে বের করে দিন, আর ভেজা পাতা যতটা পারুন সরিয়ে ফেলুন।":
+    "I looked at the photo. The new spot has the marks too. Drain any standing water and remove as many wet leaves as you can.",
+  "ধন্যবাদ। কৃষি অফিসে একটা পাতা দেখালে আরও নিশ্চিত হওয়া যাবে।":
+    "Thank you. Showing a leaf at the agriculture office will make it more certain.",
+  "এক্সপার্টকে লিখুন...": "Write to the expert...",
+  "এক্সপার্টকে লিখুন": "Write to the expert",
+
+  /* Expert audio call */
+  "কল হচ্ছে...": "Calling...",
+  "মিউট": "Mute",
+  "আনমিউট": "Unmute",
+  "কল শেষ করুন": "End call",
+  "এখানে আসল কল হয় না।": "No real call happens here.",
+
+  /* Sponsor card */
+  "স্পনসরড": "Sponsored",
+  "নমুনা অ্যাগ্রো": "Sample Agro",
+  "নমুনা ছত্রাকনাশক": "Sample fungicide",
+  "উত্তরে ওষুধের কথা থাকলে এখানে স্পনসরের পণ্য দেখানো হয়। এটা বিজ্ঞাপন, উত্তর বদলায় না।":
+    "When the answer mentions medicine, a sponsor's product is shown here. This is an ad and does not change the answer.",
+  "কৃষি অফিসে জিজ্ঞেস করুন": "Ask the agriculture office",
+
   /* Common */
   "ফিরে যান": "Back",
+  "লেখার সাইজ, বলার গতি আর ভাইব্রেশন": "Text size, speaking speed and vibration",
+  "সাধারণ প্রশ্ন": "Common questions",
+  "ছোট প্রশ্নের উত্তরগুলো দিয়ে ‘পুরো উত্তর দেখুন’ চাপুন।":
+    "Answer the short questions and tap ‘See the full answer’.",
   "আজকের আবহাওয়া": "Today's weather",
   "কৃষি অফিস": "Agriculture office",
   "সেচ ও আগাছা": "Irrigation and weeds",

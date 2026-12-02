@@ -40,15 +40,15 @@ export default function Weather({
     <section className="view weather">
       <PhoneHeader title="আবহাওয়া" onBack={onBack} />
       <p className="lede">
-        <Bi bn="আজ থেকে পরের সাত দিনের ডেমো পূর্বাভাস।" />
+        <Bi bn="আজ থেকে পরের সাত দিনের পূর্বাভাস।" />
       </p>
 
       <section
         className="weather-hero"
         aria-label={
           lang === "bn"
-            ? `${placeBn}-এর আজকের ডেমো আবহাওয়া`
-            : `Today's demo weather for ${placeEn}`
+            ? `${placeBn}-এর আজকের আবহাওয়া`
+            : `Today's weather for ${placeEn}`
         }
       >
         <div className="weather-hero__top">
@@ -57,7 +57,7 @@ export default function Weather({
             <Bi bn={placeBn} english={placeEn} inline />
           </span>
           <span className="weather-demo">
-            <Bi bn="ডেমো পূর্বাভাস" inline />
+            <Bi bn="নমুনা পূর্বাভাস" inline />
           </span>
         </div>
 
@@ -119,7 +119,7 @@ export default function Weather({
           <h2 className="panel__title">
             <Bi bn="এই সপ্তাহে" />
           </h2>
-          <span className="weather-mini-pill">{tr(lang, "ডেমো")}</span>
+          <span className="weather-mini-pill">{tr(lang, "নমুনা")}</span>
         </div>
         <p className="weather-summary__text">
           <Bi

@@ -148,7 +148,7 @@ export default function Home({
           />
         </div>
         <h2 className="hero-ask__title">
-          <Bi bn="কথা বলুন, সমাধান শুনুন" />
+          <Bi bn="ধানের কী সমস্যা, বলুন" />
         </h2>
         <p className="hero-ask__hint">
           <Bi bn="মুখে বলুন, লিখুন বা ছবি তুলুন" />
@@ -199,13 +199,13 @@ export default function Home({
             <Bi
               bn={
                 profile.district
-                  ? `${profile.district} · ডেমো`
-                  : "ডেমো পূর্বাভাস"
+                  ? `${profile.district} · পূর্বাভাস`
+                  : "নমুনা পূর্বাভাস"
               }
               english={
                 profile.district
-                  ? `${en(profile.district)} · Demo`
-                  : "Demo forecast"
+                  ? `${en(profile.district)} · Forecast`
+                  : "Sample forecast"
               }
               inline
             />

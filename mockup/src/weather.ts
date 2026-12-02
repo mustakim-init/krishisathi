@@ -26,7 +26,7 @@ type DemoWeather = {
 };
 
 /* Phase 1 has no weather service. These are fixed sample values, labelled
-   "ডেমো" everywhere they appear; the dates follow the device calendar. */
+   "নমুনা" everywhere they appear; the dates follow the device calendar. */
 export const DEMO_WEATHER: DemoWeather = {
   current: {
     temp: 32,

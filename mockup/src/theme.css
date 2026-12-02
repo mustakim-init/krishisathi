@@ -2228,11 +2228,6 @@ m-bottom-sheet {
   font-size: 12.5px;
 }
 
-.talk__top-spacer {
-  flex: none;
-  width: 52px;
-}
-
 .talk__welcome-title {
   font-size: 24px;
   font-weight: 700;
@@ -3463,4 +3458,364 @@ m-bottom-sheet {
 /* One language per label, so the four tabs stay readable. */
 .tabbar {
   --mtrl-navigation-bar-label-text-size: 12px;
+}
+
+/* ---------- Expert tab ---------- */
+
+.view--expert {
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+.expert__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.expert__top > m-button {
+  margin-left: -12px;
+}
+
+.expert__title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.expert__sub {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--mtrl-sys-color-on-surface-variant);
+}
+
+.expert-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--mtrl-sys-color-surface-container);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.expert-note__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  color: var(--mtrl-sys-color-primary);
+}
+
+.expert-note__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.expert-note p {
+  margin: 0;
+}
+
+.expert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--mtrl-sys-color-outline-variant);
+  background: var(--mtrl-sys-color-surface-container-low);
+}
+
+.expert-card.is-busy {
+  background: var(--mtrl-sys-color-surface-container);
+}
+
+.expert-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expert-card__avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--mtrl-sys-color-primary-container);
+  color: var(--mtrl-sys-color-primary);
+}
+
+.expert-card__avatar svg {
+  width: 24px;
+  height: 24px;
+}
+
+.expert-card__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.expert-card__name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.expert-card__topic {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--mtrl-sys-color-on-surface-variant);
+}
+
+.expert-card__status {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--mtrl-sys-color-surface-container-high);
+  color: var(--mtrl-sys-color-on-surface-variant);
+}
+
+.expert-card__status.is-online {
+  background: var(--mtrl-sys-color-primary-container);
+  color: var(--mtrl-sys-color-primary);
+}
+
+.expert-card__fee {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mtrl-sys-color-on-surface-variant);
+}
+
+.expert-card__actions {
+  display: grid;
+  gap: 8px;
+}
+
+.expert-card__actions > m-button,
+.payer > m-button,
+.sponsor > m-button,
+.call__actions > m-button {
+  display: grid;
+}
+
+.payer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sheet-action > m-button {
+  display: grid;
+}
+
+.pay-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--mtrl-sys-color-outline-variant);
+  background: var(--mtrl-sys-color-surface-container-low);
+}
+
+.pay-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--mtrl-sys-color-secondary-container);
+  color: var(--mtrl-sys-color-on-secondary-container);
+}
+
+.pay-card__label {
+  font-weight: 600;
+}
+
+/* ---------- Expert chat: case handoff card ---------- */
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--mtrl-sys-color-secondary-container);
+  color: var(--mtrl-sys-color-on-secondary-container);
+}
+
+.case-card__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.case-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.case-card__row {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.case-card__row dt {
+  flex: none;
+  min-width: 88px;
+  opacity: 0.85;
+}
+
+.case-card__row dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.case-card__note {
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+/* ---------- Expert audio call ---------- */
+
+.view--call {
+  padding: 8px 20px 28px;
+}
+
+.call__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.call__body {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.call__avatar {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--mtrl-sys-color-primary-container);
+  color: var(--mtrl-sys-color-primary);
+}
+
+.call__avatar svg {
+  width: 46px;
+  height: 46px;
+}
+
+.call__title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.call__name {
+  font-size: 15px;
+  color: var(--mtrl-sys-color-on-surface-variant);
+}
+
+.call__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mtrl-sys-color-primary);
+}
+
+.call__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mtrl-sys-color-primary);
+  animation: call-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes call-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.call__timer {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.call__note {
+  margin-top: 6px;
+}
+
+.call__actions {
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- Sponsor card on the answer screen ---------- */
+
+.sponsor {
+  gap: 8px;
+}
+
+.sponsor__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sponsor__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: var(--mtrl-sys-color-tertiary-container);
+  color: var(--mtrl-sys-color-on-tertiary-container);
+}
+
+.sponsor__company {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sponsor__product {
+  font-size: 16px;
+  font-weight: 600;
 }

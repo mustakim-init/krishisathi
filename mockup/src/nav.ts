@@ -1,4 +1,4 @@
-export type Tab = "home" | "talk" | "farm" | "help";
+export type Tab = "home" | "expert" | "farm" | "help";
 
 export type Screen =
   | "onboarding"
@@ -11,15 +11,21 @@ export type Screen =
   | "result"
   | "guides"
   | "guide"
-  | "settings";
+  | "settings"
+  | "talk"
+  | "expertChat"
+  | "expertCall";
 
-export const TAB_SCREENS: readonly Tab[] = ["home", "talk", "farm", "help"];
+export const TAB_SCREENS: readonly Tab[] = ["home", "expert", "farm", "help"];
 
 export const SCREENS: readonly Screen[] = [
   "onboarding",
   "login",
   "setup",
   "home",
+  "expert",
+  "expertChat",
+  "expertCall",
   "talk",
   "result",
   "farm",

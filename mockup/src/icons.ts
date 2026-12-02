@@ -24,6 +24,24 @@ export const ICONS = {
   help: wrap(
     `<circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.6 2.5c-.7.3-1 .9-1 1.6v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>`,
   ),
+  info: wrap(
+    `<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/>`,
+  ),
+  headset: wrap(
+    `<path d="M4.5 13.5v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3" y="12" width="4.2" height="6.5" rx="2"/><rect x="16.8" y="12" width="4.2" height="6.5" rx="2"/><path d="M19 18.5v.4a2.6 2.6 0 0 1-2.6 2.6H13"/>`,
+  ),
+  chat: wrap(
+    `<path d="M20.5 11.8a8.2 8.2 0 0 1-12 7.2L4 20.5l1.4-4.3a8.2 8.2 0 1 1 15.1-4.4Z"/><path d="M8.5 11.5h7M8.5 14.8h4.5"/>`,
+  ),
+  wallet: wrap(
+    `<path d="M4 6.5h12.5a2 2 0 0 1 2 2v1H4a1.5 1.5 0 1 1 0-3Z"/><rect x="3" y="9.5" width="17" height="10" rx="2.5"/><circle cx="16.2" cy="14.5" r="1.1" fill="currentColor" stroke="none"/>`,
+  ),
+  micOff: wrap(
+    `<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 10.2 5.6M12 18v3.5"/><path d="M3 3l18 18"/>`,
+  ),
+  phoneOff: wrap(
+    `<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/><path d="M3 3l18 18"/>`,
+  ),
 
   back: wrap(`<path d="M15 5l-7 7 7 7"/>`),
   chevron: wrap(`<path d="M9 5l7 7-7 7"/>`),

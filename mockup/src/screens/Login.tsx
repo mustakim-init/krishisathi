@@ -6,8 +6,6 @@ import { fromBangla, num } from "../format";
 import type { Auth } from "../auth";
 import { Bi, dual, tr, useLang } from "../i18n";
 
-const DEMO_OTP = "1234";
-
 export default function Login({
   onDone,
   onSkip,
@@ -19,25 +17,18 @@ export default function Login({
   const [stage, setStage] = useState<"phone" | "otp">("phone");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
-  const [error, setError] = useState("");
   const [resent, setResent] = useState(false);
 
   const digits = fromBangla(phone).replace(/\D/g, "");
-  const code = fromBangla(otp).replace(/\D/g, "").slice(0, 4);
 
   /* Demo only: whatever is typed (even nothing) moves on to the code step. */
   const sendCode = () => {
-    setError("");
     setResent(false);
     setStage("otp");
   };
 
+  /* The code is not checked: any code, or none, signs in. */
   const verify = () => {
-    if (code !== DEMO_OTP) {
-      setError("কোডটা মেলেনি। ডেমো কোড ১২৩৪ লিখুন।");
-      return;
-    }
-    setError("");
     onDone({ method: "phone", phone: digits });
   };
 
@@ -81,7 +72,6 @@ export default function Login({
                   placeholder={lang === "bn" ? "০১৭০০০০০০০০" : "01700000000"}
                   onChange={(event) => {
                     setPhone(event.target.value);
-                    setError("");
                   }}
                 />
               </span>
@@ -107,7 +97,7 @@ export default function Login({
             </Button>
 
             <p className="login__demo">
-              <Bi bn="এটা ডেমো। আসল এসএমএস বা জিমেইল যুক্ত নেই।" />
+              <Bi bn="আসল এসএমএস বা জিমেইল যুক্ত নেই।" />
             </p>
           </Card>
         ) : (
@@ -120,18 +110,18 @@ export default function Login({
                 bn={
                   digits
                     ? `+৮৮ ${num("bn", digits.replace(/^0/, ""))} নম্বরে একটা কোড পাঠানো হয়েছে।`
-                    : "আপনার নম্বরে একটা কোড পাঠানো হয়েছে (ডেমো)।"
+                    : "আপনার নম্বরে একটা কোড পাঠানো হয়েছে।"
                 }
                 english={
                   digits
                     ? `A code was sent to +88 ${digits.replace(/^0/, "")}.`
-                    : "A code was sent to your number (demo)."
+                    : "A code was sent to your number."
                 }
               />
             </p>
 
             <div className="login__demo-code">
-              <Bi bn="ডেমো কোড:" inline /> <strong>{num(lang, "1234")}</strong>
+              <Bi bn="যেকোনো ৪ অঙ্কের কোড চলবে।" inline />
             </div>
 
             <label className="setup__field">
@@ -148,20 +138,13 @@ export default function Login({
                 placeholder={num(lang, "1234")}
                 onChange={(event) => {
                   setOtp(event.target.value);
-                  setError("");
                 }}
               />
             </label>
 
             {resent && (
               <p className="fineprint">
-                <Bi bn="আবার কোড পাঠানো হয়েছে (ডেমো)।" />
-              </p>
-            )}
-
-            {error && (
-              <p className="login__error" role="alert">
-                <Bi bn={error} />
+                <Bi bn="আবার কোড পাঠানো হয়েছে।" />
               </p>
             )}
 
@@ -175,7 +158,6 @@ export default function Login({
                 className="login__link"
                 onClick={() => {
                   setOtp("");
-                  setError("");
                   setResent(true);
                 }}
               >
@@ -187,7 +169,6 @@ export default function Login({
                 onClick={() => {
                   setStage("phone");
                   setOtp("");
-                  setError("");
                 }}
               >
                 <Bi bn="নম্বর বদলান" />
