@@ -2,7 +2,7 @@
 
 ## Who we are building for
 
-Our primary users are smallholder rice farmers in Bangladesh who own a basic or mid-range Android phone, speak Bangla comfortably, and are discouraged by text-heavy apps, search bars, and complex menus.
+Our primary users are farmers in Bangladesh who own a basic or mid-range Android phone, speak Bangla comfortably, and are discouraged by text-heavy apps, search bars, and complex menus. We start with smallholder rice farmers. The same people fall into three groups: farmers who already grow crops, people who want to start farming but do not know how, and landowners who lease their land out and want to understand what is happening on it.
 
 From our team's direct observations in rural Bangladesh, farmers already use smartphone apps such as **imo** every day—they recognize familiar icons, faces, and buttons once shown how, and repeat those steps confidently. However, they often get stuck when an app expects them to type in a search bar, read nested menus, or create an account with an email address and password (many rural phones have no active Google account that the owner remembers).
 
@@ -13,6 +13,9 @@ Around the farmer are the people and organisations that already support them: **
 | **Smallholder farmers** (Primary users) | Grow rice (Aus, Aman, Boro) on small/marginal plots | Fast, spoken Bangla guidance without typing, login walls, or jargon |
 | **NGOs & cooperatives** (Paying sponsors) | Run farmer support & sustainability programs | Scalable, accurate advisory and aggregated field-problem visibility |
 | **Agro-input companies & dealers** | Supply seeds, fertilizers, and crop protection | Responsible product usage, farmer trust, and demand insights |
+| **New and aspiring farmers** (Primary users) | Want to start farming, or have just started | Step-by-step help in plain Bangla, and someone to ask when something goes wrong |
+| **Landowners who lease out land** (Primary users) | Own land that others farm | A simple way to follow the crop and understand problems without being an expert |
+| **Agriculture experts** (Supply side) | Agriculture graduates and advisers who answer farmers | Paid work from consultations, with verified farmers and a steady flow of questions |
 | **Extension officers** | Advise farmers at the upazila/union level | Fewer unnecessary visits for routine issues; clear triage before escalation |
 
 ---
@@ -45,7 +48,8 @@ What we noticed is that most tools give a one-shot answer from a photo or a menu
 2. **Grounded, safe advice:** Answers strictly from verified Bangladeshi sources (BRRI, DAE, BARC, BAMIS) and says plainly when it is not sure, pointing to the local agriculture office instead of guessing.
 3. **Zero-friction, no mandatory sign-in:** Works immediately on install with local-first storage—no email or password wall.
 4. **Whole-season offline companion:** Farm profile, growth-stage reminders, illustrated guides with audio, and an expense diary all work without internet.
-5. **Rice first, expandable by content:** Rice is our starting crop because it is Bangladesh's staple and has strong public documentation. Adding new crops only requires adding verified knowledge-base entries, not rebuilding the app.
+5. **Verified human experts behind the AI (planned):** When the AI is not sure, hard cases go to a real agriculture expert instead of a guess. The AI does the first triage, so experts spend their time on the cases that need them. This is a plan and is not in the Round 1 prototype.
+6. **Rice first, expandable by content:** Rice is our starting crop because it is Bangladesh's staple and has strong public documentation. Adding new crops only requires adding verified knowledge-base entries, not rebuilding the app.
 
 ## Why now
 

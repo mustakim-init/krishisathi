@@ -1,6 +1,6 @@
 # KrishiSathi (কৃষিসাথী)
 
-A Bangla, voice-first AI companion for smallholder farmers in Bangladesh. You speak what is wrong with your crop, it asks a few short follow-up questions, and it answers out loud in simple Bangla using verified agricultural guidance. We start with rice—the crop most farmers grow—while building the system so new crops can be added through verified content rather than rebuilding the app.
+A Bangla-first, voice-first AI companion for farmers in Bangladesh: people who already farm, people who want to start, and landowners who lease their land out. You speak what is wrong with your crop, it asks a few short follow-up questions, and it answers out loud in simple Bangla using verified agricultural guidance. We start with rice—the crop most farmers grow—while building the system so new crops can be added through verified content rather than rebuilding the app.
 
 | | |
 |---|---|
@@ -22,6 +22,7 @@ Most farming apps assume the user can type in search bars, read nested menus, an
 
 - **Voice-first ask-back diagnosis:** Tap one large mic button and speak in Bangla (or send a leaf photo). Because a photo alone can mislead, the assistant asks up to 3 short follow-up questions (crop age, duration, standing water) before answering out loud in Bangla.
 - **Grounded, safe advice:** Guidance comes strictly from verified Bangladeshi agricultural sources (BRRI, DAE, BARC, BAMIS). When confidence is low or a crop is not covered, KrishiSathi admits it and points the farmer to the local agriculture office instead of guessing.
+- **Talk to a verified agriculture expert (planned, after the build window):** When the AI is not enough, a farmer can book a chat or call with a verified agriculture expert. This is a plan, not part of the Round 1 prototype. See [business and impact](docs/business-and-impact.md).
 - **Offline season companion:** Farmers can save their field profile (locally on the device, no login required), see their crop's growth stage and daily tasks, browse illustrated guides with audio, and keep a simple expense diary (*খরচের খাতা*)—all without an internet connection.
 
 ## How it works (beyond a thin AI wrapper)
@@ -42,7 +43,15 @@ flowchart TD
 
 ## Who it is for and how it pays for itself
 
-Farmers use KrishiSathi **for free**. Organisations that already serve farmers—NGOs, cooperatives, agro-input companies, and mobile operators—fund access through a B2B2C sponsor model. Details and SDG target indicators are in [business and impact](docs/business-and-impact.md).
+Farmers use the core of KrishiSathi (ask, answer, guides, farm diary) **for free**. The money comes from several sources that are kept apart from the advice itself:
+
+1. **Sponsors:** NGOs, cooperatives, agro-input companies and mobile operators that already serve farmers pay to give their farmers access.
+2. **Paid expert consultations:** Farmers (or their sponsor) pay per session to talk to a verified agriculture expert. This creates paid work for agriculture graduates.
+3. **Event-based ads:** One or two ads, shown only after a farmer finishes something (for example, after an answer is complete). Never before or during an answer.
+4. **Labelled product suggestions:** Sponsor products appear only after the verified advice, clearly marked as sponsored, and only where the verified advice already calls for that kind of input.
+5. **Later, a marketplace:** Inputs, seedlings, produce and land listings, with a small commission.
+
+All of these are plans. The Round 1 prototype shows none of them. Details, guardrails and the order we will build them in are in [business and impact](docs/business-and-impact.md).
 
 ## What already exists
 
@@ -118,8 +127,9 @@ Advice in the app comes only from public Bangladeshi agriculture guidance: the B
 
 - The Round 1 submission is a scripted prototype. It does not diagnose anything and does not use a real camera or microphone.
 - The Android app will be built during the competition's 10-day window and is not yet released.
-- It answers in Bangla only and starts with rice; for any crop without verified guidance, it states so and points to the local agriculture office.
+- The app is Bangla-first. The Round 1 prototype also has an English toggle so that judges can read it; the Android app will launch Bangla-first. It starts with rice; for any crop without verified guidance, it states so and points to the local agriculture office.
 - It is not a replacement for an agriculture officer.
+- Expert consultations, ads, sponsored suggestions and the marketplace are plans. None of them is in the Round 1 prototype.
 - Bangla speech recognition and text-to-speech have not been tested widely yet; regional dialects are untested.
 - There are no accuracy numbers yet. Any figures we publish later will come from our own described test set, including failures.
 - The conversation needs internet. Only the guides, calendar, farm profile, diary and history work offline.
