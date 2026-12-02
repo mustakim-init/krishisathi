@@ -1,2 +1,4 @@
 # Keep shell scripts LF so hooks work on Windows checkouts.
 *.sh text eol=lf
+# Git runs the hooks through sh, so they must not pick up CRLF either.
+scripts/hooks/* text eol=lf

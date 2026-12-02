@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Stops a commit message from crediting an AI agent.
+#
+# GitHub adds every name in a "Co-authored-by:" trailer to the repository's
+# Contributors list, so an AI assistant named there shows up as a team member.
+# An "Assisted-by:" line is allowed by GIT_WORKFLOW.md and does not count as a
+# contributor, so it is not blocked.
+set -e
+msg_file="$1"
+[ -n "$msg_file" ] || exit 0
+
+trailer=$(grep -nEi '^[[:space:]]*(co-authored-by|co-developed-by|written-by|generated-by)[[:space:]]*:.*(codebuff|freebuff|claude|anthropic|cursor|copilot|opencode|chatgpt|openai|gpt|gemini|devin|cline|aider|windsurf|qwen|llama)' "$msg_file" || true)
+banner=$(grep -nEi '(generated|created|written)[[:space:]]+with[[:space:]]+(codebuff|freebuff|claude|cursor|copilot|chatgpt|opencode|gemini)' "$msg_file" || true)
+
+if [ -n "$trailer$banner" ]; then
+  echo "BLOCKED: this commit message credits an AI agent."
+  echo "$trailer$banner"
+  echo ""
+  echo "Delete those lines. A Co-authored-by trailer naming a bot puts it in"
+  echo "the GitHub Contributors list. Say what changed, not which tool helped;"
+  echo "AI tools are disclosed in README.md. An Assisted-by line is fine."
+  exit 1
+fi
+exit 0
