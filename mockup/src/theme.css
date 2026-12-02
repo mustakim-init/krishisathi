@@ -337,15 +337,56 @@ p {
   }
 }
 
-.view__header {
+/* Screens without the tab bar are left only through their back button, so the
+   button stays pinned on its own while the title and content scroll under it. */
+.view__bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  height: 56px;
+  margin-bottom: -12px;
+  pointer-events: none;
 }
 
-.view__header > m-button {
+.view__bar > m-button {
   margin-left: -12px;
+  pointer-events: auto;
+}
+
+.view__bar.is-stuck > m-button {
+  position: relative;
+}
+
+/* The round surface stays smaller than the 56px touch target, and is soft
+   enough that the page behind it remains readable. */
+.view__bar.is-stuck > m-button::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mtrl-sys-color-surface) 55%, transparent);
+  box-shadow: 0 2px 8px -4px rgba(20, 32, 26, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Once it floats over the content, the button shrinks to a round arrow. */
+.view__bar.is-stuck > m-button::part(button) {
+  width: 56px;
+  height: 56px;
+  min-width: 0;
+  padding: 0;
+  /* The hidden label still adds an 8px gap, shifting the arrow left. */
+  gap: 0;
+}
+
+/* The chevron's ink sits half a pixel left of its box; nudge it so it looks
+   centred inside the round surface. */
+.view__bar.is-stuck > m-button::part(icon) {
+  transform: translateX(0.5px);
 }
 
 .view__title {
