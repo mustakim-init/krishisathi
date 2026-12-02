@@ -50,12 +50,13 @@ Farmers use the core of KrishiSathi (ask, answer, guides, farm diary) **for free
 3. **Event-based ads:** One or two ads, shown only after a farmer finishes something (for example, after an answer is complete). Never before or during an answer.
 4. **Labelled product suggestions:** Sponsor products appear only after the verified advice, clearly marked as sponsored, and only where the verified advice already calls for that kind of input.
 5. **Later, a marketplace:** Inputs, seedlings, produce and land listings, with a small commission.
+6. **Later, paid extras:** Optional extras such as more photo diagnoses or a priority expert queue. The advice itself is never behind the payment.
 
-All of these are plans. The Round 1 prototype shows none of them. Details, guardrails and the order we will build them in are in [business and impact](docs/business-and-impact.md).
+All of these are plans. The Round 1 prototype shows scripted, clearly labelled previews of three of them: the sponsored-access sheet, the consultation payment sheet, and one sample product suggestion after an answer. Ads and the marketplace are not in it. Details, guardrails and the order we will build them in are in [business and impact](docs/business-and-impact.md).
 
 ## What already exists
 
-Several tools already serve Bangladeshi farmers, including Dr. Chashi, BRRI's *ধান সুরক্ষা*, Crops Doctor, GP Krishi Sheba, Krishi Desk, Digital Khamari, and KrishokBondhu. We compared each one and explained our differentiation in [market and competition](docs/market-and-competition.md).
+Several tools already serve Bangladeshi farmers, including Dr. Chashi, BRRI's *ধান সুরক্ষা*, Crops Doctor, GP Krishi Sheba, iFarmer, Syngenta's CENTRIGO, Krishi Desk, Digital Khamari, and KrishokBondhu. We compared each one and explained our differentiation in [market and competition](docs/market-and-competition.md).
 
 ## The goal behind it
 
@@ -129,7 +130,7 @@ Advice in the app comes only from public Bangladeshi agriculture guidance: the B
 - The Android app will be built during the competition's 10-day window and is not yet released.
 - The app is Bangla-first. The Round 1 prototype also has an English toggle so that judges can read it; the Android app will launch Bangla-first. It starts with rice; for any crop without verified guidance, it states so and points to the local agriculture office.
 - It is not a replacement for an agriculture officer.
-- Expert consultations, ads, sponsored suggestions and the marketplace are plans. None of them is in the Round 1 prototype.
+- Expert consultations, ads, sponsored suggestions, paid extras and the marketplace are plans, not revenue. The prototype shows scripted and labelled versions of sponsored access, consultation payment and one product suggestion. It does not show ads, paid extras or a marketplace, and no money moves anywhere.
 - Bangla speech recognition and text-to-speech have not been tested widely yet; regional dialects are untested.
 - There are no accuracy numbers yet. Any figures we publish later will come from our own described test set, including failures.
 - The conversation needs internet. Only the guides, calendar, farm profile, diary and history work offline.
