@@ -64,6 +64,7 @@ export default function App() {
   const [auth, setAuth] = useState<Auth | null>(readAuth);
   const [setupReturn, setSetupReturn] = useState<SetupReturn>("home");
   const [openConversationId, setOpenConversationId] = useState<string | null>(null);
+  const [answerConversationId, setAnswerConversationId] = useState<string | null>(null);
   const [startWithPhoto, setStartWithPhoto] = useState(false);
   const [navStack, setNavStack] = useState<Screen[]>([]);
   const [expertId, setExpertId] = useState<ExpertId>(EXPERTS[0].id);
@@ -224,8 +225,9 @@ export default function App() {
           {screen === "expertCall" && <ExpertCall expert={expert} onEnd={() => goBack("expert")} />}
           {screen === "talk" && (
             <Talk
-              onResult={(next) => {
+              onResult={(next, id) => {
                 setAnswers(next);
+                setAnswerConversationId(id);
                 go("result");
               }}
               onBack={() => goBack("home")}
@@ -239,8 +241,15 @@ export default function App() {
               answers={answers}
               onAsk={() => go("talk")}
               onHelp={() => go("help")}
+              onExpert={() => go("expert")}
               onRetake={openPhotoChat}
-              onBack={() => goBack("talk")}
+              onBack={() => {
+                /* Back returns to the transcript that produced this answer,
+                   not to an empty chat. */
+                setStartWithPhoto(false);
+                setOpenConversationId(answerConversationId);
+                goBack("talk");
+              }}
             />
           )}
           {screen === "farm" && (

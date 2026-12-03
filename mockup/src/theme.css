@@ -784,6 +784,11 @@ p {
   gap: 8px;
 }
 
+.actions__note {
+  margin: -2px 0 4px;
+  text-align: center;
+}
+
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;

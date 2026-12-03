@@ -37,7 +37,7 @@ export default function Talk({
   startWithPhoto,
   onIntentUsed,
 }: {
-  onResult: (answers: CaseAnswers) => void;
+  onResult: (answers: CaseAnswers, conversationId: string) => void;
   onBack: () => void;
   openConversationId?: string | null;
   startWithPhoto?: boolean;
@@ -427,7 +427,7 @@ export default function Talk({
 
         {step === 3 && phase === "idle" && messages.length > 0 && (
           <div className="talk__chips talk__chips--inline">
-            <Button variant="filled" size="m" onClick={() => onResult(answers)}>
+            <Button variant="filled" size="m" onClick={() => onResult(answers, conversationId)}>
               {dual(lang, "পুরো উত্তর দেখুন")}
             </Button>
           </div>
@@ -479,7 +479,7 @@ export default function Talk({
               type="button"
               className="composer__action composer__action--send"
               aria-label={tr(lang, "উত্তর দেখুন")}
-              onClick={() => onResult(answers)}
+              onClick={() => onResult(answers, conversationId)}
             >
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.check }} />
             </button>

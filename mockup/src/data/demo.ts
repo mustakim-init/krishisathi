@@ -50,9 +50,6 @@ export const DEFAULT_ANSWERS: CaseAnswers = { age: "৪৫ দিন", standingW
 export const DEMO_ANSWER = {
   headline: "ধানের বাদামি দাগ রোগ হতে পারে",
   confidence: "মোটামুটি নিশ্চিত",
-  /** The sponsor card is gated on this flag. It is true only while the written
-      answer itself mentions that a medicine may be needed. */
-  medicineMentioned: true,
   summary:
     "পাতায় বাদামি দাগ আর জমিতে পানি জমে থাকার কথা বললেন। দুটোই বাদামি দাগ রোগের সঙ্গে মেলে। নিচের কাজগুলো করুন, আর নিশ্চিত হতে বা বিস্তারিত জানতে কৃষি অফিসে যোগাযোগ করুন।",
 };

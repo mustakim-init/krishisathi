@@ -3,10 +3,9 @@ import { Button } from "material/react";
 import Card from "../components/Card";
 import { ICONS } from "../icons";
 import { PhoneHeader } from "../components/PhoneHeader";
-import { DEMO_ANSWER, type CaseAnswers } from "../data/demo";
+import { type CaseAnswers } from "../data/demo";
 import { playbackMs } from "../settings";
 import { Bi, dual, useLang } from "../i18n";
-
 const SYMPTOMS = [
   "পাতায় গোল গোল বাদামি দাগ",
   "দাগের চারপাশে হালকা হলদে ছোপ",
@@ -24,12 +23,14 @@ export default function Result({
   answers,
   onAsk,
   onHelp,
+  onExpert,
   onRetake,
   onBack,
 }: {
   answers: CaseAnswers;
   onAsk: () => void;
   onHelp: () => void;
+  onExpert: () => void;
   onRetake: () => void;
   onBack: () => void;
 }) {
@@ -127,39 +128,55 @@ export default function Result({
         </ol>
       </Card>
 
-      {DEMO_ANSWER.medicineMentioned && (
-        <Card variant="outlined" className="panel sponsor">
-          <div className="sponsor__head">
-            <span className="sponsor__badge">
-              <Bi bn="স্পনসরড" inline />
-            </span>
-            <span className="sponsor__company">
-              <Bi bn="নমুনা অ্যাগ্রো" inline />
-            </span>
-          </div>
-          <p className="sponsor__product">
-            <Bi bn="নমুনা ছত্রাকনাশক" />
-          </p>
-          <p className="fineprint">
-            <Bi bn="উত্তরে ওষুধের কথা থাকলে এখানে স্পনসরের পণ্য দেখানো হয়। এটা বিজ্ঞাপন, উত্তর বদলায় না।" />
-          </p>
-          <Button variant="text" size="s" icon={ICONS.phone} onClick={onHelp}>
-            {dual(lang, "কৃষি অফিসে জিজ্ঞেস করুন")}
-          </Button>
-        </Card>
-      )}
+      <Card variant="outlined" className="panel">
+        <h2 className="panel__title">
+          <Bi bn="সতর্কতা" />
+        </h2>
+        <p>
+          <Bi bn="নিশ্চিত না হয়ে কোনো ওষুধ স্প্রে করবেন না।" />
+        </p>
+        <p className="fineprint">
+          <Bi bn="ওষুধ লাগলে আগে কৃষি অফিসে জিজ্ঞেস করুন।" />
+        </p>
+      </Card>
 
       <div className="actions">
-        <Button variant="filled" size="m" icon={ICONS.phone} onClick={onHelp}>
-          {dual(lang, "কৃষি অফিসে যোগাযোগ করুন")}
+        <Button variant="filled" size="m" icon={ICONS.headset} onClick={onExpert}>
+          {dual(lang, "এক্সপার্টের সাথে কথা বলুন")}
         </Button>
+        <p className="fineprint actions__note">
+          <Bi bn="এখনই, আপনার ছবি আর কথাগুলো দেখে" />
+        </p>
         <Button variant="outlined" size="m" icon={ICONS.mic} onClick={onAsk}>
           {dual(lang, "আরও প্রশ্ন করুন")}
         </Button>
         <Button variant="outlined" size="m" icon={ICONS.camera} onClick={onRetake}>
           {dual(lang, "আরেকটা ছবি তুলুন")}
         </Button>
+        <Button variant="text" size="m" icon={ICONS.phone} onClick={onHelp}>
+          {dual(lang, "কৃষি অফিসে ফোন করুন (১৬১২৩ / ৩৩৩)")}
+        </Button>
       </div>
+
+      <Card variant="outlined" className="panel sponsor">
+        <div className="sponsor__head">
+          <span className="sponsor__badge">
+            <Bi bn="স্পনসরড" inline />
+          </span>
+          <span className="sponsor__company">
+            <Bi bn="নমুনা অ্যাগ্রো" inline />
+          </span>
+        </div>
+        <p className="sponsor__product">
+          <Bi bn="নমুনা ছত্রাকনাশক" />
+        </p>
+        <p className="fineprint">
+          <Bi bn="এই জায়গায় স্পনসরের বিজ্ঞাপন দেখানো হয়। এটা বিজ্ঞাপন, উত্তর বদলায় না।" />
+        </p>
+        <Button variant="text" size="s" icon={ICONS.phone} onClick={onHelp}>
+          {dual(lang, "কৃষি অফিসে জিজ্ঞেস করুন")}
+        </Button>
+      </Card>
 
       <p className="fineprint saved-note">
         <Bi bn="এই উত্তর আপনার ফোনে সেভ হয়েছে। ইন্টারনেট না থাকলেও দেখতে পাবেন।" />

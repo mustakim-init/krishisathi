@@ -129,6 +129,7 @@ export const EN: Record<string, string> = {
   "খরচের হিসাব শুধু আপনার ফোনেই থাকে। কোথাও পাঠানো হয় না।":
     "Your expenses stay only on this phone. Nothing is sent anywhere.",
   "কত টাকা, সেটা লিখুন।": "Enter the amount in taka.",
+  "টাকার পরিমাণ লিখুন।": "Enter the amount in taka.",
   "ধানের বয়স": "Rice age",
   "দিন": "days",
   "বলা হয়নি": "Not given",
@@ -136,6 +137,7 @@ export const EN: Record<string, string> = {
   "আমার ধানের জমি": "My rice field",
   "তথ্য দেওয়া আছে": "Details added",
   "আগে জমির তথ্য দিন": "First, add your farm details",
+  "আগে আপনার জমির তথ্য দিন": "First, add your farm details",
   "জমির তথ্য দিলে এখানে আপনার আজকের কাজ আর পরামর্শ দেখতে পাবেন।":
     "Add your farm details to see today's tasks and advice here.",
   "আপনার জমির তথ্য দিন": "Add your farm details",
@@ -146,6 +148,8 @@ export const EN: Record<string, string> = {
   /* Farm setup */
   "জমিতে কি চাষ শুরু করেছেন?": "Have you started cultivating?",
   "এখন আপনার জমির যা অবস্থা, সেটা বেছে নিন।":
+    "Pick what is true for your field right now.",
+  "এখন আপনার জমির যে অবস্থা, সেটা বেছে নিন।":
     "Pick what is true for your field right now.",
   "কোন মৌসুম ও কত দিনের ধান?": "Which season, and how old is the rice?",
   "মৌসুম আর ধানের বয়স জানালে অ্যাপ ঠিক সময়ের কাজগুলো দেখাতে পারবে।":
@@ -165,6 +169,7 @@ export const EN: Record<string, string> = {
   "সেচের ব্যবস্থা আছে?": "Do you have irrigation?",
   "হ্যাঁ, আছে": "Yes",
   "বৃষ্টির পানিই ভরসা": "Rain-fed",
+  "বৃষ্টির ওপর নির্ভর": "Rain-fed",
   "সার দিয়েছেন": "Fertilizer used",
   "আপনার নাম": "Your name",
   "যেমন: রহিম মিয়া": "e.g. Rahim Mia",
@@ -290,6 +295,7 @@ export const EN: Record<string, string> = {
   "এখানে ক্যামেরা খুলবে না। নিচের নমুনা ছবির একটা বেছে নিন।":
     "The camera does not open here. Pick one of the sample photos below.",
   "একটা নমুনা ছবি বেছে নিন": "Choose a sample photo",
+  "একটা নমুনা ছবি বেছে নিন।": "Choose a sample photo",
   "ছবি দিলে অ্যাপ আরও দুটো প্রশ্ন করবে।":
     "After you send a photo, the app asks two more questions.",
   "আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে।": "My rice leaves have brown spots.",
@@ -641,12 +647,20 @@ export const EN: Record<string, string> = {
   "কল শেষ করুন": "End call",
   "এখানে আসল কল হয় না।": "No real call happens here.",
 
+  /* Answer screen */
+  "সতর্কতা": "Caution",
+  "নিশ্চিত না হয়ে কোনো ওষুধ স্প্রে করবেন না।": "Do not spray any medicine until you are sure.",
+  "ওষুধ লাগলে আগে কৃষি অফিসে জিজ্ঞেস করুন।": "If a medicine is needed, ask the agriculture office first.",
+  "এক্সপার্টের সাথে কথা বলুন": "Talk to an expert",
+  "এখনই, আপনার ছবি আর কথাগুলো দেখে": "Right now, with your photos and what you told the app",
+  "কৃষি অফিসে ফোন করুন (১৬১২৩ / ৩৩৩)": "Call the agriculture office (16123 / 333)",
+
   /* Sponsor card */
   "স্পনসরড": "Sponsored",
   "নমুনা অ্যাগ্রো": "Sample Agro",
   "নমুনা ছত্রাকনাশক": "Sample fungicide",
-  "উত্তরে ওষুধের কথা থাকলে এখানে স্পনসরের পণ্য দেখানো হয়। এটা বিজ্ঞাপন, উত্তর বদলায় না।":
-    "When the answer mentions medicine, a sponsor's product is shown here. This is an ad and does not change the answer.",
+  "এই জায়গায় স্পনসরের বিজ্ঞাপন দেখানো হয়। এটা বিজ্ঞাপন, উত্তর বদলায় না।":
+    "A sponsor's ad is shown here. It is an ad and does not change the answer.",
   "কৃষি অফিসে জিজ্ঞেস করুন": "Ask the agriculture office",
 
   /* Common */
