@@ -20,9 +20,9 @@ Most farming apps assume the user can type in search bars, read nested menus, an
 
 ## What it does
 
-- **Voice-first ask-back diagnosis:** Tap one large mic button and speak in Bangla (or send a leaf photo). Because a photo alone can mislead, the assistant asks up to 3 short follow-up questions (crop age, duration, standing water) before answering out loud in Bangla.
+- **Voice-first ask-back diagnosis:** Tap one large mic button and speak in Bangla (or send a leaf photo). Because a photo alone can mislead, the assistant asks short follow-up questions until it can name a likely cause or decides it cannot, then answers out loud in Bangla. The model decides what to ask; the pilot caps the number of turns for cost and to avoid tiring the farmer. The prototype shows one two-question path.
 - **Grounded, safe advice:** Guidance comes strictly from verified Bangladeshi agricultural sources (BRRI, DAE, BARC, BAMIS). When confidence is low or a crop is not covered, KrishiSathi admits it and points the farmer to the local agriculture office instead of guessing.
-- **Talk to a verified agriculture expert (planned, after the build window):** When the AI is not enough, a farmer can book a chat or call with a verified agriculture expert. This is a plan, not part of the Round 1 prototype. See [business and impact](docs/business-and-impact.md).
+- **Talk to a verified agriculture expert:** When the AI is not enough, or the farmer wants a person, they can book a chat or call with a verified agriculture expert, and the case summary goes with them so nothing is repeated. The prototype shows scripted, labelled previews of the chat, the call and the payment; real experts and calls come after the build window. See [business and impact](docs/business-and-impact.md).
 - **Offline season companion:** Farmers can save their field profile (locally on the device, no login required), see their crop's growth stage and daily tasks, browse illustrated guides with audio, and keep a simple expense diary (*খরচের খাতা*)—all without an internet connection.
 
 ## How it works (beyond a thin AI wrapper)
@@ -52,7 +52,7 @@ Farmers use the core of KrishiSathi (ask, answer, guides, farm diary) **for free
 5. **Later, a marketplace:** Inputs, seedlings, produce and land listings, with a small commission.
 6. **Later, paid extras:** Optional extras such as more photo diagnoses or a priority expert queue. The advice itself is never behind the payment.
 
-All of these are plans. The Round 1 prototype shows scripted, clearly labelled previews of three of them: the sponsored-access sheet, the consultation payment sheet, and one sample product suggestion after an answer. Ads and the marketplace are not in it. Details, guardrails and the order we will build them in are in [business and impact](docs/business-and-impact.md).
+All of these are plans. The Round 1 prototype shows scripted, clearly labelled previews of three of them: the sponsored-access sheet, the consultation payment sheet, and one sponsor ad placement after an answer. No other ads and no marketplace are in it. Details, guardrails and the order we will build them in are in [business and impact](docs/business-and-impact.md).
 
 ## What already exists
 
@@ -130,7 +130,7 @@ Advice in the app comes only from public Bangladeshi agriculture guidance: the B
 - The Android app will be built during the competition's 10-day window and is not yet released.
 - The app is Bangla-first. The Round 1 prototype also has an English toggle so that judges can read it; the Android app will launch Bangla-first. It starts with rice; for any crop without verified guidance, it states so and points to the local agriculture office.
 - It is not a replacement for an agriculture officer.
-- Expert consultations, ads, sponsored suggestions, paid extras and the marketplace are plans, not revenue. The prototype shows scripted and labelled versions of sponsored access, consultation payment and one product suggestion. It does not show ads, paid extras or a marketplace, and no money moves anywhere.
+- Expert consultations, ads, sponsored suggestions, paid extras and the marketplace are plans, not revenue. The prototype shows scripted and labelled versions of sponsored access, consultation payment and one sponsor ad. It does not show other ads, paid extras or a marketplace, and no money moves anywhere.
 - Bangla speech recognition and text-to-speech have not been tested widely yet; regional dialects are untested.
 - There are no accuracy numbers yet. Any figures we publish later will come from our own described test set, including failures.
 - The conversation needs internet. Only the guides, calendar, farm profile, diary and history work offline.

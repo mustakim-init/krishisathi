@@ -48,11 +48,11 @@ The largest networks, iFarmer and CENTRIGO, are built on credit, inputs and reta
 
 ## Where KrishiSathi fits
 
-1. **Ask-back conversation:** Holds a short spoken Bangla dialogue (up to 3 targeted follow-up questions) before concluding.
+1. **Ask-back conversation:** Holds a short spoken Bangla dialogue before concluding. The model chooses the follow-up questions and stops when it can name a likely cause or decides it cannot; the pilot caps the number of turns.
 2. **Grounded, safe advice:** Answers strictly from verified Bangladeshi sources (BRRI, DAE, BARC, BAMIS) and says plainly when it is not sure, pointing to the local agriculture office instead of guessing.
 3. **Zero-friction, no mandatory sign-in:** Works immediately on install with local-first storage—no email or password wall.
 4. **Whole-season offline companion:** Farm profile, growth-stage reminders, illustrated guides with audio, and an expense diary all work without internet.
-5. **Verified human experts behind the AI (planned):** When the AI is not sure, hard cases go to a real agriculture expert instead of a guess. The AI does the first triage, so experts spend their time on the cases that need them. This is a plan and is not in the Round 1 prototype.
+5. **Verified human experts behind the AI:** When the AI is not enough, hard cases go to a real agriculture expert instead of a guess. The AI does the first triage, so experts spend their time on the cases that need them. The prototype shows scripted previews of the chat, call and payment; real experts and calls come after the build window.
 6. **Rice first, expandable by content:** Rice is our starting crop because it is Bangladesh's staple and has strong public documentation. Adding new crops only requires adding verified knowledge-base entries, not rebuilding the app.
 
 ## Why now

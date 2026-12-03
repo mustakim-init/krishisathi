@@ -8,7 +8,7 @@
 
 Everyone gets the core of KrishiSathi for free: asking by voice, text or photo, the answer, the farming guides and the farm diary. Revenue comes from the sources below. None of them is allowed to change the advice itself.
 
-> Status: every revenue stream in this document is a plan; no revenue has been earned or measured. The Round 1 prototype is a scripted demo. It shows three of the streams in this table: the sponsored-access sheet ("প্রোগ্রামের কোটা থেকে"), the consultation payment sheet, and one labelled sample product suggestion after an answer. It shows no ads and no marketplace. Nothing is sent anywhere and no real money moves.
+> Status: every revenue stream in this document is a plan; no revenue has been earned or measured. The Round 1 prototype is a scripted demo. It shows three of the streams in this table: the sponsored-access sheet ("প্রোগ্রামের কোটা থেকে"), the consultation payment sheet, and one labelled sponsor ad after an answer. That card is the ad placement from stream 3, not an advice-linked product suggestion (stream 4). It shows no other ads and no marketplace. Nothing is sent anywhere and no real money moves.
 
 ---
 
@@ -50,6 +50,8 @@ KrishiSathi's promise is advice from verified sources and fewer unnecessary chem
 5. A farmer can always tap "ask the agriculture office" next to a suggestion.
 6. Sponsors can pay for a place on the screen. They cannot pay for a better diagnosis.
 7. A paid extra can never unlock better or faster advice. Diagnosis, the answer and the safety steps are the same for a farmer who pays nothing.
+
+The prototype's sponsored card is the ad placement from stream 3, so it appears after every answer and carries a general product line, never a dose or an instruction. Advice-linked product suggestions (stream 4) follow rule 2 and are not in the prototype.
 
 ---
 
