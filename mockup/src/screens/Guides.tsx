@@ -94,18 +94,6 @@ export default function Guides({ onTalk, onBack }: { onTalk: () => void; onBack:
     <section className="view">
       <PhoneHeader title="চাষের নিয়ম" onBack={onBack} />
 
-      <div className="offline">
-        <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.offline }} />
-        <div>
-          <p className="offline__title">
-            <Bi bn="নেট ছাড়াও দেখা যাবে" />
-          </p>
-          <p className="offline__sub">
-            <Bi bn="ইন্টারনেট না থাকলেও পড়তে আর শুনতে পারবেন।" />
-          </p>
-        </div>
-      </div>
-
       <p className="lede">
         <Bi bn="ধান চাষের ছয়টা ধাপ। যেটায় চাপ দেবেন, তার কাজগুলো দেখতে পাবেন।" />
       </p>
@@ -156,6 +144,18 @@ export default function Guides({ onTalk, onBack }: { onTalk: () => void; onBack:
             </Card>
           );
         })}
+      </div>
+
+      <div className="offline">
+        <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS.offline }} />
+        <div>
+          <p className="offline__title">
+            <Bi bn="নেট ছাড়াও দেখা যাবে" />
+          </p>
+          <p className="offline__sub">
+            <Bi bn="ইন্টারনেট না থাকলেও পড়তে আর শুনতে পারবেন।" />
+          </p>
+        </div>
       </div>
 
       <Card variant="outlined" className="panel panel--cta">
