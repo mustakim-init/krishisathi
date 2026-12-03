@@ -582,8 +582,6 @@ export const EN: Record<string, string> = {
   "এক্সপার্ট": "Expert",
   "কৃষি বিশেষজ্ঞের সাথে সরাসরি কথা বলুন।": "Talk directly to an agriculture expert.",
   "AI-কে জিজ্ঞেস করুন": "Ask the AI",
-  "এখানকার এক্সপার্ট আর পেমেন্ট আসল নয়।":
-    "The experts and the payments here are not real.",
   "নমুনা এক্সপার্ট ১": "Sample expert 1",
   "নমুনা এক্সপার্ট ২": "Sample expert 2",
   "নমুনা এক্সপার্ট ৩": "Sample expert 3",

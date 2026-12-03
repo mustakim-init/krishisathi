@@ -5,7 +5,6 @@ import Overlay from "../components/Overlay";
 import {
   CONSULT_FEE,
   EXPERTS,
-  EXPERT_BANNER,
   PAYMENT,
   WHO_PAYS,
   type ExpertId,
@@ -48,17 +47,6 @@ export default function Expert({
           {dual(lang, "AI-কে জিজ্ঞেস করুন")}
         </Button>
       </header>
-
-      <div className="expert-note" role="note">
-        <span
-          className="expert-note__icon"
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: ICONS.info }}
-        />
-        <p>
-          <Bi bn={EXPERT_BANNER} />
-        </p>
-      </div>
 
       <div className="expert-list">
         {EXPERTS.map((expert) => (

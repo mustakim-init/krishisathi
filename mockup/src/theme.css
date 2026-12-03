@@ -3524,37 +3524,6 @@ m-bottom-sheet {
   color: var(--mtrl-sys-color-on-surface-variant);
 }
 
-.expert-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--mtrl-sys-color-surface-container);
-  color: var(--mtrl-sys-color-on-surface-variant);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.expert-note__icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  display: grid;
-  place-items: center;
-  color: var(--mtrl-sys-color-primary);
-}
-
-.expert-note__icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.expert-note p {
-  margin: 0;
-}
-
 .expert-list {
   display: flex;
   flex-direction: column;

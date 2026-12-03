@@ -36,8 +36,6 @@ export const EXPERTS: ReadonlyArray<Expert> = [
   },
 ];
 
-export const EXPERT_BANNER = "এখানকার এক্সপার্ট আর পেমেন্ট আসল নয়।";
-
 export const CONSULT_FEE = "প্রতি পরামর্শ: ১০০ টাকা";
 
 export const WHO_PAYS = {
