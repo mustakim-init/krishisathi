@@ -183,7 +183,7 @@ BDT 35 a month is a third of our assumed fee, not a published market price. We u
 | Flagship model, fewer conversations | 3 | 9.05 | −9,675 | about 1,940 |
 | Flash-Lite model, today's usage | 6 | 2.31 | +4,440 | about 820 |
 | Flash-Lite model, lean prompts | 6 | 0.96 | +12,540 | about 615 |
-| Flash-Lite model, lean prompts, fewer conversations | 3 | 0.96 | +15,420 | about 565 |
+| Flash-Lite model, lean prompts, fewer conversations | 3 | 0.96 | +14,595 | about 578 |
 
 At BDT 35 the fee alone does not decide the outcome; the model tier does. The flagship model at BDT 9.05 loses money at every size, so at that fee we cannot stay on the flagship model. A Flash-Lite model at BDT 2.31 still earns money at today's usage, and lean prompts earn more. The catch is that we have not yet shown a smaller model answers Bangla voice questions over a leaf photo well enough. That is a build-window test, not a claim.
 
