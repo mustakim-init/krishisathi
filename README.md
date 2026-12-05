@@ -1,16 +1,32 @@
 # KrishiSathi (কৃষিসাথী)
 
+<p align="center">
+  <img src="docs/images/app-icon.png" width="112" alt="KrishiSathi app icon" />
+</p>
+
 A Bangla-first, voice-first AI companion for farmers in Bangladesh: people who already farm, people who want to start, and landowners who lease their land out. You speak what is wrong with your crop, it asks a few short follow-up questions, and it answers out loud in simple Bangla using verified agricultural guidance. We start with rice—the crop most farmers grow—while building the system so new crops can be added through verified content rather than rebuilding the app.
 
 | | |
 |---|---|
+| **Team** | Team Digonto — four undergraduate students from BRAC University |
 | **Track** | Agriculture — Aethermind 2026, BUCC, BRAC University |
-| **Team** | Four undergraduate students from BRAC University |
 | **UN SDG** | Target 2.4 (primary), Target 2.3 (secondary) |
 | **First crop** | Rice (আউশ, আমন, বোরো) — starting point, not the boundary |
 | **Status** | Round 1: static clickable prototype (`mockup/`). The Android app will be built during the Dec 11–20, 2026 build window. |
 | **Live prototype** | [krishisathi-three.vercel.app](https://krishisathi-three.vercel.app) — the clickable Round 1 prototype, running on scripted demo data |
+| **Pitch video** | [KrishiSathi — Bangla Voice AI for Rice Farmers](https://youtu.be/3QNPAxUleDw) — English narration, with the farmer's line in Bangla |
+| **Pitch deck** | [KrishiSathi-Deck.pdf](https://drive.google.com/file/d/1P-xMNt_gJc93HFAWCf2F_5aJZyozkxMF/view) |
 | **License** | MIT |
+
+## What the prototype looks like
+
+| Home | Ask by voice | Answer |
+|---|---|---|
+| ![Home screen with one large microphone button and today's farm summary](docs/images/home.png) | ![The farmer's Bangla question and two short follow-up questions](docs/images/talk.png) | ![Answer screen with the likely cause, cited steps and an expert option](docs/images/result.png) |
+| **Verified experts** | **Offline guides** | |
+| ![Expert list with chat and call buttons for each sample expert](docs/images/expert.png) | ![Rice season guide with expandable stages and a listen button](docs/images/guides.png) | |
+
+Every screen above is the scripted Round 1 prototype and carries the **ডেমো** badge. The questions, answers and experts are demo content, not real diagnoses or real people.
 
 ## Why we built it
 
@@ -94,12 +110,14 @@ This is the full list of AI tools used on this project. Nothing is hidden from t
 |---|---|---|
 | Claude (Anthropic) | Research, planning, drafting documents | Draft output is read and corrected by a team member before it is committed |
 | ChatGPT (OpenAI) | Brainstorming, drafting documents | Draft output is read and corrected by a team member before it is committed |
-| OpenCode with DeepSeek V4.1 Flash Free | Coding assistant: repository setup, writing and editing project documentation | Draft output is read and corrected by a team member before it is committed |
+| OpenCode with DeepSeek V4.1 Flash Free | Coding assistant: repository setup, writing and editing project documentation, and building the pitch video's React components | Draft output is read and corrected by a team member before it is committed |
 | Codebuff (Freebuff) | Coding assistant: building the Round 1 prototype, editing the README and preparing commits | Draft output is read and corrected by a team member before it is committed |
+| ElevenLabs | AI voiceover for the Round 1 pitch video, read from our own script | The voice is our English narration only; the farmer's Bangla line is our own recording. The end card labels the narration "Voiceover: ElevenLabs AI voice" |
+| Whisper (`whisper.cpp`, `base.en`) | Timing the burned-in captions of the pitch video against our own narration | Run once, offline, on audio we recorded; it did not write or change any wording |
 
-Speech recognition and text-to-speech models have not been chosen yet. Any voice model selected in Phase 2 will be listed here with its licence and cost.
+Speech recognition and text-to-speech models for the app have not been chosen yet. Any voice model selected in Phase 2 will be listed here with its licence and cost.
 
-No images or video have been made with AI. If we use any later, they will carry a visible label saying so.
+The Round 1 pitch video uses an ElevenLabs AI voiceover, labelled on screen in its end card. We wrote the script, and the AI voice only reads it. Nothing in the film is filmed or generated footage: every frame is drawn in code with Remotion, and the device is our own prototype rebuilt as React components at its real 390 × 844, so the interface inside it animates. The one photograph in it is a stock picture of a farmer, used to stand for the demo farmer rather than to show a real customer. We have not generated any images or video footage with AI. Any that we add later will carry a visible label saying so.
 
 ## Open-source libraries
 
@@ -115,6 +133,17 @@ Everything the Round 1 prototype uses, with its licence:
 | [Hind Siliguri](https://fonts.google.com/specimen/Hind+Siliguri), Indian Type Foundry | 400, 600, 700 | SIL Open Font License 1.1 | The Bangla typeface, stored in `mockup/public/fonts/` together with its licence file |
 
 Every library added to the Android app in Phase 2 will be listed here in the same way.
+
+The pitch video is built with its own small set of libraries:
+
+| Library | Licence | What it does here |
+|---|---|---|
+| [Remotion](https://remotion.dev) | Remotion licence — free for individuals; a paid company licence is needed above three employees | Draws every frame of the pitch video from React components |
+| [Fraunces](https://fonts.google.com/specimen/Fraunces) | SIL Open Font License 1.1 | Display typeface in the pitch video |
+| [Hind Siliguri](https://fonts.google.com/specimen/Hind+Siliguri) | SIL Open Font License 1.1 | Bangla and Latin text in the video, the same files the prototype uses |
+| [FFmpeg](https://ffmpeg.org) | LGPL-2.1-or-later or GPL-2.0-or-later, depending on the build | Mixes the voice files and writes the final MP4 |
+
+The phone in the video is not a 3D model and not a screenshot: every screen on it is our own prototype rebuilt as React components at its 390 × 844, inside a drawn device frame, which is why the interface animates.
 
 ## Datasets
 
