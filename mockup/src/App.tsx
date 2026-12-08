@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavigationBar, NavigationBarItem } from "material/react";
 import { ICONS } from "./icons";
 import { isTab, SCREENS, type Screen } from "./nav";
@@ -46,16 +46,42 @@ function writeFlag(key: string): void {
   }
 }
 
-function initialScreen(): Screen {
-  const hash = window.location.hash.slice(1) as Screen;
-  if (SCREENS.includes(hash)) return hash;
-  return readFlag(ONBOARDED_KEY) ? "home" : "onboarding";
+/* Navigation rides on the browser History API. Every screen change pushes an
+   entry that carries the screen and its depth, so the browser back button (and
+   the Android back gesture) walks the same stack as the in-app back arrows.
+   Without this the mockup only ever replaced the current entry and a single
+   back press left the prototype for good. */
+type Entry = { krishi: true; screen: Screen; depth: number };
+
+function entry(screen: Screen, depth: number): Entry {
+  return { krishi: true, screen, depth };
 }
+
+function readEntry(value: unknown): Entry | null {
+  if (!value || typeof value !== "object") return null;
+  const candidate = value as Partial<Entry>;
+  if (candidate.krishi !== true) return null;
+  if (!SCREENS.includes(candidate.screen as Screen)) return null;
+  return entry(candidate.screen as Screen, typeof candidate.depth === "number" ? candidate.depth : 0);
+}
+
+function screenFromHash(): Screen | null {
+  const hash = window.location.hash.slice(1) as Screen;
+  return SCREENS.includes(hash) ? hash : null;
+}
+
+function initialScreen(): Screen {
+  return screenFromHash() ?? (readFlag(ONBOARDED_KEY) ? "home" : "onboarding");
+}
+
+type CloseableSheet = HTMLElement & { close?: () => void };
 
 type SetupReturn = "home" | "farm" | "settings" | "profile";
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>(initialScreen);
+  const depth = useRef(0);
+  const shown = useRef<Screen>(screen);
   const [lang, setLang] = useState<Lang>(readLang);
   const [tour, setTour] = useState(false);
   const [textSize, setTextSize] = useState<TextSize>(readTextSize);
@@ -66,32 +92,39 @@ export default function App() {
   const [openConversationId, setOpenConversationId] = useState<string | null>(null);
   const [answerConversationId, setAnswerConversationId] = useState<string | null>(null);
   const [startWithPhoto, setStartWithPhoto] = useState(false);
-  const [navStack, setNavStack] = useState<Screen[]>([]);
   const [expertId, setExpertId] = useState<ExpertId>(EXPERTS[0].id);
 
-  const replace = (next: Screen) => {
-    setScreen(next);
-    window.history.replaceState(null, "", `#${next}`);
+  const write = (next: Screen, mode: "push" | "replace", nextDepth: number) => {
+    const state = entry(next, nextDepth);
+    const url = `#${next}`;
+    if (mode === "push") window.history.pushState(state, "", url);
+    else window.history.replaceState(state, "", url);
+    depth.current = nextDepth;
   };
 
   const go = (next: Screen) => {
     if (next === screen) return;
-    // Root tabs are not back targets; every nested screen returns to its opener.
-    if (!(isTab(screen) && isTab(next))) {
-      setNavStack((stack) => [...stack, screen]);
-    }
-    replace(next);
+    // Tabs sit beside each other, so switching tabs replaces the entry.
+    // Back from a nested screen still returns to the tab it was opened from.
+    const acrossTabs = isTab(screen) && isTab(next);
+    write(next, acrossTabs ? "replace" : "push", acrossTabs ? depth.current : depth.current + 1);
+    setScreen(next);
   };
 
   const goBack = (fallback: Screen) => {
-    const previous = navStack[navStack.length - 1] ?? fallback;
-    setNavStack((stack) => stack.slice(0, -1));
-    replace(previous);
+    // With a real entry behind us the browser restores it through popstate;
+    // a deep link has nothing behind it, so fall back in place.
+    if (depth.current > 0) {
+      window.history.back();
+      return;
+    }
+    write(fallback, "replace", 0);
+    setScreen(fallback);
   };
 
   const resetTo = (next: Screen) => {
-    setNavStack([]);
-    replace(next);
+    write(next, "replace", 0);
+    setScreen(next);
   };
 
   const startTour = () => {
@@ -101,7 +134,7 @@ export default function App() {
 
   const openSetup = (from: SetupReturn) => {
     setSetupReturn(from);
-    replace("setup");
+    go("setup");
   };
 
   const finishOnboarding = () => {
@@ -129,7 +162,8 @@ export default function App() {
   const finishSetup = (next: FarmProfile) => {
     writeProfile(next);
     setProfile(next);
-    replace(setupReturn);
+    // The form replaced itself with its opener, so back does not reopen it.
+    goBack(setupReturn);
   };
 
   const openSavedConversation = (id: string) => {
@@ -169,6 +203,47 @@ export default function App() {
   const expert = EXPERTS.find((item) => item.id === expertId) ?? EXPERTS[0];
 
   useEffect(() => {
+    shown.current = screen;
+  }, [screen]);
+
+  useEffect(() => {
+    // Stamp the entry we landed on so the first back press can restore it.
+    const start = initialScreen();
+    window.history.replaceState(entry(start, 0), "", `#${start}`);
+    depth.current = 0;
+  }, []);
+
+  useEffect(() => {
+    const onPopState = (event: PopStateEvent) => {
+      // A sheet is a layer over the screen, so back closes it and the screen
+      // stays put. The press is spent here, so put the entry back.
+      const sheet = document.querySelector<CloseableSheet>("m-bottom-sheet[open]");
+      if (sheet?.close) {
+        window.history.pushState(entry(shown.current, depth.current), "", `#${shown.current}`);
+        sheet.close();
+        return;
+      }
+
+      const state = readEntry(event.state);
+      if (state) {
+        depth.current = state.depth;
+        setScreen(state.screen);
+        return;
+      }
+
+      // Nothing of ours behind us (deep link or a hand-typed address):
+      // rebuild the entry from the address bar so the next press works.
+      const next = screenFromHash() ?? (readFlag(ONBOARDED_KEY) ? "home" : "onboarding");
+      depth.current = 0;
+      setScreen(next);
+      window.history.replaceState(entry(next, 0), "", `#${next}`);
+    };
+
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
@@ -204,7 +279,7 @@ export default function App() {
             <FarmSetup
               initial={profile}
               onDone={finishSetup}
-              onCancel={() => replace(setupReturn)}
+              onCancel={() => goBack(setupReturn)}
             />
           )}
           {screen === "home" && (
